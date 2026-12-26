@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Web trainer CFOP 3x3: xem và kiểm chứng 119 trường hợp F2L, OLL, PLL bằng cube 3D." />
+    <title>CFOP 3×3 · Web Trainer 119 case</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <span class="lg lg-u"></span><span class="lg lg-f"></span><span class="lg lg-r"></span>
+            <span class="lg lg-l"></span><span class="lg lg-d"></span><span class="lg lg-b"></span>
+          </div>
+          <div class="brand-text">
+            <strong>CFOP 3×3</strong>
+            <span>Web Trainer · 119 trường hợp · Cube 3D</span>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs" aria-label="Chọn phần">
+          <button class="tab active" data-section="F2L">F2L <small>41</small></button>
+          <button class="tab" data-section="OLL">OLL <small>57</small></button>
+          <button class="tab" data-section="PLL">PLL <small>21</small></button>
+          <button class="tab tab-verify" data-section="VERIFY">✓ Kiểm chứng</button>
+        </nav>
+        <div class="top-right">
+          <div class="top-stats" id="topStats"></div>
+          <button id="btnSound" class="sound-toggle" type="button" title="Tắt âm thanh" aria-label="Tắt âm thanh" aria-pressed="true">
+            <svg class="ic-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="4 9 8 9 13 5 13 19 8 15 4 15 4 9" fill="currentColor" stroke="none"></polygon>
+              <path d="M16.2 8.4a5 5 0 0 1 0 7.2"></path>
+              <path d="M18.8 5.8a8.5 8.5 0 0 1 0 12.4"></path>
+            </svg>
+            <svg class="ic-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="4 9 8 9 13 5 13 19 8 15 4 15 4 9" fill="currentColor" stroke="none"></polygon>
+              <path d="M16 9l5 6"></path>
+              <path d="M21 9l-5 6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="explorer" class="explorer">
+        <aside class="sidebar" aria-label="Danh sách case">
+          <div class="sidebar-head">
+            <input id="searchInput" type="search" placeholder="Tìm số case, tên, công thức…" autocomplete="off" />
+            <div class="progress-line"><span id="progressText"></span><span class="progress-bar"><i id="progressFill"></i></span></div>
+          </div>
+          <div id="caseList" class="case-list"></div>
+        </aside>
+
+        <section class="detail" aria-label="Chi tiết case">
+          <div id="caseHeader" class="case-header"></div>
+
+          <div class="stage-grid">
+            <div class="viewer-col">
+              <div class="viewer-card">
+                <div id="cube3d" class="cube-stage"></div>
+                <div class="viewer-hint">Kéo để xoay cube · lăn chuột để zoom · Ô xám = phần không cần quan sát</div>
+                <div class="status-row">
+                  <span id="statusDot" class="status-dot"></span>
+                  <span id="statusText">Sẵn sàng</span>
+                </div>
+              </div>
+
+              <div class="controls-card">
+                <div class="step-box">
+                  <div class="step-head">
+                    <span>Hướng dẫn từng bước</span>
+                    <span id="stepInfo" class="step-info">Bước 0 / 0</span>
+                  </div>
+                  <div class="step-buttons">
+                    <button id="btnStepStart" class="btn btn-soft" title="Tua lại về trạng thái case và bắt đầu từ bước 0">↺ Bắt đầu</button>
+                    <button id="btnStepPrev" class="btn btn-soft" title="Lùi lại một bước">◀ Bước trước</button>
+                    <button id="btnStepNext" class="btn btn-next" title="Thực hiện move tiếp theo trong công thức">Bước tiếp ▶</button>
+                  </div>
+                </div>
+                <div class="controls-primary">
+                  <button id="btnDemo" class="btn btn-primary" title="Tua cube về trạng thái case rồi phát toàn bộ công thức đang chọn">▶ Phát toàn bộ công thức</button>
+                  <button id="btnStop" class="btn btn-ghost">⏹ Dừng</button>
+                </div>
+                <div class="controls-subtitle">Công cụ kiểm tra / đối chiếu</div>
+                <div class="controls-secondary">
+                  <button id="btnScrambleMain" class="btn btn-soft" title="Tua cube về trạng thái của case tính từ công thức web chính">⟲ Tua về case chuẩn</button>
+                  <button id="btnPlayCurrent" class="btn btn-soft" title="Thực thi công thức đang chọn ngay từ trạng thái cube hiện tại, không tua lại">▶ Chạy thử công thức này</button>
+                  <button id="btnReset" class="btn btn-soft" title="Xóa trạng thái hiện tại và đưa cube về cube đã giải">↺ Cube đã giải</button>
+                </div>
+                <div class="speed-control">
+                  <div class="speed-head">
+                    <span>Tốc độ phát</span>
+                    <strong id="speedValue">1×</strong>
+                  </div>
+                  <div class="speed-track-row">
+                    <span class="speed-end">Chậm</span>
+                    <div class="speed-track-inner">
+                      <input id="speedSlider" type="range" min="0.1" max="2" step="0.05" value="1" aria-label="Tốc độ phát" />
+                      <div class="speed-ticks" aria-hidden="true">
+                        <span style="left:0%">0.1×</span>
+                        <span style="left:7.8947%">0.25×</span>
+                        <span style="left:21.0526%">0.5×</span>
+                        <span style="left:47.3684%">1×</span>
+                        <span style="left:73.6842%">1.5×</span>
+                        <span style="left:100%">2×</span>
+                      </div>
+                    </div>
+                    <span class="speed-end">Nhanh</span>
+                  </div>
+                </div>
+                <div class="controls-hint">
+                  <strong>Đối chiếu nhanh:</strong> bấm <em>Tua về case chuẩn</em> → chọn công thức khác → bấm <em>Chạy thử công thức này</em>. Nếu cube về trạng thái giải thì công thức đó khớp với case.
+                </div>
+                <div class="token-strip-wrap">
+                  <div class="token-strip-label">Trình tự move <span id="tokenProgress"></span></div>
+                  <div id="tokenStrip" class="token-strip"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="formulas-col">
+              <div id="formulaPanel"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section id="verifyView" class="verify-view" hidden></section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

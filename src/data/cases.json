@@ -1,0 +1,4502 @@
+{
+  "meta": {
+    "title": "CFOP 3×3 · 119 trường hợp",
+    "totalCases": 119,
+    "totalFormulas": 311,
+    "totalWeb": 192,
+    "totalCC": 119,
+    "sections": {
+      "F2L": {
+        "cases": 41,
+        "web": 73,
+        "cc": 41
+      },
+      "OLL": {
+        "cases": 57,
+        "web": 83,
+        "cc": 57
+      },
+      "PLL": {
+        "cases": 21,
+        "web": 36,
+        "cc": 21
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "f2l-1",
+      "section": "F2L",
+      "num": 1,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-1-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-1-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R' F R F'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-1-cc-2",
+          "kind": "cc",
+          "label": "CC#02",
+          "alg": "U R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 2
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-2",
+      "section": "F2L",
+      "num": 2,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-2-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' U' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-2-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "F R' F' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-2-cc-1",
+          "kind": "cc",
+          "label": "CC#01",
+          "alg": "U' F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 1
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-3",
+      "section": "F2L",
+      "num": 3,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-3-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U R' U2 (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-3-cc-12",
+          "kind": "cc",
+          "label": "CC#12",
+          "alg": "U' R U R' U' R U2 R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 12
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-4",
+      "section": "F2L",
+      "num": 4,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-4-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "d R' U' R U2' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-4-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y' (U R' U' R) U2 (R' U R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-4-cc-11",
+          "kind": "cc",
+          "label": "CC#11",
+          "alg": "U F' U' F U2 F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 11
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-5",
+      "section": "F2L",
+      "num": 5,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-5-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U2' R' U2 (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-5-cc-16",
+          "kind": "cc",
+          "label": "CC#16",
+          "alg": "U' R U2 R' U2 R U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 16
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-6",
+      "section": "F2L",
+      "num": 6,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-6-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "d R' U2 R U2' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-6-cc-15",
+          "kind": "cc",
+          "label": "CC#15",
+          "alg": "y' U R' U2 R U2 R' U R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 15
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-7",
+      "section": "F2L",
+      "num": 7,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-7-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' R' U R U' d' (R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-7-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y L' U L U2 y' (R U R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-7-cc-8",
+          "kind": "cc",
+          "label": "CC#08",
+          "alg": "F' U F U2 R U R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 8
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-8",
+      "section": "F2L",
+      "num": 8,
+      "code": null,
+      "group": 1,
+      "groupTitle": "Góc ở trên đỉnh, góc và cạnh kề nhau",
+      "groupDesc": "Corner on top, FL color facing side, edge colors match",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-8-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U' R' U d (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-8-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U' R' U2 y' (R' U' R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-8-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "(R U' R') U2 (F' U' F)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-8-cc-7",
+          "kind": "cc",
+          "label": "CC#07",
+          "alg": "R U' R' U2 F' U' F",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 7
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-9",
+      "section": "F2L",
+      "num": 9,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-9-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-9-cc-3",
+          "kind": "cc",
+          "label": "CC#03",
+          "alg": "F' U' F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 3
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-10",
+      "section": "F2L",
+      "num": 10,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-10-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "(R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-10-cc-4",
+          "kind": "cc",
+          "label": "CC#04",
+          "alg": "R U R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 4
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-11",
+      "section": "F2L",
+      "num": 11,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-11-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "d R' U' R U'(R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-11-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "U' R U' R' d R' U' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-11-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "U' R U' R' U y' R' U' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-11-cc-14",
+          "kind": "cc",
+          "label": "CC#14",
+          "alg": "U' R U' R' U F' U' F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 14
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-12",
+      "section": "F2L",
+      "num": 12,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-12-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U R' U (R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-12-cc-13",
+          "kind": "cc",
+          "label": "CC#13",
+          "alg": "U' R U R' U R U R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 13
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-13",
+      "section": "F2L",
+      "num": 13,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-13-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U2' R' d (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-13-cc-6",
+          "kind": "cc",
+          "label": "CC#06",
+          "alg": "U' R U2 R' U F' U' F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 6
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-14",
+      "section": "F2L",
+      "num": 14,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [
+        "Lưu ý: có thể bỏ đoạn R' U R cuối nếu slot phía sau trống."
+      ],
+      "formulas": [
+        {
+          "id": "f2l-14-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' U2 R2 U R2' U R",
+          "tags": []
+        },
+        {
+          "id": "f2l-14-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U' R' U R U' R' U2 (R U' R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-14-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "d R' U2 R d' (R U R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-14-cc-5",
+          "kind": "cc",
+          "label": "CC#05",
+          "alg": "R U' R' U R U' R' U2 R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 5
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-15",
+      "section": "F2L",
+      "num": 15,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-15-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "d R' U R U' (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-15-cc-10",
+          "kind": "cc",
+          "label": "CC#10",
+          "alg": "d R' U R U' R' U' R",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 10
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-16",
+      "section": "F2L",
+      "num": 16,
+      "code": null,
+      "group": 2,
+      "groupTitle": "Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu",
+      "groupDesc": "Corner on top, FL color facing side, edge colors opposite",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-16-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U' R' U(R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-16-cc-9",
+          "kind": "cc",
+          "label": "CC#09",
+          "alg": "U' R U' R' U R U R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 9
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-17",
+      "section": "F2L",
+      "num": 17,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-17-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2' R' U' (R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-17-cc-20",
+          "kind": "cc",
+          "label": "CC#20",
+          "alg": "R U2 R' U' R U R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 20
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-18",
+      "section": "F2L",
+      "num": 18,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-18-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' R' U2 R U (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-18-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y (L' U2 L) U (L' U' L)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-18-cc-19",
+          "kind": "cc",
+          "label": "CC#19",
+          "alg": "F' U2 F U F' U' F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 19
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-19",
+      "section": "F2L",
+      "num": 19,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-19-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U R U2 R' U (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-19-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "U R U2 R2 F R F'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-19-cc-22",
+          "kind": "cc",
+          "label": "CC#22",
+          "alg": "U R U2 R' U R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 22
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-20",
+      "section": "F2L",
+      "num": 20,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-20-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' U' R' U2 R U' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-20-cc-21",
+          "kind": "cc",
+          "label": "CC#21",
+          "alg": "U' F' U2 F U' F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 21
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-21",
+      "section": "F2L",
+      "num": 21,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-21-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U2 R U R' U (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-21-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(R U' R') U2' (R U R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-21-cc-23",
+          "kind": "cc",
+          "label": "CC#23",
+          "alg": "U2 R U R' U R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 23
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-22",
+      "section": "F2L",
+      "num": 22,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-22-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' U2 R' U' R U' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-22-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y' R' U R U2 (R' U' R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-22-cc-24",
+          "kind": "cc",
+          "label": "CC#24",
+          "alg": "U2 F' U' F U' F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 24
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-23",
+      "section": "F2L",
+      "num": 23,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-23-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' U R' U2 R y R U2 R' U R U' R'",
+          "tags": []
+        },
+        {
+          "id": "f2l-23-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "U2 R2 U2 R' U' R U' R2",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-23-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "R U R' U2' R U R' U'(R U R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-23-cc-17",
+          "kind": "cc",
+          "label": "CC#17",
+          "alg": "R U R' U2 R U R' U' R U R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 17
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-24",
+      "section": "F2L",
+      "num": 24,
+      "code": null,
+      "group": 3,
+      "groupTitle": "Góc ở bên trên, mặt trắng hướng lên trên",
+      "groupDesc": "Corner on top, FL color facing up",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-24-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U2' R' y' R' U2 R U' R' U R",
+          "tags": []
+        },
+        {
+          "id": "f2l-24-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U R' d R' U R U' (R' U R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-24-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "y' U2 R2 U2 R U R' U R2",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-24-cc-18",
+          "kind": "cc",
+          "label": "CC#18",
+          "alg": "R U R' U R U2 R' F' U2 F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 18
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-25",
+      "section": "F2L",
+      "num": 25,
+      "code": null,
+      "group": 4,
+      "groupTitle": "Góc bên dưới, cạnh bên trên",
+      "groupDesc": "Corner down, edge on top",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-25-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U R U' R' d' (L' U L)",
+          "tags": []
+        },
+        {
+          "id": "f2l-25-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "U R U' R' U' y (L' U L)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-25-cc-25",
+          "kind": "cc",
+          "label": "CC#25",
+          "alg": "U R U' R' U' F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 25
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-26",
+      "section": "F2L",
+      "num": 26,
+      "code": null,
+      "group": 4,
+      "groupTitle": "Góc bên dưới, cạnh bên trên",
+      "groupDesc": "Corner down, edge on top",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-26-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' U' R' U R r' U' R U M'",
+          "tags": []
+        },
+        {
+          "id": "f2l-26-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "d' L' U L d (R U' R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-26-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "y U' (L' U L) y' U (R U' R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-26-cc-26",
+          "kind": "cc",
+          "label": "CC#26",
+          "alg": "U' F' U F U R U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 26
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-27",
+      "section": "F2L",
+      "num": 27,
+      "code": null,
+      "group": 4,
+      "groupTitle": "Góc bên dưới, cạnh bên trên",
+      "groupDesc": "Corner down, edge on top",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-27-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' R' U' R U (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-27-cc-30",
+          "kind": "cc",
+          "label": "CC#30",
+          "alg": "U' R U' R' F' U' F",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 1,
+          "ccNo": 30
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-28",
+      "section": "F2L",
+      "num": 28,
+      "code": null,
+      "group": 4,
+      "groupTitle": "Góc bên dưới, cạnh bên trên",
+      "groupDesc": "Corner down, edge on top",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-28-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U R' U' (R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-28-cc-29",
+          "kind": "cc",
+          "label": "CC#29",
+          "alg": "U' R U R' U' R U R'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 29
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-29",
+      "section": "F2L",
+      "num": 29,
+      "code": null,
+      "group": 4,
+      "groupTitle": "Góc bên dưới, cạnh bên trên",
+      "groupDesc": "Corner down, edge on top",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-29-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U' R' U (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-29-cc-28",
+          "kind": "cc",
+          "label": "CC#28",
+          "alg": "R U' R' U R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 28
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-30",
+      "section": "F2L",
+      "num": 30,
+      "code": null,
+      "group": 4,
+      "groupTitle": "Góc bên dưới, cạnh bên trên",
+      "groupDesc": "Corner down, edge on top",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-30-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "y' R' U R U' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-30-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U R' d (R' U2 R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-30-cc-27",
+          "kind": "cc",
+          "label": "CC#27",
+          "alg": "F' U F U' F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 27
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-31",
+      "section": "F2L",
+      "num": 31,
+      "code": null,
+      "group": 5,
+      "groupTitle": "Cạnh bên dưới, góc bên trên",
+      "groupDesc": "Edge down, corner on top",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-31-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U' R' U2 (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-31-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "d' L' U' R' U L U' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-31-cc-34",
+          "kind": "cc",
+          "label": "CC#34",
+          "alg": "U' R U' R' U2 R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 34
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-32",
+      "section": "F2L",
+      "num": 32,
+      "code": null,
+      "group": 5,
+      "groupTitle": "Cạnh bên dưới, góc bên trên",
+      "groupDesc": "Edge down, corner on top",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-32-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "d R' U R U2 (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-32-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "U' (R U2' R') U (R U R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-32-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "U R U R' U2 (R U R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-32-cc-33",
+          "kind": "cc",
+          "label": "CC#33",
+          "alg": "U' R U2 R' U R U R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 33
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-33",
+      "section": "F2L",
+      "num": 33,
+      "code": null,
+      "group": 5,
+      "groupTitle": "Cạnh bên dưới, góc bên trên",
+      "groupDesc": "Edge down, corner on top",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-33-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "U' R U R' d (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-33-cc-36",
+          "kind": "cc",
+          "label": "CC#36",
+          "alg": "U' R U R' d R' U' R",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 36
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-34",
+      "section": "F2L",
+      "num": 34,
+      "code": null,
+      "group": 5,
+      "groupTitle": "Cạnh bên dưới, góc bên trên",
+      "groupDesc": "Edge down, corner on top",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-34-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "d R' U' R d' (R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-34-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y U2 (L' U L) U y (L U L')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-34-cc-35",
+          "kind": "cc",
+          "label": "CC#35",
+          "alg": "d R' U' R d' R U R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 35
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-35",
+      "section": "F2L",
+      "num": 35,
+      "code": null,
+      "group": 5,
+      "groupTitle": "Cạnh bên dưới, góc bên trên",
+      "groupDesc": "Edge down, corner on top",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-35-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U' R' d (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-35-cc-32",
+          "kind": "cc",
+          "label": "CC#32",
+          "alg": "R U' R' F' U2 F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 32
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-36",
+      "section": "F2L",
+      "num": 36,
+      "code": null,
+      "group": 5,
+      "groupTitle": "Cạnh bên dưới, góc bên trên",
+      "groupDesc": "Edge down, corner on top",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-36-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U'][R U R' U'](R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-36-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "U [R U' R' U] [R U' R' U] (R U' R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-36-cc-31",
+          "kind": "cc",
+          "label": "CC#31",
+          "alg": "R U R' U' R U R' U' R U R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 31
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-37",
+      "section": "F2L",
+      "num": 37,
+      "code": null,
+      "group": 6,
+      "groupTitle": "Góc bên dưới, cạnh bên dưới",
+      "groupDesc": "Corner down, edge down",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-37-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U' R' U' R U R' U2 (R U' R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-37-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y' R' U' R U2 R' U R U' (R' U' R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-37-cc-40",
+          "kind": "cc",
+          "label": "CC#40",
+          "alg": "R U R' U' R U2 R' U' R U R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 40
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-38",
+      "section": "F2L",
+      "num": 38,
+      "code": null,
+      "group": 6,
+      "groupTitle": "Góc bên dưới, cạnh bên dưới",
+      "groupDesc": "Corner down, edge down",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-38-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U R' U2 R U' R' U(R U R')",
+          "tags": []
+        },
+        {
+          "id": "f2l-38-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U' R' U R U2' R' U (R U' R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-38-cc-39",
+          "kind": "cc",
+          "label": "CC#39",
+          "alg": "R U' R' U R U2 R' U R U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 39
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-39",
+      "section": "F2L",
+      "num": 39,
+      "code": null,
+      "group": 6,
+      "groupTitle": "Góc bên dưới, cạnh bên dưới",
+      "groupDesc": "Corner down, edge down",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-39-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U' R' d R' U' R U' (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-39-cc-42",
+          "kind": "cc",
+          "label": "CC#42",
+          "alg": "F' U F U2 R U R' U R U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 42
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-40",
+      "section": "F2L",
+      "num": 40,
+      "code": null,
+      "group": 6,
+      "groupTitle": "Góc bên dưới, cạnh bên dưới",
+      "groupDesc": "Corner down, edge down",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-40-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U R' U' R U' R' U2 y' (R' U' R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-40-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U' R' U d R' U' R U' (R' U R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-40-cc-41",
+          "kind": "cc",
+          "label": "CC#41",
+          "alg": "R U' R' U2 F' U' F U' F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 41
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "f2l-41",
+      "section": "F2L",
+      "num": 41,
+      "code": null,
+      "group": 6,
+      "groupTitle": "Góc bên dưới, cạnh bên dưới",
+      "groupDesc": "Corner down, edge down",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "f2l-41-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U' R' U y' R' U2 R U2' (R' U R)",
+          "tags": []
+        },
+        {
+          "id": "f2l-41-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R U' R' d R' U2 R U2' (R' U R)",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-41-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "[R' F R F'] [R U' R' U] [R U' R' U2] (R U' R')",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "f2l-41-cc-38",
+          "kind": "cc",
+          "label": "CC#38",
+          "alg": "R U2 R' U R U2 R' U F' U' F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 38
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-1",
+      "section": "OLL",
+      "num": 1,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-1-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2 [R2' F R F'] U2' [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-1-cc-9",
+          "kind": "cc",
+          "label": "CC#09",
+          "alg": "R U2 R2 F R F' U2 R' F R F'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 9
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-2",
+      "section": "OLL",
+      "num": 2,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-2-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[F R U R' U' F'] [f R U R' U' f']",
+          "tags": []
+        },
+        {
+          "id": "oll-2-cc-10",
+          "kind": "cc",
+          "label": "CC#10",
+          "alg": "F (R U R' U') F' f (R U R' U') f'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 10
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-3",
+      "section": "OLL",
+      "num": 3,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-3-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "(f R U R' U' f') U' (F R U R' U' F')",
+          "tags": []
+        },
+        {
+          "id": "oll-3-cc-11",
+          "kind": "cc",
+          "label": "CC#11",
+          "alg": "M R U R' U r U2 r' U M'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 11
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-4",
+      "section": "OLL",
+      "num": 4,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-4-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "(f R U R' U' f') U (F R U R' U' F')",
+          "tags": []
+        },
+        {
+          "id": "oll-4-cc-12",
+          "kind": "cc",
+          "label": "CC#12",
+          "alg": "M U' r U2 r' U' R U' R2 r",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 12
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-5",
+      "section": "OLL",
+      "num": 5,
+      "code": "",
+      "group": 14,
+      "groupTitle": "Hình vuông (Square)",
+      "groupDesc": "Square shapes",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-5-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "l' U2 L U L' U l",
+          "tags": []
+        },
+        {
+          "id": "oll-5-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) r' U2 R U R' U r",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-5-cc-28",
+          "kind": "cc",
+          "label": "CC#28",
+          "alg": "l' U2 L U L' U l",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 28
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-6",
+      "section": "OLL",
+      "num": 6,
+      "code": "",
+      "group": 14,
+      "groupTitle": "Hình vuông (Square)",
+      "groupDesc": "Square shapes",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-6-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "r U2' R' U' R U' r'",
+          "tags": []
+        },
+        {
+          "id": "oll-6-cc-27",
+          "kind": "cc",
+          "label": "CC#27",
+          "alg": "r U2 R' U' R U' r'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 27
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-7",
+      "section": "OLL",
+      "num": 7,
+      "code": "",
+      "group": 13,
+      "groupTitle": "Tia sét nhỏ (Small Lightning Bolts)",
+      "groupDesc": "Small Lightning Bolts shapes",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-7-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[r U R' U] [R U2' r']",
+          "tags": []
+        },
+        {
+          "id": "oll-7-cc-29",
+          "kind": "cc",
+          "label": "CC#29",
+          "alg": "L F R' F R F2 L'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 29
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-8",
+      "section": "OLL",
+      "num": 8,
+      "code": "",
+      "group": 13,
+      "groupTitle": "Tia sét nhỏ (Small Lightning Bolts)",
+      "groupDesc": "Small Lightning Bolts shapes",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-8-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2' R' U2 R' F R F'",
+          "tags": []
+        },
+        {
+          "id": "oll-8-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) r' U' R U' R' U2 r",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-8-cc-33",
+          "kind": "cc",
+          "label": "CC#33",
+          "alg": "r' U' R U' R' U2 r",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 33
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-9",
+      "section": "OLL",
+      "num": 9,
+      "code": "",
+      "group": 10,
+      "groupTitle": "Hình con cá (Fish)",
+      "groupDesc": "Fish shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-9-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U' R' F] R2 U R' U' F'",
+          "tags": []
+        },
+        {
+          "id": "oll-9-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "[R' U' R] y' x' R U' R' F R U R'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-9-cc-39",
+          "kind": "cc",
+          "label": "CC#39",
+          "alg": "R' U' R y' x' R U' R' F R U R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 39
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-10",
+      "section": "OLL",
+      "num": 10,
+      "code": "",
+      "group": 10,
+      "groupTitle": "Hình con cá (Fish)",
+      "groupDesc": "Fish shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-10-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U] [R' F R F'] [R U2 R']",
+          "tags": []
+        },
+        {
+          "id": "oll-10-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "[R U R'] y R' F R U' R' F' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-10-cc-40",
+          "kind": "cc",
+          "label": "CC#40",
+          "alg": "L U L' y x' L' U L F' L' U' L",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 40
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-11",
+      "section": "OLL",
+      "num": 11,
+      "code": "",
+      "group": 13,
+      "groupTitle": "Tia sét nhỏ (Small Lightning Bolts)",
+      "groupDesc": "Small Lightning Bolts shapes",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-11-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[F' L' U' L U F] y [F R U R' U' F']",
+          "tags": []
+        },
+        {
+          "id": "oll-11-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "y [r U R' U] [R' F R F'] [R U2 r']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-11-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "(y') r' R2 U R' U [R U2 R' U] M'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-11-cc-34",
+          "kind": "cc",
+          "label": "CC#34",
+          "alg": "F' L' U' L U F U' F' L' U' L U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 34
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-12",
+      "section": "OLL",
+      "num": 12,
+      "code": "",
+      "group": 13,
+      "groupTitle": "Tia sét nhỏ (Small Lightning Bolts)",
+      "groupDesc": "Small Lightning Bolts shapes",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-12-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[F R U R' U' F'] U [F R U R' U' F']",
+          "tags": []
+        },
+        {
+          "id": "oll-12-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) M U2 [R' U' R U' R' U2 R] U M'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-12-cc-30",
+          "kind": "cc",
+          "label": "CC#30",
+          "alg": "U2 r R2 U' R U' R' U2 R U' M",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 30
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-13",
+      "section": "OLL",
+      "num": 13,
+      "code": "",
+      "group": 11,
+      "groupTitle": "Nước đi mã (Knight Move)",
+      "groupDesc": "Knight Move shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-13-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "r U' r' U' r U r' y' [R' U R]",
+          "tags": []
+        },
+        {
+          "id": "oll-13-cc-45",
+          "kind": "cc",
+          "label": "CC#45",
+          "alg": "L F' L' U' L F L' y' R' U R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 45
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-14",
+      "section": "OLL",
+      "num": 14,
+      "code": "",
+      "group": 11,
+      "groupTitle": "Nước đi mã (Knight Move)",
+      "groupDesc": "Knight Move shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-14-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' F R U R' F' R y' [R U' R']",
+          "tags": []
+        },
+        {
+          "id": "oll-14-cc-43",
+          "kind": "cc",
+          "label": "CC#43",
+          "alg": "R' F R U R' F' R y L U' L'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 43
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-15",
+      "section": "OLL",
+      "num": 15,
+      "code": "",
+      "group": 11,
+      "groupTitle": "Nước đi mã (Knight Move)",
+      "groupDesc": "Knight Move shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-15-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[l' U' l] [L' U' L U] [l' U l]",
+          "tags": []
+        },
+        {
+          "id": "oll-15-cc-44",
+          "kind": "cc",
+          "label": "CC#44",
+          "alg": "L' B' L R' U' R U L' B L",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 44
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-16",
+      "section": "OLL",
+      "num": 16,
+      "code": "",
+      "group": 11,
+      "groupTitle": "Nước đi mã (Knight Move)",
+      "groupDesc": "Knight Move shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-16-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[r U r'] [R U R' U'] [r U' r']",
+          "tags": []
+        },
+        {
+          "id": "oll-16-cc-46",
+          "kind": "cc",
+          "label": "CC#46",
+          "alg": "R B R' L U L' U' R B' R'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 46
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-17",
+      "section": "OLL",
+      "num": 17,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-17-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U] [R' F R F'] U2 [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-17-cc-13",
+          "kind": "cc",
+          "label": "CC#13",
+          "alg": "R U R' U R' F R F' U2 R' F R F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 13
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-18",
+      "section": "OLL",
+      "num": 18,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-18-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[F R U R' U] y' R' U2 [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-18-cc-16",
+          "kind": "cc",
+          "label": "CC#16",
+          "alg": "F R U R' d R' U2 R' F R F'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 16
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-19",
+      "section": "OLL",
+      "num": 19,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-19-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[r' R] U [R U R' U'] r [R2' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-19-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "M U [R U R' U'] M' [R' F R F']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-19-cc-15",
+          "kind": "cc",
+          "label": "CC#15",
+          "alg": "r' R U (R U R' U') r R2 F R F'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 15
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-20",
+      "section": "OLL",
+      "num": 20,
+      "code": "",
+      "group": 2,
+      "groupTitle": "Không cạnh nào đúng hướng",
+      "groupDesc": "No edges correctly oriented",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-20-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "M U R U R' U' M2 [U R U' r']",
+          "tags": []
+        },
+        {
+          "id": "oll-20-cc-14",
+          "kind": "cc",
+          "label": "CC#14",
+          "alg": "r' R U (R U R' U') r2 R2 U R U' r'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 14
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-21",
+      "section": "OLL",
+      "num": 21,
+      "code": "",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-21-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2 R' U' R U R' U' R U' R'",
+          "tags": []
+        },
+        {
+          "id": "oll-21-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) R U R' U [R U' R' U] [R U2 R']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-21-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "F [R U R' U'] [R U R' U'] [R U R' U'] F'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-21-cc-1",
+          "kind": "cc",
+          "label": "CC#01",
+          "alg": "R U2 R' U' (R U R' U') R U' R'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 1
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-22",
+      "section": "OLL",
+      "num": 22,
+      "code": "",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-22-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2' [R2 U'] [R2 U'] R2 U2' R",
+          "tags": []
+        },
+        {
+          "id": "oll-22-cc-2",
+          "kind": "cc",
+          "label": "CC#02",
+          "alg": "R U2 R2 U' R2 U' R2 U2 R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 2
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-23",
+      "section": "OLL",
+      "num": 23,
+      "code": "Superman",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-23-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R2 D [R' U2 R] D' [R' U2 R']",
+          "tags": []
+        },
+        {
+          "id": "oll-23-cc-5",
+          "kind": "cc",
+          "label": "CC#05",
+          "alg": "R2 D' R U2 R' D R U2 R",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 5
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-24",
+      "section": "OLL",
+      "num": 24,
+      "code": "",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-24-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "l' U' L U R U' [r' F]",
+          "tags": []
+        },
+        {
+          "id": "oll-24-cc-6",
+          "kind": "cc",
+          "label": "CC#06",
+          "alg": "r U R' U' r' F R F'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 6
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-25",
+      "section": "OLL",
+      "num": 25,
+      "code": "",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-25-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' F R B'] [R' F' R B]",
+          "tags": []
+        },
+        {
+          "id": "oll-25-cc-7",
+          "kind": "cc",
+          "label": "CC#07",
+          "alg": "R' F' L' F R F' L F",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 7
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-26",
+      "section": "OLL",
+      "num": 26,
+      "code": "AntiSune",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-26-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' U' R U' R' U2 R",
+          "tags": []
+        },
+        {
+          "id": "oll-26-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) R U2 R' U' R U' R'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-26-cc-3",
+          "kind": "cc",
+          "label": "CC#03",
+          "alg": "L' U R U' L U R'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 3
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-27",
+      "section": "OLL",
+      "num": 27,
+      "code": "Sune",
+      "group": 1,
+      "groupTitle": "Tất cả góc đã định hướng",
+      "groupDesc": "All corners oriented · chỉ còn xử lý hướng cạnh",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-27-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "L U L' U [L U2 L']",
+          "tags": []
+        },
+        {
+          "id": "oll-27-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) R U R' U [R U2' R']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-27-cc-4",
+          "kind": "cc",
+          "label": "CC#04",
+          "alg": "R U' L' U R' U' L",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 4
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-28",
+      "section": "OLL",
+      "num": 28,
+      "code": "Arrow",
+      "group": 15,
+      "groupTitle": "Mũi tên & chữ H",
+      "groupDesc": "Arrow & H shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-28-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "M' U M U2 M' U M",
+          "tags": []
+        },
+        {
+          "id": "oll-28-cc-57",
+          "kind": "cc",
+          "label": "CC#57",
+          "alg": "M' U' M U2 M' U' M",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 57
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-29",
+      "section": "OLL",
+      "num": 29,
+      "code": "",
+      "group": 9,
+      "groupTitle": "Hình dáng khó (Awkward)",
+      "groupDesc": "Awkward shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-29-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "M U [R U R' U'] [R' F R F'] M'",
+          "tags": []
+        },
+        {
+          "id": "oll-29-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) [R U R' U'] R U' R' F' U' [F R U R']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-29-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "L2 U' L B L' U L2 U' [r' U' r]",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-29-cc-36",
+          "kind": "cc",
+          "label": "CC#36",
+          "alg": "L2 U' L B L' U L2 U' r' U' r",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 36
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-30",
+      "section": "OLL",
+      "num": 30,
+      "code": "",
+      "group": 9,
+      "groupTitle": "Hình dáng khó (Awkward)",
+      "groupDesc": "Awkward shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-30-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R2 U R' B' R U' R2 U R B R'",
+          "tags": []
+        },
+        {
+          "id": "oll-30-cc-32",
+          "kind": "cc",
+          "label": "CC#32",
+          "alg": "R2 U R' B' R U' R2 U l U l'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 32
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-31",
+      "section": "OLL",
+      "num": 31,
+      "code": "",
+      "group": 6,
+      "groupTitle": "Hình chữ P",
+      "groupDesc": "P shapes",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-31-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' U'] F [U R U' R'] F' R",
+          "tags": []
+        },
+        {
+          "id": "oll-31-cc-50",
+          "kind": "cc",
+          "label": "CC#50",
+          "alg": "R' d' L d R U' R' F' R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 50
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-32",
+      "section": "OLL",
+      "num": 32,
+      "code": "",
+      "group": 6,
+      "groupTitle": "Hình chữ P",
+      "groupDesc": "P shapes",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-32-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U B' U' R' U R B R'",
+          "tags": []
+        },
+        {
+          "id": "oll-32-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R d L' d' R' U R B R'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-32-cc-48",
+          "kind": "cc",
+          "label": "CC#48",
+          "alg": "L d R' d' L' U L F L'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 48
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-33",
+      "section": "OLL",
+      "num": 33,
+      "code": "",
+      "group": 7,
+      "groupTitle": "Hình chữ T",
+      "groupDesc": "T shapes",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-33-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U'] [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-33-cc-51",
+          "kind": "cc",
+          "label": "CC#51",
+          "alg": "R U R' U' R' F R F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 51
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-34",
+      "section": "OLL",
+      "num": 34,
+      "code": "",
+      "group": 3,
+      "groupTitle": "Hình chữ C",
+      "groupDesc": "C shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-34-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U R2 U' R' F R U R U' F'",
+          "tags": []
+        },
+        {
+          "id": "oll-34-cc-42",
+          "kind": "cc",
+          "label": "CC#42",
+          "alg": "R U R2 U' R' F R U R U' F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 42
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-35",
+      "section": "OLL",
+      "num": 35,
+      "code": "",
+      "group": 10,
+      "groupTitle": "Hình con cá (Fish)",
+      "groupDesc": "Fish shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-35-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2' [R2 F R F'] [R U2 R']",
+          "tags": []
+        },
+        {
+          "id": "oll-35-cc-38",
+          "kind": "cc",
+          "label": "CC#38",
+          "alg": "L U2 L2 B L B' L U2 L'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 38
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-36",
+      "section": "OLL",
+      "num": 36,
+      "code": "",
+      "group": 8,
+      "groupTitle": "Hình chữ W",
+      "groupDesc": "W shapes",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-36-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[L' U' L U'] [L' U L U] [L F' L' F]",
+          "tags": []
+        },
+        {
+          "id": "oll-36-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) [R' U' R U'] R' U R U R y [R' F' R]",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-36-cc-54",
+          "kind": "cc",
+          "label": "CC#54",
+          "alg": "L' U' L U' L' U L U L F' L' F",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 54
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-37",
+      "section": "OLL",
+      "num": 37,
+      "code": "",
+      "group": 10,
+      "groupTitle": "Hình con cá (Fish)",
+      "groupDesc": "Fish shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-37-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "F R U' R' U' R U R' F'",
+          "tags": []
+        },
+        {
+          "id": "oll-37-cc-37",
+          "kind": "cc",
+          "label": "CC#37",
+          "alg": "F R U' R' U' R U R' F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 37
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-38",
+      "section": "OLL",
+      "num": 38,
+      "code": "",
+      "group": 8,
+      "groupTitle": "Hình chữ W",
+      "groupDesc": "W shapes",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-38-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U] [R U' R' U'] [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-38-cc-53",
+          "kind": "cc",
+          "label": "CC#53",
+          "alg": "R U R' U R U' R' U' R' F R F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 53
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-39",
+      "section": "OLL",
+      "num": 39,
+      "code": "",
+      "group": 12,
+      "groupTitle": "Tia sét lớn (Big Lightning Bolts)",
+      "groupDesc": "Big Lightning Bolts shapes",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-39-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[L F' L' U' L U F] U' L'",
+          "tags": []
+        },
+        {
+          "id": "oll-39-cc-56",
+          "kind": "cc",
+          "label": "CC#56",
+          "alg": "L F' L' U' L U y' R d' L'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 56
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-40",
+      "section": "OLL",
+      "num": 40,
+      "code": "",
+      "group": 12,
+      "groupTitle": "Tia sét lớn (Big Lightning Bolts)",
+      "groupDesc": "Big Lightning Bolts shapes",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-40-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' F R U R' U' F'] U R",
+          "tags": []
+        },
+        {
+          "id": "oll-40-cc-55",
+          "kind": "cc",
+          "label": "CC#55",
+          "alg": "R' F (R U R' U') y L' d R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 55
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-41",
+      "section": "OLL",
+      "num": 41,
+      "code": "",
+      "group": 9,
+      "groupTitle": "Hình dáng khó (Awkward)",
+      "groupDesc": "Awkward shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-41-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U' R' U2] R U y R U' R' U' F'",
+          "tags": []
+        },
+        {
+          "id": "oll-41-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) [R U R' U] [R U2 R'] [F R U R' U' F']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-41-cc-31",
+          "kind": "cc",
+          "label": "CC#31",
+          "alg": "R U' R' U2 R U y R U' R' U' F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 31
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-42",
+      "section": "OLL",
+      "num": 42,
+      "code": "",
+      "group": 9,
+      "groupTitle": "Hình dáng khó (Awkward)",
+      "groupDesc": "Awkward shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-42-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' U2 [R U R' U] R y [F R U R' U' F']",
+          "tags": []
+        },
+        {
+          "id": "oll-42-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y') [L' U L U2] L' U' y' L' U L U F",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-42-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "[R' F R F'] [R' F R F'] [R U R' U'] [R U R']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-42-cc-35",
+          "kind": "cc",
+          "label": "CC#35",
+          "alg": "U' L' U L U2 L' U' y' L' U L U F",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 1,
+          "ccNo": 35
+        }
+      ],
+      "webCount": 3,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-43",
+      "section": "OLL",
+      "num": 43,
+      "code": "",
+      "group": 6,
+      "groupTitle": "Hình chữ P",
+      "groupDesc": "P shapes",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-43-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "f ' (L' U' L U) f",
+          "tags": []
+        },
+        {
+          "id": "oll-43-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) R' U' F R' F' R U R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-43-cc-49",
+          "kind": "cc",
+          "label": "CC#49",
+          "alg": "F' U' L' U L F",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 49
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-44",
+      "section": "OLL",
+      "num": 44,
+      "code": "",
+      "group": 6,
+      "groupTitle": "Hình chữ P",
+      "groupDesc": "P shapes",
+      "groupColor": "gF",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-44-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "f [R U R' U'] f'",
+          "tags": []
+        },
+        {
+          "id": "oll-44-cc-47",
+          "kind": "cc",
+          "label": "CC#47",
+          "alg": "F U R U' R' F'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 47
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-45",
+      "section": "OLL",
+      "num": 45,
+      "code": "",
+      "group": 7,
+      "groupTitle": "Hình chữ T",
+      "groupDesc": "T shapes",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-45-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "F [R U R' U'] F'",
+          "tags": []
+        },
+        {
+          "id": "oll-45-cc-52",
+          "kind": "cc",
+          "label": "CC#52",
+          "alg": "F R U R' U' F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 52
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-46",
+      "section": "OLL",
+      "num": 46,
+      "code": "",
+      "group": 3,
+      "groupTitle": "Hình chữ C",
+      "groupDesc": "C shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-46-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' U' [R' F R F'] U R",
+          "tags": []
+        },
+        {
+          "id": "oll-46-cc-41",
+          "kind": "cc",
+          "label": "CC#41",
+          "alg": "F' L' U' L y' R U' R' U2 R",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 41
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-47",
+      "section": "OLL",
+      "num": 47,
+      "code": "",
+      "group": 5,
+      "groupTitle": "Hình chữ L",
+      "groupDesc": "L shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-47-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' U' [R' F R F'] [R' F R F'] U R",
+          "tags": []
+        },
+        {
+          "id": "oll-47-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "[F' L' U' L U] [L' U' L U] F",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-47-cc-23",
+          "kind": "cc",
+          "label": "CC#23",
+          "alg": "F' L' U' L U L' U' L U F",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 23
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-48",
+      "section": "OLL",
+      "num": 48,
+      "code": "",
+      "group": 5,
+      "groupTitle": "Hình chữ L",
+      "groupDesc": "L shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-48-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "F [R U R' U'] [R U R' U'] F'",
+          "tags": []
+        },
+        {
+          "id": "oll-48-cc-26",
+          "kind": "cc",
+          "label": "CC#26",
+          "alg": "F (R U R' U') (R U R' U') F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 26
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-49",
+      "section": "OLL",
+      "num": 49,
+      "code": "",
+      "group": 5,
+      "groupTitle": "Hình chữ L",
+      "groupDesc": "L shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-49-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' F R' F'] R2 U2' y [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "oll-49-cc-22",
+          "kind": "cc",
+          "label": "CC#22",
+          "alg": "R' F R' F' R2 U2 y R' F R F'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 22
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-50",
+      "section": "OLL",
+      "num": 50,
+      "code": "",
+      "group": 5,
+      "groupTitle": "Hình chữ L",
+      "groupDesc": "L shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-50-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R' F R2 B' R2' F' R2 B R'",
+          "tags": []
+        },
+        {
+          "id": "oll-50-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) R B' R B R2' U2 [F R' F' R]",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-50-cc-25",
+          "kind": "cc",
+          "label": "CC#25",
+          "alg": "R B' R B R2 U2 F R' F' R",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 25
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-51",
+      "section": "OLL",
+      "num": 51,
+      "code": "",
+      "group": 4,
+      "groupTitle": "Hình chữ I",
+      "groupDesc": "I shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-51-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "f [R U R' U'] [R U R' U'] f'",
+          "tags": []
+        },
+        {
+          "id": "oll-51-cc-19",
+          "kind": "cc",
+          "label": "CC#19",
+          "alg": "f (R U R' U') (R U R' U') f'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 19
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-52",
+      "section": "OLL",
+      "num": 52,
+      "code": "",
+      "group": 4,
+      "groupTitle": "Hình chữ I",
+      "groupDesc": "I shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-52-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U R' U R d' R U' R' F'",
+          "tags": []
+        },
+        {
+          "id": "oll-52-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R' U' R U' R' d R' U R B",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-52-cc-17",
+          "kind": "cc",
+          "label": "CC#17",
+          "alg": "R U R' U R d' R U' R' F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 17
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-53",
+      "section": "OLL",
+      "num": 53,
+      "code": "",
+      "group": 5,
+      "groupTitle": "Hình chữ L",
+      "groupDesc": "L shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-53-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[l' U' L U'] [L' U L U'] [L' U2 l]",
+          "tags": []
+        },
+        {
+          "id": "oll-53-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) r' U' R U' R' U R U' [R' U2 r]",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-53-cc-24",
+          "kind": "cc",
+          "label": "CC#24",
+          "alg": "r' U' R U' R' U R U' R' U2 r",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 24
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-54",
+      "section": "OLL",
+      "num": 54,
+      "code": "",
+      "group": 5,
+      "groupTitle": "Hình chữ L",
+      "groupDesc": "L shapes",
+      "groupColor": "gE",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-54-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[r U R' U] [R U' R' U] [R U2' r']",
+          "tags": []
+        },
+        {
+          "id": "oll-54-cc-21",
+          "kind": "cc",
+          "label": "CC#21",
+          "alg": "r U R' U R U' R' U R U2 r'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 21
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-55",
+      "section": "OLL",
+      "num": 55,
+      "code": "",
+      "group": 4,
+      "groupTitle": "Hình chữ I",
+      "groupDesc": "I shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-55-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R U2 R2 U' R U' R' U2 F R F'",
+          "tags": []
+        },
+        {
+          "id": "oll-55-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) R' F R U R U' R2 F' [R2 U' R' U] R U R'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-55-cc-18",
+          "kind": "cc",
+          "label": "CC#18",
+          "alg": "R U' y R2 D R' U2 R D' R2 d R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 18
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-56",
+      "section": "OLL",
+      "num": 56,
+      "code": "",
+      "group": 4,
+      "groupTitle": "Hình chữ I",
+      "groupDesc": "I shapes",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-56-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[F R U R' U' R] F' [r U R' U'] r'",
+          "tags": []
+        },
+        {
+          "id": "oll-56-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) [f R U R' U' f'] [F (R U R' U') (R U R' U') F']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "oll-56-cc-20",
+          "kind": "cc",
+          "label": "CC#20",
+          "alg": "F (R U R' U') x R U' L U R' U' r'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 20
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "oll-57",
+      "section": "OLL",
+      "num": 57,
+      "code": "H Shape",
+      "group": 15,
+      "groupTitle": "Mũi tên & chữ H",
+      "groupDesc": "Arrow & H shapes",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "oll-57-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U'] M' [U R U' r']",
+          "tags": []
+        },
+        {
+          "id": "oll-57-cc-58",
+          "kind": "cc",
+          "label": "CC#58",
+          "alg": "L' (R U R' U') L R' F R F'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 58
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-1",
+      "section": "PLL",
+      "num": 1,
+      "code": "Ua",
+      "group": 1,
+      "groupTitle": "Hoán vị cạnh",
+      "groupDesc": "Edge Permutations Only",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-1-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U' R] U R U R U' R' U' R2",
+          "tags": []
+        },
+        {
+          "id": "pll-1-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) R2 U' R' U' R U R U R U' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-1-cc-1",
+          "kind": "cc",
+          "label": "CC#01",
+          "alg": "R U R' U R' U' R2 U' R' U R' U R",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 2,
+          "ccNo": 1
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-2",
+      "section": "PLL",
+      "num": 2,
+      "code": "Ub",
+      "group": 1,
+      "groupTitle": "Hoán vị cạnh",
+      "groupDesc": "Edge Permutations Only",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-2-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "R2 U R U R' U' R' U' R' U R'",
+          "tags": []
+        },
+        {
+          "id": "pll-2-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) R' U R' U' R' U' R' U R U R2",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-2-cc-2",
+          "kind": "cc",
+          "label": "CC#02",
+          "alg": "R' U R' U' R' U' R' U R U R2",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 2
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-3",
+      "section": "PLL",
+      "num": 3,
+      "code": "Z",
+      "group": 1,
+      "groupTitle": "Hoán vị cạnh",
+      "groupDesc": "Edge Permutations Only",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-3-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[U R' U'] R U' R U R U' R' U R U [R2 U' R' U]",
+          "tags": []
+        },
+        {
+          "id": "pll-3-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "M2 U M2 U M' U2 M2 U2 M' U2",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-3-cc-3",
+          "kind": "cc",
+          "label": "CC#03",
+          "alg": "M2 U' M2 U' M' U2 M2 U2 M' U2",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 3
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-4",
+      "section": "PLL",
+      "num": 4,
+      "code": "H",
+      "group": 1,
+      "groupTitle": "Hoán vị cạnh",
+      "groupDesc": "Edge Permutations Only",
+      "groupColor": "gA",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-4-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "M2 U M2 U2 M2 U M2",
+          "tags": []
+        },
+        {
+          "id": "pll-4-cc-4",
+          "kind": "cc",
+          "label": "CC#04",
+          "alg": "M2 U M2 U2 M2 U M2",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 4
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-5",
+      "section": "PLL",
+      "num": 5,
+      "code": "Aa",
+      "group": 2,
+      "groupTitle": "Hoán vị góc",
+      "groupDesc": "Corner Permutations Only",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-5-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "l' U R' D2 R U' R' D2 R2",
+          "tags": []
+        },
+        {
+          "id": "pll-5-cc-5",
+          "kind": "cc",
+          "label": "CC#05",
+          "alg": "R U R' F' r U R' U' r' F R2 U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 5
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-6",
+      "section": "PLL",
+      "num": 6,
+      "code": "Ab",
+      "group": 2,
+      "groupTitle": "Hoán vị góc",
+      "groupDesc": "Corner Permutations Only",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-6-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "l U' R D2 R' U R D2 R2",
+          "tags": []
+        },
+        {
+          "id": "pll-6-cc-6",
+          "kind": "cc",
+          "label": "CC#06",
+          "alg": "R U R2 F' r U R U' r' F R U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 6
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-7",
+      "section": "PLL",
+      "num": 7,
+      "code": "E",
+      "group": 2,
+      "groupTitle": "Hoán vị góc",
+      "groupDesc": "Corner Permutations Only",
+      "groupColor": "gB",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-7-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "x' [R U' R' D] [R U R' D'] [R U R' D] [R U' R' D']",
+          "tags": []
+        },
+        {
+          "id": "pll-7-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) x' [R U' R' D] [R U R' D'] [R U R' D] [R U' R' D']",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-7-cc-7",
+          "kind": "cc",
+          "label": "CC#07",
+          "alg": "X' R U' R' D R U R' D' R U R' D R U' R' D'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 7
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-8",
+      "section": "PLL",
+      "num": 8,
+      "code": "T",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-8-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' U'] R' F R2 U' R' U' [R U R' F']",
+          "tags": []
+        },
+        {
+          "id": "pll-8-cc-10",
+          "kind": "cc",
+          "label": "CC#10",
+          "alg": "(R U R' U') R' F R2 U' R' U' R U R' F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 10
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-9",
+      "section": "PLL",
+      "num": 9,
+      "code": "F",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-9-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' U R U'] R2 y' [R' U' R U] y x [R U R' U'] [R2 x U']",
+          "tags": []
+        },
+        {
+          "id": "pll-9-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "R' U2 R' d' R' F' R2 U' R' U R' F R U' F",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-9-cc-11",
+          "kind": "cc",
+          "label": "CC#11",
+          "alg": "R' U' F' (R U R' U') R' F R2 U' R' U' R U R' U R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 11
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-10",
+      "section": "PLL",
+      "num": 10,
+      "code": "Ja",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-10-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' U L'] U2 [R U' R' U2] [L R U']",
+          "tags": []
+        },
+        {
+          "id": "pll-10-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) L' U' L F L' U' L U L F' L2 U L U",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-10-cc-9",
+          "kind": "cc",
+          "label": "CC#09",
+          "alg": "R' U' R2 B R' U' R' U R B' R' U R",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 9
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-11",
+      "section": "PLL",
+      "num": 11,
+      "code": "Jb",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-11-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R' F'] [R U R' U' R' F] [R2 U' R' U']",
+          "tags": []
+        },
+        {
+          "id": "pll-11-cc-8",
+          "kind": "cc",
+          "label": "CC#08",
+          "alg": "R U R' F' (R U R' U') R' F R2 U' R'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 8
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-12",
+      "section": "PLL",
+      "num": 12,
+      "code": "Ra",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-12-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[L U2' L' U2'] L F' L' U' L U L F L2' U",
+          "tags": []
+        },
+        {
+          "id": "pll-12-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) [R U R' F'] R U2 R' U2 R' F R U R U2 R' U'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-12-cc-15",
+          "kind": "cc",
+          "label": "CC#15",
+          "alg": "R U' R' U' R U R D R' U' R D' R' U2 R'",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 15
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-13",
+      "section": "PLL",
+      "num": 13,
+      "code": "Rb",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-13-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' U2 R U2] R' F R U R' U' R' F' R2 U'",
+          "tags": []
+        },
+        {
+          "id": "pll-13-cc-14",
+          "kind": "cc",
+          "label": "CC#14",
+          "alg": "R' U2 R U2 R' F (R U R' U') R' F' R2",
+          "tags": [
+            "AUF"
+          ],
+          "auf": 3,
+          "ccNo": 14
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-14",
+      "section": "PLL",
+      "num": 14,
+      "code": "V",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-14-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R' U R' U'] [x2 y'] [R' U R' U'] [l R U'] [R' U R] U",
+          "tags": []
+        },
+        {
+          "id": "pll-14-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "[R' U R' d'] R' F' R2 U' R' U R' F R F",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-14-cc-13",
+          "kind": "cc",
+          "label": "CC#13",
+          "alg": "R' U R' U' Y R' F' R2 U' R' U R' F R F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 13
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-15",
+      "section": "PLL",
+      "num": 15,
+      "code": "Y",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-15-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[F R U' R' U' R U R' F'] [R U R' U'] [R' F R F']",
+          "tags": []
+        },
+        {
+          "id": "pll-15-cc-12",
+          "kind": "cc",
+          "label": "CC#12",
+          "alg": "F R U' R' U' R U R' F' (R U R' U') R' F R F'",
+          "tags": [
+            "≡WEB"
+          ],
+          "auf": 0,
+          "ccNo": 12
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-16",
+      "section": "PLL",
+      "num": 16,
+      "code": "Na",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-16-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "{L U' R U2 L' U R'} {L U' R U2 L' U R'} U",
+          "tags": []
+        },
+        {
+          "id": "pll-16-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) {L U' R U2 L' U R'} {L U' R U2 L' U R'} U'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-16-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "(y) [R U' R' U] l U F U' R' F' R U' R U l' U R'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-16-web-alt-3",
+          "kind": "web-alt",
+          "label": "Web thay thế 3",
+          "alg": "(z) D R' U R2 D' R D U' R' U R2 D' R U' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-16-cc-16",
+          "kind": "cc",
+          "label": "CC#16",
+          "alg": "R U R' U R U R' F' (R U R' U') R' F R2 U' R' U2 R U' R'",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 16
+        }
+      ],
+      "webCount": 4,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-17",
+      "section": "PLL",
+      "num": 17,
+      "code": "Nb",
+      "group": 3,
+      "groupTitle": "Hoán vị cả góc và cạnh",
+      "groupDesc": "Corner & Edge Swap Permutations",
+      "groupColor": "gC",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-17-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "{R' U L' U2 R U' L} {R' U L' U2 R U' L} U'",
+          "tags": []
+        },
+        {
+          "id": "pll-17-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y) {R' U L' U2 R U' L} {R' U L' U2 R U' L} U",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-17-web-alt-2",
+          "kind": "web-alt",
+          "label": "Web thay thế 2",
+          "alg": "(z) U' R D' R2' U R' D U' R D' R2' U R' D R'",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-17-web-alt-3",
+          "kind": "web-alt",
+          "label": "Web thay thế 3",
+          "alg": "(y) R' U R' F R F' R U' R' F' U F R U R' U' R",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-17-cc-17",
+          "kind": "cc",
+          "label": "CC#17",
+          "alg": "R' U' R U2 R' U' R2 B R' U' R' U R B' R' U R U R' U R",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 17
+        }
+      ],
+      "webCount": 4,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-18",
+      "section": "PLL",
+      "num": 18,
+      "code": "Ga",
+      "group": 4,
+      "groupTitle": "Hoán vị cả góc và cạnh chữ G",
+      "groupDesc": "Corner & Edge Cycle Permutations (G perms)",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-18-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R2 u] R' U R' U' R u' R2 y' [R' U R]",
+          "tags": []
+        },
+        {
+          "id": "pll-18-cc-18",
+          "kind": "cc",
+          "label": "CC#18",
+          "alg": "R2 u R' U R' U' R u' R2 F' U F",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 18
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-19",
+      "section": "PLL",
+      "num": 19,
+      "code": "Gb",
+      "group": 4,
+      "groupTitle": "Hoán vị cả góc và cạnh chữ G",
+      "groupDesc": "Corner & Edge Cycle Permutations (G perms)",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-19-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[L' U' L] y' {R2 u R' U R U' R u' R2}",
+          "tags": []
+        },
+        {
+          "id": "pll-19-web-alt-1",
+          "kind": "web-alt",
+          "label": "Web thay thế 1",
+          "alg": "(y2) [R' U' R] y {R2 u R' U R U' R u' R2}",
+          "tags": [
+            "≡WEB"
+          ]
+        },
+        {
+          "id": "pll-19-cc-19",
+          "kind": "cc",
+          "label": "CC#19",
+          "alg": "F' U' F R2 u R' U R U' R u' R2",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 19
+        }
+      ],
+      "webCount": 2,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-20",
+      "section": "PLL",
+      "num": 20,
+      "code": "Gc",
+      "group": 4,
+      "groupTitle": "Hoán vị cả góc và cạnh chữ G",
+      "groupDesc": "Corner & Edge Cycle Permutations (G perms)",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-20-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R2 u'] R U' R U R' u R2 y [R U' R']",
+          "tags": []
+        },
+        {
+          "id": "pll-20-cc-20",
+          "kind": "cc",
+          "label": "CC#20",
+          "alg": "R2 F2 R U2 R U2 R' F (R U R' U') R' F R2",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 20
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    },
+    {
+      "id": "pll-21",
+      "section": "PLL",
+      "num": 21,
+      "code": "Gd",
+      "group": 4,
+      "groupTitle": "Hoán vị cả góc và cạnh chữ G",
+      "groupDesc": "Corner & Edge Cycle Permutations (G perms)",
+      "groupColor": "gD",
+      "notes": [],
+      "formulas": [
+        {
+          "id": "pll-21-web-main",
+          "kind": "web-main",
+          "label": "Web chính",
+          "alg": "[R U R'] y' R2 u' R U' R' U R' u R2",
+          "tags": []
+        },
+        {
+          "id": "pll-21-cc-21",
+          "kind": "cc",
+          "label": "CC#21",
+          "alg": "R2 F' R U R U' R' F' R U2 R' U2 R' F2 R2",
+          "tags": [],
+          "auf": 0,
+          "ccNo": 21
+        }
+      ],
+      "webCount": 1,
+      "ccCount": 1
+    }
+  ]
+}

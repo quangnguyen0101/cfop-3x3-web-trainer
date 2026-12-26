@@ -1,0 +1,1738 @@
+% !TEX program = xelatex
+% F2L 41 cong thuc - So hoc A4 (5 trang)
+% Nguon du lieu: https://rubikstore.vn/41-cong-thuc-f2l-nang-cao-cong-thuc-rubik-nang-cao
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[a4paper,left=10.5mm,right=10.5mm,top=14mm,bottom=14mm,headheight=15pt,headsep=3.2mm,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Be Vietnam Pro}[
+  BoldFont={Be Vietnam Pro SemiBold},
+  BoldItalicFont={Be Vietnam Pro SemiBold Italic},
+  ItalicFont={Be Vietnam Pro Italic}
+]
+\newfontfamily\extrabold{Be Vietnam Pro ExtraBold}
+\newfontfamily\movebold{Be Vietnam Pro SemiBold}
+\newfontfamily\movereg{Be Vietnam Pro}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{raster,skins,breakable}
+\usepackage{tikz}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={F2L 41 cong thuc - So hoc A4},
+  pdfsubject={41 cong thuc F2L nang cao - Fridrich/CFOP},
+  pdfauthor={Bien soan LaTeX}
+}
+
+\definecolor{ink}{HTML}{14213D}
+\definecolor{slate}{HTML}{475569}
+\definecolor{muted}{HTML}{7C8BA1}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{gA}{HTML}{2563EB}
+\definecolor{gB}{HTML}{0891B2}
+\definecolor{gC}{HTML}{D97706}
+\definecolor{gD}{HTML}{7C3AED}
+\definecolor{gE}{HTML}{E11D48}
+\definecolor{gF}{HTML}{059669}
+\definecolor{cc}{HTML}{B45309}
+\definecolor{cubgray}{RGB}{142,142,142}
+\definecolor{cubblue}{RGB}{47,31,254}
+\definecolor{cubwhite}{RGB}{255,255,255}
+\definecolor{cubred}{RGB}{248,24,30}
+\definecolor{cubyellow}{RGB}{255,208,0}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% ---------- Header / Footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{line}\hrule width\headwidth height\headrulewidth}}
+\fancyhead[L]{%
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \fill[gA] (0,0) rectangle (1.1mm,1.1mm);
+    \fill[gB] (1.2mm,0) rectangle (2.3mm,1.1mm);
+    \fill[gC] (2.4mm,0) rectangle (3.5mm,1.1mm);
+    \fill[gD] (0,1.2mm) rectangle (1.1mm,2.3mm);
+    \fill[gE] (1.2mm,1.2mm) rectangle (2.3mm,2.3mm);
+    \fill[gF] (2.4mm,1.2mm) rectangle (3.5mm,2.3mm);
+  \end{tikzpicture}\hspace{1.6mm}%
+  {\small\movebold\color{ink}F2L 41 CÔNG THỨC}\hspace{1.4mm}{\footnotesize\color{slate}Sổ học A4 · Fridrich / CFOP}}
+\fancyhead[R]{{\footnotesize\color{slate}Trang \textbf{\color{ink}\thepage}\,/\,\pageref{LastPage}}}
+\fancyfoot[C]{{\fontsize{7.2}{8}\selectfont\color{muted}Nguồn: rubikstore.vn — 41 công thức F2L nâng cao (Rubik Ocean) · Bổ sung: CubingCompass F2L}}
+
+% ---------- Helpers ----------
+\newcommand{\checkbox}[1][slate]{%
+  \begin{tikzpicture}[baseline=-0.55ex]
+    \draw[rounded corners=0.45pt, line width=0.45pt, #1] (0,0) rectangle (2.35mm,2.35mm);
+  \end{tikzpicture}%
+}
+
+\newcommand{\cquad}[2]{%
+  \filldraw[fill=#2, draw=black, line width=0.6pt, line join=round] #1--cycle;%
+}
+
+% notebox: #1 color, #2 height, #3 title
+\newenvironment{noteboxenv}[3]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=#1!42!white, boxrule=0.5pt, arc=2mm,
+    left=3mm, right=3mm, top=2.1mm, bottom=1.2mm, height=#2]
+  {\movebold\small\color{#1!85!black}#3}\par\vspace{1.6mm}%
+}{%
+  \end{tcolorbox}%
+}
+
+% group header: #1 number, #2 color, #3 count, #4 title (vi), #5 desc (en)
+\newcommand{\groupheader}[5]{%
+  \begin{tcolorbox}[enhanced, colback=#2!5!white, colframe=#2!55!white, boxrule=0.5pt, arc=2mm,
+    left=3.2mm, right=3mm, top=1.9mm, bottom=1.9mm,
+    borderline west={2.3pt}{0pt}{#2}, before skip=0pt, after skip=0pt]
+    {\extrabold\large\color{#2!88!black}NHÓM #1}\hspace{2.2mm}%
+    {\bfseries\color{ink}#4}\hfill{\bfseries\footnotesize\color{#2!85!black}#3 trường hợp}\\[0.45mm]
+    {\footnotesize\color{slate}#5}
+  \end{tcolorbox}%
+}
+
+% case card: #1 number, #2 color, #3 image width, #4 figure code, #5 main alg, #6 alt block
+\newcommand{\casecard}[6]{%
+  \begin{tcolorbox}[enhanced, breakable=false, colback=white, colframe=#2!45!white,
+    boxrule=0.5pt, arc=1.8mm, left=2.2mm, right=2.2mm, top=1.7mm, bottom=1.7mm,
+    borderline west={1.7pt}{0pt}{#2}]
+    \begin{minipage}[c]{#3}
+      \centering #4
+    \end{minipage}\hspace{2.1mm}%
+    \begin{minipage}[c]{\dimexpr\linewidth-#3-2.1mm\relax}
+      \raggedright
+      \begin{tikzpicture}[baseline=(n.base)]
+        \node[circle, fill=#2, inner sep=0pt, minimum size=5.1mm, text=white,
+              font=\movebold\fontsize{7.4}{8}\selectfont] (n) {#1};
+      \end{tikzpicture}\hspace{1.1mm}%
+      {\fontsize{6.4}{7}\selectfont\bfseries\color{muted}TRƯỜNG HỢP}\hfill
+      \checkbox[#2!75!black]\,{\fontsize{6.8}{7}\selectfont\color{slate}đã thuộc}\par\vspace{0.9mm}
+      {\movebold\fontsize{9.55}{11.1}\selectfont\color{ink}#5\par}\vspace{0.5mm}
+      #6
+    \end{minipage}
+  \end{tcolorbox}%
+}
+
+\begin{document}
+% ================= PAGE 1 : Hero + legend + Group 1 =================
+\begin{tcolorbox}[enhanced, colback=ink, colframe=ink, arc=3mm, boxrule=0pt,
+  left=5mm, right=5mm, top=3.8mm, bottom=3.8mm, before skip=0pt, after skip=0pt]
+  \begin{minipage}[c]{0.68\linewidth}
+    {\fontsize{8}{9}\selectfont\bfseries\color{gB!35!white}3×3×3 · FRIDRICH / CFOP · FIRST TWO LAYERS}\par\vspace{1.1mm}
+    {\extrabold\fontsize{23.5}{25.5}\selectfont\color{white}F2L · 41 CÔNG THỨC}\par\vspace{1.1mm}
+    {\color{white!75!ink}\small Sổ học A4 — 6 nhóm, công thức bản web \& bổ sung CubingCompass}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.28\linewidth}
+    \raggedleft
+    {\extrabold\fontsize{27}{27}\selectfont\color{white}41}\,{\color{white!72!ink}\footnotesize trường hợp}\par\vspace{0.8mm}
+    {\color{white!68!ink}\footnotesize 73 WEB + 41 CC · 6 nhóm}
+  \end{minipage}
+\end{tcolorbox}
+\vspace{3mm}
+
+\begin{tcolorbox}[enhanced, colback=ink!2!white, colframe=line, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=2.1mm, bottom=2.1mm, before skip=0pt, after skip=0pt]
+  {\fontsize{7.4}{8}\selectfont\bfseries\color{slate}KÝ HIỆU \& CÁCH DÙNG SỔ}\par\vspace{1.2mm}
+  \begin{minipage}[t]{0.485\linewidth}
+    {\fontsize{8.3}{10.4}\selectfont\color{ink}\raggedright
+    \textbf{U D L R F B}: mặt trên, dưới, trái, phải, trước, sau.\par
+    \textbf{'}: xoay ngược chiều kim đồng hồ — \textbf{2}: xoay 180°.\par
+    \textbf{y / d}: xoay cả khối để đổi góc nhìn (regrip).\par
+    \textbf{( ) [ ]}: nhóm các nhịp — giữ nguyên như nguồn.\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    {\fontsize{8.3}{10.4}\selectfont\color{ink}\raggedright
+    Mỗi thẻ: \textbf{hình minh hoạ} + \textbf{công thức chính in đậm}; dòng $\blacktriangleright$ là phương án thay thế của bản web.\par
+    Dòng có nhãn \textbf{\color{cc}CC\#xx} là công thức bổ sung từ bản CubingCompass gốc; \textit{($\equiv$WEB)} = trùng chuỗi công thức web, \textit{(AUF)} = khác góc AUF (cần thêm bước AUF).\par
+    Đánh dấu \checkbox[slate]\, khi đã thuộc. Dùng khung ghi chú ở cuối mỗi nhóm để ghi mẹo riêng.\par}
+  \end{minipage}
+\end{tcolorbox}
+\vspace{3mm}
+
+\begin{tcolorbox}[enhanced, colback=gC!4!white, colframe=gC!45!white, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=2mm, bottom=2mm, borderline west={2pt}{0pt}{gC}, before skip=0pt, after skip=0pt]
+  {\movebold\small\color{gC!85!black}LỘ TRÌNH LUYỆN TẬP GỢI Ý}\hfill{\fontsize{7.2}{8}\selectfont\color{slate}Mỗi ngày 15–20 phút · thêm 3–5 case mới, ôn lại case cũ}\par\vspace{1.6mm}
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gA!85!black}\bfseries BƯỚC 1 · NHÓM 1–2}\par\vspace{0.5mm}
+    {\fontsize{7.7}{9.2}\selectfont\color{ink}\RaggedRight Nắm 4 kiểu chèn cơ bản; làm chậm, đúng trước khi nhanh.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gB!85!black}\bfseries BƯỚC 2 · NHÓM 3}\par\vspace{0.5mm}
+    {\fontsize{7.7}{9.2}\selectfont\color{ink}\RaggedRight Nhận biết góc có sticker trắng hướng lên; ghép cặp trước khi chèn.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gD!85!black}\bfseries BƯỚC 3 · NHÓM 4–5}\par\vspace{0.5mm}
+    {\fontsize{7.7}{9.2}\selectfont\color{ink}\RaggedRight Tập đưa mảnh trong slot lên tầng U để quay về case quen thuộc.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gF!85!black}\bfseries BƯỚC 4 · NHÓM 6}\par\vspace{0.5mm}
+    {\fontsize{7.7}{9.2}\selectfont\color{ink}\RaggedRight Học cuối; luyện slow-solve và trộn ngẫu nhiên cả 41 case.}
+  \end{minipage}
+\end{tcolorbox}
+\vspace{3mm}
+\groupheader{1}{gA}{8}{Góc ở trên đỉnh, góc và cạnh kề nhau}{Corner on top, FL color facing side, edge colors match}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.7mm, raster before skip=0mm, raster after skip=0mm]
+\casecard{01}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubred] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U (R~U'~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R' F R F'\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#02\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{02}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubred] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' U' (R'~U~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} F R' F' R\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#01}\hspace{0.75mm} U' F' U F\par}\vspace{0.35mm}
+}
+\casecard{03}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubblue] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U R' U2 (R~U'~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#12}\hspace{0.75mm} U' R U R' U' R U2 R'\par}\vspace{0.35mm}
+}
+\casecard{04}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubred] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{d R' U' R U2' (R'~U~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y' (U~R'~U'~R) U2 (R'~U~R)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#11}\hspace{0.75mm} U F' U' F U2 F' U F\par}\vspace{0.35mm}
+}
+\casecard{05}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubblue] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U2' R' U2 (R~U'~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#16}\hspace{0.75mm} U' R U2 R' U2 R U' R'\par}\vspace{0.35mm}
+}
+\casecard{06}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubred] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{d R' U2 R U2' (R'~U~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#15}\hspace{0.75mm} y' U R' U2 R U2 R' U R\par}\vspace{0.35mm}
+}
+\casecard{07}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubblue] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubred] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' R' U R U' d' (R~U~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y L' U L U2 y' (R~U~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#08}\hspace{0.75mm} F' U F U2 R U R'\par}\vspace{0.35mm}
+}
+\casecard{08}{gA}{22.5mm}{%
+\begin{tikzpicture}[x=3.915mm,y=3.915mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.450mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubred] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubblue] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U' R' U d (R'~U'~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U' R' U2 y' (R'~U'~R)\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (R~U'~R') U2 (F'~U'~F)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#07\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} R U' R' U2 F' U' F\par}\vspace{0.35mm}
+}
+\end{tcbraster}\vspace{3mm}
+\newpage
+% ================= PAGE 2 : Group 2 =================
+\groupheader{2}{gB}{8}{Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu}{Corner on top, FL color facing side, edge colors opposite}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.7mm, raster before skip=0mm, raster after skip=0mm]
+\casecard{09}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubred] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' (R'~U'~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#03}\hspace{0.75mm} F' U' F\par}\vspace{0.35mm}
+}
+\casecard{10}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubblue] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{(R~U~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#04\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} R U R'\par}\vspace{0.35mm}
+}
+\casecard{11}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubred] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{d R' U' R U'(R'~U'~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gB!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U' R U' R' d R' U' R\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gB!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U' R U' R' U y' R' U' R\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#14}\hspace{0.75mm} U' R U' R' U F' U' F\par}\vspace{0.35mm}
+}
+\casecard{12}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubblue] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U R' U (R~U~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#13\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U' R U R' U R U R'\par}\vspace{0.35mm}
+}
+\casecard{13}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubred] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubblue] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U2' R' d (R'~U'~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#06}\hspace{0.75mm} U' R U2 R' U F' U' F\par}\vspace{0.35mm}
+}
+\casecard{14}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubblue] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubred] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R' U2 R2 U R2' U R}{%
+{\fontsize{7.5}{9.0}\selectfont\color{slate}\itshape Lưu ý: có thể bỏ đoạn R' U R cuối nếu slot phía sau trống.\par}\vspace{0.3mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gB!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U' R' U R U' R' U2 (R~U'~R')\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gB!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} d R' U2 R d' (R~U~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#05\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} R U' R' U R U' R' U2 R U' R'\par}\vspace{0.35mm}
+}
+\casecard{15}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubred] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{d R' U R U' (R'~U'~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#10\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} d R' U R U' R' U' R\par}\vspace{0.35mm}
+}
+\casecard{16}{gB}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubred] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U' R' U(R~U~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#09\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U' R U' R' U R U R'\par}\vspace{0.35mm}
+}
+\end{tcbraster}\vspace{2.8mm}
+\begin{noteboxenv}{gB}{84mm}{Ghi chú nhóm 2 · Mẹo nhận dạng và công thức riêng}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+\end{noteboxenv}
+\newpage
+% ================= PAGE 3 : Group 3 =================
+\groupheader{3}{gC}{8}{Góc ở bên trên, mặt trắng hướng lên trên}{Corner on top, FL color facing up}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.7mm, raster before skip=0mm, raster after skip=0mm]
+\casecard{17}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubred] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U2' R' U' (R~U~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#20}\hspace{0.75mm} R U2 R' U' R U R'\par}\vspace{0.35mm}
+}
+\casecard{18}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubred] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' R' U2 R U (R'~U'~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y (L'~U2~L) U (L'~U'~L)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#19}\hspace{0.75mm} F' U2 F U F' U' F\par}\vspace{0.35mm}
+}
+\casecard{19}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubblue] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U R U2 R' U (R~U'~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U R U2 R2 F R F'\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#22\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U R U2 R' U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{20}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubred] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' U' R' U2 R U' (R'~U~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#21}\hspace{0.75mm} U' F' U2 F U' F' U F\par}\vspace{0.35mm}
+}
+\casecard{21}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubblue] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U2 R U R' U (R~U'~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (R~U'~R') U2' (R~U~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#23\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U2 R U R' U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{22}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubred] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' U2 R' U' R U' (R'~U~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y' R' U R U2 (R'~U'~R)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#24}\hspace{0.75mm} U2 F' U' F U' F' U F\par}\vspace{0.35mm}
+}
+\casecard{23}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubblue] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubred] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' U R' U2 R y R U2 R' U R U' R'}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U2 R2 U2 R' U' R U' R2\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U R' U2' R U R' U'(R~U~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#17}\hspace{0.75mm} R U R' U2 R U R' U' R U R'\par}\vspace{0.35mm}
+}
+\casecard{24}{gC}{29mm}{%
+\begin{tikzpicture}[x=5.059mm,y=5.059mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.582mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubred] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubblue] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U2' R' y' R' U2 R U' R' U R}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U R' d R' U R U' (R'~U~R)\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y' U2 R2 U2 R U R' U R2\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#18}\hspace{0.75mm} R U R' U R U2 R' F' U2 F\par}\vspace{0.35mm}
+}
+\end{tcbraster}\vspace{2.8mm}
+\begin{noteboxenv}{gC}{84mm}{Ghi chú nhóm 3 · Mẹo nhận dạng và công thức riêng}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+\end{noteboxenv}
+\newpage
+% ================= PAGE 4 : Group 4 + Group 5 =================
+\groupheader{4}{gD}{6}{Góc bên dưới, cạnh bên trên}{Corner down, edge on top}\vspace{2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.7mm, raster before skip=0mm, raster after skip=0mm]
+\casecard{25}{gD}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubred] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubred] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U R U' R' d' (L'~U~L)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gD!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U R U' R' U' y (L'~U~L)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#25}\hspace{0.75mm} U R U' R' U' F' U F\par}\vspace{0.35mm}
+}
+\casecard{26}{gD}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubred] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubred] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' U' R' U R r' U' R U M'}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gD!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} d' L' U L d (R~U'~R')\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gD!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y U' (L'~U~L) y' U (R~U'~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#26}\hspace{0.75mm} U' F' U F U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{27}{gD}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubred] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' R' U' R U (R'~U'~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#30\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} U' R U' R' F' U' F\par}\vspace{0.35mm}
+}
+\casecard{28}{gD}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubwhite] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubred] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubred] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U R' U' (R~U~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#29\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} U' R U R' U' R U R'\par}\vspace{0.35mm}
+}
+\casecard{29}{gD}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubred] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U' R' U (R~U'~R')}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#28\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} R U' R' U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{30}{gD}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubred] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubwhite] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubred] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{y' R' U R U' (R'~U~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gD!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U R' d (R'~U2~R)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#27}\hspace{0.75mm} F' U F U' F' U F\par}\vspace{0.35mm}
+}
+\end{tcbraster}\vspace{3mm}
+\groupheader{5}{gE}{6}{Cạnh bên dưới, góc bên trên}{Edge down, corner on top}\vspace{2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.7mm, raster before skip=0mm, raster after skip=0mm]
+\casecard{31}{gE}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubred] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U' R' U2 (R~U'~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gE!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} d' L' U' R' U L U' R\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#34\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U' R U' R' U2 R U' R'\par}\vspace{0.35mm}
+}
+\casecard{32}{gE}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubred] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{d R' U R U2 (R'~U~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gE!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U' (R~U2'~R') U (R~U~R')\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gE!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U R U R' U2 (R~U~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#33}\hspace{0.75mm} U' R U2 R' U R U R'\par}\vspace{0.35mm}
+}
+\casecard{33}{gE}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubblue] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubred] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubred] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{U' R U R' d (R'~U'~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#36\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} U' R U R' d R' U' R\par}\vspace{0.35mm}
+}
+\casecard{34}{gE}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubred] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubwhite] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubred] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{d R' U' R d' (R~U~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gE!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y U2 (L'~U~L) U y (L~U~L')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#35\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} d R' U' R d' R U R'\par}\vspace{0.35mm}
+}
+\casecard{35}{gE}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubred] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U' R' d (R'~U~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#32}\hspace{0.75mm} R U' R' F' U2 F\par}\vspace{0.35mm}
+}
+\casecard{36}{gE}{25.5mm}{%
+\begin{tikzpicture}[x=4.443mm,y=4.443mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.511mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubwhite] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubred] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubred] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{[R~U~R'~U'][R~U~R'~U'](R~U~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gE!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} U [R~U'~R'~U] [R~U'~R'~U] (R~U'~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#31\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} R U R' U' R U R' U' R U R'\par}\vspace{0.35mm}
+}
+\end{tcbraster}
+\newpage
+% ================= PAGE 5 : Group 6 + tracker + notes =================
+\groupheader{6}{gF}{5}{Góc bên dưới, cạnh bên dưới}{Corner down, edge down}\vspace{2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.7mm, raster before skip=0mm, raster after skip=0mm]
+\casecard{37}{gF}{28mm}{%
+\begin{tikzpicture}[x=4.883mm,y=4.883mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.562mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubred] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U' R' U' R U R' U2 (R~U'~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gF!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} y' R' U' R U2 R' U R U' (R'~U'~R)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#40}\hspace{0.75mm} R U R' U' R U2 R' U' R U R'\par}\vspace{0.35mm}
+}
+\casecard{38}{gF}{28mm}{%
+\begin{tikzpicture}[x=4.883mm,y=4.883mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.562mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubwhite] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubred] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubred] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U R' U2 R U' R' U(R~U~R')}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gF!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U' R' U R U2' R' U (R~U'~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#39}\hspace{0.75mm} R U' R' U R U2 R' U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{39}{gF}{28mm}{%
+\begin{tikzpicture}[x=4.883mm,y=4.883mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.562mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubblue] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubwhite] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubred] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U' R' d R' U' R U' (R'~U'~R)}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#42}\hspace{0.75mm} F' U F U2 R U R' U R U' R'\par}\vspace{0.35mm}
+}
+\casecard{40}{gF}{28mm}{%
+\begin{tikzpicture}[x=4.883mm,y=4.883mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.562mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubwhite] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubred] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubred] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U R' U' R U' R' U2 y' (R'~U'~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gF!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U' R' U d R' U' R U' (R'~U~R)\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#41}\hspace{0.75mm} R U' R' U2 F' U' F U' F' U F\par}\vspace{0.35mm}
+}
+\casecard{41}{gF}{28mm}{%
+\begin{tikzpicture}[x=4.883mm,y=4.883mm]
+\begin{scope}[draw=ink, line width=0.6pt, line join=round, rounded corners=0.562mm]
+\filldraw[fill=cubgray] (0.143,4.342) -- (0.894,3.966) -- (1.646,4.342) -- (0.894,4.717) -- cycle;
+\filldraw[fill=cubgray] (1.038,3.894) -- (1.789,3.519) -- (2.54,3.894) -- (1.789,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,3.447) -- (2.683,3.072) -- (3.435,3.447) -- (2.683,3.823) -- cycle;
+\filldraw[fill=cubgray] (1.038,4.789) -- (1.789,4.413) -- (2.54,4.789) -- (1.789,5.165) -- cycle;
+\filldraw[fill=cubyellow] (1.932,4.342) -- (2.683,3.966) -- (3.435,4.342) -- (2.683,4.717) -- cycle;
+\filldraw[fill=cubgray] (2.826,3.894) -- (3.578,3.519) -- (4.329,3.894) -- (3.578,4.27) -- cycle;
+\filldraw[fill=cubgray] (1.932,5.236) -- (2.683,4.86) -- (3.435,5.236) -- (2.683,5.612) -- cycle;
+\filldraw[fill=cubgray] (2.826,4.789) -- (3.578,4.413) -- (4.329,4.789) -- (3.578,5.165) -- cycle;
+\filldraw[fill=cubgray] (3.721,4.342) -- (4.472,3.966) -- (5.223,4.342) -- (4.472,4.717) -- cycle;
+\filldraw[fill=cubred] (2.755,0.116) -- (3.506,0.491) -- (3.506,1.331) -- (2.755,0.956) -- cycle;
+\filldraw[fill=cubblue] (2.755,1.116) -- (3.506,1.491) -- (3.506,2.331) -- (2.755,1.956) -- cycle;
+\filldraw[fill=cubgray] (2.755,2.116) -- (3.506,2.491) -- (3.506,3.331) -- (2.755,2.956) -- cycle;
+\filldraw[fill=cubred] (3.649,0.563) -- (4.401,0.939) -- (4.401,1.779) -- (3.649,1.403) -- cycle;
+\filldraw[fill=cubred] (3.649,1.563) -- (4.401,1.939) -- (4.401,2.779) -- (3.649,2.403) -- cycle;
+\filldraw[fill=cubgray] (3.649,2.563) -- (4.401,2.939) -- (4.401,3.779) -- (3.649,3.403) -- cycle;
+\filldraw[fill=cubred] (4.544,1.01) -- (5.295,1.386) -- (5.295,2.226) -- (4.544,1.85) -- cycle;
+\filldraw[fill=cubred] (4.544,2.01) -- (5.295,2.386) -- (5.295,3.226) -- (4.544,2.85) -- cycle;
+\filldraw[fill=cubgray] (4.544,3.01) -- (5.295,3.386) -- (5.295,4.226) -- (4.544,3.85) -- cycle;
+\filldraw[fill=cubblue] (0.072,1.386) -- (0.823,1.01) -- (0.823,1.85) -- (0.072,2.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,0.939) -- (1.717,0.563) -- (1.717,1.403) -- (0.966,1.779) -- cycle;
+\filldraw[fill=cubblue] (1.86,0.491) -- (2.612,0.116) -- (2.612,0.956) -- (1.86,1.331) -- cycle;
+\filldraw[fill=cubblue] (0.072,2.386) -- (0.823,2.01) -- (0.823,2.85) -- (0.072,3.226) -- cycle;
+\filldraw[fill=cubblue] (0.966,1.939) -- (1.717,1.563) -- (1.717,2.403) -- (0.966,2.779) -- cycle;
+\filldraw[fill=cubred] (1.86,1.491) -- (2.612,1.116) -- (2.612,1.956) -- (1.86,2.331) -- cycle;
+\filldraw[fill=cubgray] (0.072,3.386) -- (0.823,3.01) -- (0.823,3.85) -- (0.072,4.226) -- cycle;
+\filldraw[fill=cubgray] (0.966,2.939) -- (1.717,2.563) -- (1.717,3.403) -- (0.966,3.779) -- cycle;
+\filldraw[fill=cubgray] (1.86,2.491) -- (2.612,2.116) -- (2.612,2.956) -- (1.86,3.331) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}{R U' R' U y' R' U2 R U2' (R'~U~R)}{%
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gF!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R U' R' d R' U2 R U2' (R'~U~R)\par}\vspace{0.45mm}
+{\fontsize{8.0}{9.5}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gF!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} [R'~F~R~F'] [R~U'~R'~U] [R~U'~R'~U2] (R~U'~R')\par}\vspace{0.45mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#38}\hspace{0.75mm} R U2 R' U R U2 R' U F' U' F\par}\vspace{0.35mm}
+}
+\begin{tcolorbox}[enhanced, breakable=false, colback=gF!3!white, colframe=gF!38!white,
+  boxrule=0.5pt, arc=1.8mm, left=2.4mm, right=2.4mm, top=1.9mm, bottom=1.9mm, borderline west={1.7pt}{0pt}{gF}]
+  {\movebold\fontsize{9}{10}\selectfont\color{gF!85!black}GHI CHÚ NHÓM 6}\par\vspace{1mm}
+  {\fontsize{7.6}{9}\selectfont\color{slate}\raggedright Các case khó nhất: học sau cùng, luyện slow-solve và ghi lại mẹo nhận dạng của riêng bạn.\par}\vspace{1mm}
+  \noindent{\color{gF!30!gray}\leaders\hbox to 1.1mm{\hss.\hss}\hfill\kern0pt}\par
+\end{tcolorbox}
+\end{tcbraster}\vspace{3.2mm}
+\begin{tcolorbox}[enhanced, colback=white, colframe=line, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=2.2mm, bottom=2.4mm, before skip=0pt, after skip=0pt]
+  {\movebold\small\color{ink}BẢNG THEO DÕI TIẾN ĐỘ — 41 TRƯỜNG HỢP}\hfill{\fontsize{7.2}{8}\selectfont\color{slate}Tick sau khi giải đúng 3 lần liên tiếp · mỗi ngày 3–5 case mới}\par\vspace{1.8mm}
+  {\makebox[20mm][l]{\movebold\small\color{gA!85!black}Nhóm 1}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}01}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}02}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}03}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}04}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}05}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}06}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}07}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}08}}}\par\vspace{0.9mm}{\makebox[20mm][l]{\movebold\small\color{gB!85!black}Nhóm 2}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}09}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}10}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}11}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}12}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}13}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}14}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}15}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}16}}}\par\vspace{0.9mm}{\makebox[20mm][l]{\movebold\small\color{gC!85!black}Nhóm 3}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}17}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}18}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}19}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}20}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}21}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}22}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}23}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}24}}}\par\vspace{0.9mm}{\makebox[20mm][l]{\movebold\small\color{gD!85!black}Nhóm 4}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}25}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}26}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}27}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}28}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}29}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}30}}}\par\vspace{0.9mm}{\makebox[20mm][l]{\movebold\small\color{gE!85!black}Nhóm 5}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gE!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}31}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gE!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}32}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gE!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}33}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gE!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}34}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gE!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}35}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gE!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}36}}}\par\vspace{0.9mm}{\makebox[20mm][l]{\movebold\small\color{gF!85!black}Nhóm 6}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gF!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}37}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gF!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}38}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gF!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}39}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gF!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}40}}}\makebox[\dimexpr 0.10\linewidth\relax][l]{\checkbox[{gF!75!black}]\,\makebox[4.2mm][l]{\fontsize{7.6}{8}\selectfont\color{slate}41}}}\par\vspace{0.9mm}
+\end{tcolorbox}
+\vspace{3.2mm}
+\begin{noteboxenv}{slate}{76mm}{GHI CHÚ TỰ DO · MẸO, CÔNG THỨC RIÊNG \& CÂU HỎI CẦN ÔN LẠI}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+\end{noteboxenv}
+\vfill
+{\centering\fontsize{7.6}{9}\selectfont\color{muted}Tổng hợp từ rubikstore.vn · 41 công thức F2L nâng cao — Rubik Ocean · Bổ sung: CubingCompass 3×3×3 F2L đầy đủ\par}
+\end{document}

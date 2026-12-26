@@ -1,0 +1,10 @@
+{
+  "name": "cfop-web-trainer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CFOP 3x3 web trainer - 119 cases with 3D cube and formula verification",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "start": "python3 -m http.server 5173"
+  }
+}

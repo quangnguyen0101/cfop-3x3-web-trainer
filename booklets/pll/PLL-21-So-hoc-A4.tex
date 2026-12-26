@@ -1,0 +1,994 @@
+% !TEX program = xelatex
+% PLL 21 cong thuc - So hoc A4
+% Nguon du lieu: https://rubikstore.vn/21-cong-thuc-pll-cong-thuc-rubik-nang-cao
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[a4paper,left=10.5mm,right=10.5mm,top=14mm,bottom=14mm,headheight=15pt,headsep=3.2mm,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Be Vietnam Pro}[
+  BoldFont={Be Vietnam Pro SemiBold},
+  BoldItalicFont={Be Vietnam Pro SemiBold Italic},
+  ItalicFont={Be Vietnam Pro Italic}
+]
+\newfontfamily\extrabold{Be Vietnam Pro ExtraBold}
+\newfontfamily\movebold{Be Vietnam Pro SemiBold}
+\newfontfamily\movereg{Be Vietnam Pro}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{raster,skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={PLL 21 cong thuc - So hoc A4},
+  pdfsubject={21 cong thuc PLL - Fridrich/CFOP},
+  pdfauthor={Bien soan LaTeX}
+}
+
+\definecolor{ink}{HTML}{14213D}
+\definecolor{slate}{HTML}{475569}
+\definecolor{muted}{HTML}{7C8BA1}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{gA}{HTML}{2563EB}
+\definecolor{gB}{HTML}{0891B2}
+\definecolor{gC}{HTML}{D97706}
+\definecolor{gD}{HTML}{7C3AED}
+\definecolor{gE}{HTML}{E11D48}
+\definecolor{cc}{HTML}{B45309}
+\definecolor{pllyellow}{RGB}{248,239,0}
+\definecolor{pllblue}{RGB}{46,32,230}
+\definecolor{pllred}{RGB}{238,18,16}
+\definecolor{pllblueedge}{RGB}{20,10,110}
+\definecolor{pllrededge}{RGB}{110,16,16}
+\definecolor{pllgray}{RGB}{78,78,78}
+\definecolor{pllpillorange}{RGB}{254,142,2}
+\definecolor{pllpillgreen}{RGB}{0,188,2}
+\definecolor{pllpillblue}{RGB}{50,26,251}
+\definecolor{pllpillred}{RGB}{251,17,14}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% ---------- Header / Footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{line}\hrule width\headwidth height\headrulewidth}}
+\fancyhead[L]{%
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \fill[gA] (0,0) rectangle (1.1mm,1.1mm);
+    \fill[gB] (1.2mm,0) rectangle (2.3mm,1.1mm);
+    \fill[gC] (2.4mm,0) rectangle (3.5mm,1.1mm);
+    \fill[gD] (0,1.2mm) rectangle (1.1mm,2.3mm);
+    \fill[gE] (1.2mm,1.2mm) rectangle (2.3mm,2.3mm);
+    \fill[gA] (2.4mm,1.2mm) rectangle (3.5mm,2.3mm);
+  \end{tikzpicture}\hspace{1.6mm}%
+  {\small\movebold\color{ink}PLL 21 CÔNG THỨC}\hspace{1.4mm}{\footnotesize\color{slate}Sổ học A4 · Fridrich / CFOP}}
+\fancyhead[R]{{\footnotesize\color{slate}Trang \textbf{\color{ink}\thepage}\,/\,\pageref{LastPage}}}
+\fancyfoot[C]{{\fontsize{7.2}{8}\selectfont\color{muted}Nguồn: rubikstore.vn — 21 công thức PLL nâng cao (Rubik Ocean) · Bổ sung: CubingCompass 3×3×3 PLL đầy đủ}}
+
+% ---------- Helpers ----------
+\newcommand{\checkbox}[1][slate]{%
+  \begin{tikzpicture}[baseline=-0.55ex]
+    \draw[rounded corners=0.45pt, line width=0.45pt, #1] (0,0) rectangle (2.35mm,2.35mm);
+  \end{tikzpicture}%
+}
+
+\newenvironment{noteboxenv}[3]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=#1!42!white, boxrule=0.5pt, arc=2mm,
+    left=3mm, right=3mm, top=2.1mm, bottom=1.2mm, height=#2]
+  {\movebold\small\color{#1!85!black}#3}\par\vspace{1.6mm}%
+}{%
+  \end{tcolorbox}%
+}
+
+% group header: #1 number, #2 color, #3 count, #4 title, #5 desc, #6 codes
+\newcommand{\groupheader}[6]{%
+  \begin{tcolorbox}[enhanced, colback=#2!5!white, colframe=#2!55!white, boxrule=0.5pt, arc=2mm,
+    left=3.2mm, right=3mm, top=1.9mm, bottom=1.9mm,
+    borderline west={2.3pt}{0pt}{#2}, before skip=0pt, after skip=0pt]
+    {\extrabold\large\color{#2!88!black}NHÓM #1}\hspace{2.2mm}%
+    {\bfseries\color{ink}#4}\hfill{\bfseries\footnotesize\color{#2!85!black}#3 trường hợp · #6}\\[0.45mm]
+    {\footnotesize\color{slate}#5}
+  \end{tcolorbox}%
+}
+
+% PLL card: #1 number, #2 color, #3 image width, #4 figure, #5 main alg, #6 alt block, #7 code name
+\newcommand{\pllcard}[7]{%
+  \begin{tcolorbox}[enhanced, breakable=false, colback=white, colframe=#2!45!white,
+    boxrule=0.5pt, arc=1.8mm, left=2.2mm, right=2.2mm, top=1.7mm, bottom=1.7mm,
+    borderline west={1.7pt}{0pt}{#2}]
+    \begin{minipage}[c]{#3}
+      \centering #4
+    \end{minipage}\hspace{2.1mm}%
+    \begin{minipage}[c]{\dimexpr\linewidth-#3-2.1mm\relax}
+      \raggedright
+      \begin{tikzpicture}[baseline=(n.base)]
+        \node[circle, fill=#2, inner sep=0pt, minimum size=5.1mm, text=white,
+              font=\movebold\fontsize{7.3}{8}\selectfont] (n) {#1};
+      \end{tikzpicture}\hspace{1.1mm}%
+      {\fontsize{6.4}{7}\selectfont\bfseries\color{muted}PLL}%
+      \hspace{1.1mm}{\fontsize{8.0}{8.5}\selectfont\bfseries\color{#2!85!black}· #7}%
+      \hfill
+      \checkbox[#2!75!black]\,{\fontsize{6.8}{7}\selectfont\color{slate}đã thuộc}\par\vspace{0.8mm}
+      {\movebold\fontsize{9.25}{10.8}\selectfont\color{ink}#5\par}\vspace{0.4mm}
+      #6
+    \end{minipage}
+  \end{tcolorbox}%
+}
+
+\begin{document}
+% ================= PAGE 1 : Hero + legend + Group 1 + Group 2 =================
+\begin{tcolorbox}[enhanced, colback=ink, colframe=ink, arc=3mm, boxrule=0pt,
+  left=5mm, right=5mm, top=3.8mm, bottom=3.8mm, before skip=0pt, after skip=0pt]
+  \begin{minipage}[c]{0.68\linewidth}
+    {\fontsize{8}{9}\selectfont\bfseries\color{gD!45!white}3×3×3 · FRIDRICH / CFOP · PERMUTATION OF THE LAST LAYER}\par\vspace{1.1mm}
+    {\extrabold\fontsize{23.5}{25.5}\selectfont\color{white}PLL · 21 CÔNG THỨC}\par\vspace{1.1mm}
+    {\color{white!75!ink}\small Sổ học A4 — 4 nhóm hoán vị, sơ đồ mũi tên \& công thức web + CubingCompass}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.28\linewidth}
+    \raggedleft
+    {\extrabold\fontsize{27}{27}\selectfont\color{white}21}\,{\color{white!72!ink}\footnotesize trường hợp}\par\vspace{0.8mm}
+    {\color{white!68!ink}\footnotesize 36 WEB + 21 CC · 4 nhóm}
+  \end{minipage}
+\end{tcolorbox}
+\vspace{3mm}
+
+\begin{tcolorbox}[enhanced, colback=ink!2!white, colframe=line, boxrule=0.5pt, arc=2mm,
+  left=3.0mm, right=3.0mm, top=2.0mm, bottom=2.0mm, before skip=0pt, after skip=0pt]
+  {\fontsize{7.4}{8}\selectfont\bfseries\color{slate}KÝ HIỆU \& CÁCH ĐỌC SƠ ĐỒ PLL}\par\vspace{1.2mm}
+  \begin{minipage}[t]{0.49\linewidth}
+    {\fontsize{8.0}{10.0}\selectfont\color{ink}\RaggedRight
+    Nền vàng: mặt U đã định hướng xong (OLL hoàn tất).\par
+    \textbf{Mũi tên xanh} = hoán vị \textbf{cạnh}; \textbf{mũi tên đỏ} = hoán vị \textbf{góc}.\par
+    Mũi tên hai đầu = đổi chỗ 2 mảnh; vòng các mũi tên = chu trình 3 mảnh.\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    {\fontsize{8.0}{10.0}\selectfont\color{ink}\RaggedRight
+    Mỗi thẻ: \textbf{sơ đồ PLL} + \textbf{công thức chính in đậm}; dòng $\blacktriangleright$ là phương án thay thế.\par
+    Dòng \textbf{\color{cc}CC\#xx}: bổ sung từ CubingCompass; \textit{($\equiv$WEB)} = trùng công thức web, \textit{(AUF)} = khác góc AUF.\par
+    \textbf{l r u f}: wide move — \textbf{x y z}: xoay khối — \textbf{'}: ngược chiều — \textbf{2}: 180° — \textbf{( ) [ ] \{ \}}: nhóm nhịp.\par}
+  \end{minipage}
+\end{tcolorbox}
+\vspace{3mm}
+
+\groupheader{1}{gA}{4}{Hoán vị cạnh}{Edge Permutations Only}{Ua · Ub · Z · H}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.6mm, raster before skip=0mm, raster after skip=0mm]
+\pllcard{01}{gA}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllblueedge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (1.500,2.500) -- (2.574,1.426);
+\draw[pllblueedge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.500,1.500) -- (1.574,2.574);
+\draw[pllblueedge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,1.500) -- (0.395,1.500);
+\draw[pllblue, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (1.500,2.500) -- (2.574,1.426);
+\draw[pllblue, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.500,1.500) -- (1.574,2.574);
+\draw[pllblue, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,1.500) -- (0.395,1.500);
+\end{tikzpicture}
+}{[R~U'~R] U R U R U' R' U' R2}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y2) R2 U' R' U' R U R U R U' R\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#01\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} R U R' U R' U' R2 U' R' U R' U R\par}\vspace{0.35mm}
+}{Ua}
+\pllcard{02}{gA}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllblueedge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (1.500,2.500) -- (0.426,1.426);
+\draw[pllblueedge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.500,1.500) -- (2.605,1.500);
+\draw[pllblueedge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,1.500) -- (1.426,2.574);
+\draw[pllblue, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (1.500,2.500) -- (0.426,1.426);
+\draw[pllblue, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.500,1.500) -- (2.605,1.500);
+\draw[pllblue, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,1.500) -- (1.426,2.574);
+\end{tikzpicture}
+}{R2 U R U R' U' R' U' R' U R'}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y2) R' U R' U' R' U' R' U R U R2\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#02}\hspace{0.75mm} R' U R' U' R' U' R' U R U R2\par}\vspace{0.35mm}
+}{Ub}
+\pllcard{03}{gA}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllblueedge, line width=0.774mm, line cap=round, {Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}-{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (1.426,2.574) -- (2.574,1.426);
+\draw[pllblueedge, line width=0.774mm, line cap=round, {Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}-{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.426,1.574) -- (1.574,0.426);
+\draw[pllblue, line width=0.557mm, line cap=round, {Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}-{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (1.426,2.574) -- (2.574,1.426);
+\draw[pllblue, line width=0.557mm, line cap=round, {Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}-{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.426,1.574) -- (1.574,0.426);
+\end{tikzpicture}
+}{[U~R'~U'] R U' R U R U' R' U R U [R2~U'~R'~U]}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gA!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} M2 U M2 U M' U2 M2 U2 M' U2\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#03}\hspace{0.75mm} M2 U' M2 U' M' U2 M2 U2 M' U2\par}\vspace{0.35mm}
+}{Z}
+\pllcard{04}{gA}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllblueedge, line width=0.774mm, line cap=round, {Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}-{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (1.500,2.605) -- (1.500,0.395);
+\draw[pllblueedge, line width=0.774mm, line cap=round, {Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}-{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.395,1.500) -- (2.605,1.500);
+\draw[pllblue, line width=0.557mm, line cap=round, {Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}-{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (1.500,2.605) -- (1.500,0.395);
+\draw[pllblue, line width=0.557mm, line cap=round, {Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}-{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.395,1.500) -- (2.605,1.500);
+\end{tikzpicture}
+}{M2 U M2 U2 M2 U M2}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#04\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} M2 U M2 U2 M2 U M2\par}\vspace{0.35mm}
+}{H}
+\end{tcbraster}
+\vspace{3mm}
+\groupheader{2}{gB}{3}{Hoán vị góc}{Corner Permutations Only}{Aa · Ab · E}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.6mm, raster before skip=0mm, raster after skip=0mm]
+\pllcard{05}{gB}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,2.500) -- (0.426,0.426);
+\draw[pllrededge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.500,0.500) -- (2.605,0.500);
+\draw[pllrededge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,0.500) -- (2.500,2.605);
+\draw[pllred, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,2.500) -- (0.426,0.426);
+\draw[pllred, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.500,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,0.500) -- (2.500,2.605);
+\end{tikzpicture}
+}{l' U R' D2 R U' R' D2 R2}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#05}\hspace{0.75mm} R U R' F' r U R' U' r' F R2 U' R'\par}\vspace{0.35mm}
+}{Aa}
+\pllcard{06}{gB}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.500,2.500) -- (2.605,2.500);
+\draw[pllrededge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,2.500) -- (2.500,0.395);
+\draw[pllrededge, line width=0.774mm, line cap=round, -{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,0.500) -- (0.426,2.574);
+\draw[pllred, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.500,2.500) -- (2.605,2.500);
+\draw[pllred, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,2.500) -- (2.500,0.395);
+\draw[pllred, line width=0.557mm, line cap=round, -{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,0.500) -- (0.426,2.574);
+\end{tikzpicture}
+}{l U' R D2 R' U R D2 R2}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#06}\hspace{0.75mm} R U R2 F' r U R U' r' F R U' R'\par}\vspace{0.35mm}
+}{Ab}
+\pllcard{07}{gB}{25mm}{%
+\begin{tikzpicture}[x=7.237mm,y=-7.237mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.782mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.441mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.774mm, line cap=round, {Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}-{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (0.500,2.605) -- (0.500,0.395);
+\draw[pllrededge, line width=0.774mm, line cap=round, {Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}-{Stealth[length=2.388mm,width=1.809mm,inset=0.579mm]}] (2.500,2.605) -- (2.500,0.395);
+\draw[pllred, line width=0.557mm, line cap=round, {Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}-{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (0.500,2.605) -- (0.500,0.395);
+\draw[pllred, line width=0.557mm, line cap=round, {Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}-{Stealth[length=2.171mm,width=1.592mm,inset=0.579mm]}] (2.500,2.605) -- (2.500,0.395);
+\end{tikzpicture}
+}{x' [R~U'~R'~D] [R~U~R'~D'] [R~U~R'~D] [R~U'~R'~D']}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gB!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) x' [R~U'~R'~D] [R~U~R'~D'] [R~U~R'~D] [R~U'~R'~D']\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#07\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} X' R U' R' D R U R' D' R U R' D R U' R' D'\par}\vspace{0.35mm}
+}{E}
+\begin{tcolorbox}[enhanced, breakable=false, colback=gB!3!white, colframe=gB!38!white,
+  boxrule=0.5pt, arc=1.8mm, left=2.4mm, right=2.4mm, top=1.9mm, bottom=1.9mm, borderline west={1.7pt}{0pt}{gB}]
+  {\movebold\fontsize{9}{10}\selectfont\color{gB!85!black}MẸO NHÓM 2}\par\vspace{1mm}
+  {\fontsize{7.4}{8.9}\selectfont\color{slate}\raggedright Chỉ hoán vị góc — cạnh đã đúng hết. Aa/Ab là 3-cycle góc; E là hoán đổi chéo 2 cặp góc. Nhận biết bằng sơ đồ chỉ có mũi tên đỏ.\par}\vspace{1mm}
+  {\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.4mm}
+{\noindent\color{gB!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.4mm}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{3mm}
+
+\begin{tcolorbox}[enhanced, colback=gA!4!white, colframe=gA!45!white, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=1.9mm, bottom=1.9mm, borderline west={2pt}{0pt}{gA}, before skip=0pt, after skip=0pt]
+  {\movebold\small\color{gA!85!black}MẸO NHÓM 1 · HOÁN VỊ CẠNH}\par\vspace{1.2mm}
+  {\fontsize{8.1}{9.8}\selectfont\color{ink}\RaggedRight Ua và Ub là hai chiều của cùng một chu trình 3 cạnh. Z và H đều là hoán đổi 2 cặp cạnh — phân biệt bằng hướng các mũi tên xanh trên sơ đồ.\par}
+\end{tcolorbox}
+\vspace{2mm}
+
+\newpage
+% ================= PAGE 2 : Group 3 =================
+\groupheader{3}{gC}{10}{Hoán vị cả góc và cạnh}{Corner \& Edge Swap Permutations}{T · F · Ja · Jb · Ra · Rb · V · Y · Na · Nb}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.6mm, raster before skip=0mm, raster after skip=0mm]
+\pllcard{08}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (2.500,2.605) -- (2.500,0.395);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (2.500,2.605) -- (2.500,0.395);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.395,1.500) -- (2.605,1.500);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.395,1.500) -- (2.605,1.500);
+\end{tikzpicture}
+}{[R~U~R'~U'] R' F R2 U' R' U' [R~U~R'~F']}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#10\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} (R~U~R'~U') R' F R2 U' R' U' R U R' F'\par}\vspace{0.35mm}
+}{T}
+\pllcard{09}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.395,1.500) -- (2.605,1.500);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.395,1.500) -- (2.605,1.500);
+\end{tikzpicture}
+}{[R'~U~R~U'] R2 y' [R'~U'~R~U] y x [R~U~R'~U'] [R2~x~U']}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} R' U2 R' d' R' F' R2 U' R' U R' F R U' F\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#11}\hspace{0.75mm} R' U' F' (R~U~R'~U') R' F R2 U' R' U' R U R' U R\par}\vspace{0.35mm}
+}{F}
+\pllcard{10}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.426,1.574) -- (1.574,0.426);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.426,1.574) -- (1.574,0.426);
+\end{tikzpicture}
+}{[R'~U~L'] U2 [R~U'~R'~U2] [L~R~U']}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) L' U' L F L' U' L U L F' L2 U L U\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#09\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} R' U' R2 B R' U' R' U R B' R' U R\par}\vspace{0.35mm}
+}{Ja}
+\pllcard{11}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (2.500,2.605) -- (2.500,0.395);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (2.500,2.605) -- (2.500,0.395);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (1.426,2.574) -- (2.574,1.426);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (1.426,2.574) -- (2.574,1.426);
+\end{tikzpicture}
+}{[R~U~R'~F'] [R~U~R'~U'~R'~F] [R2~U'~R'~U']}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#08\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} R U R' F' (R~U~R'~U') R' F R2 U' R'\par}\vspace{0.35mm}
+}{Jb}
+\pllcard{12}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (1.574,2.574) -- (0.426,1.426);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (1.574,2.574) -- (0.426,1.426);
+\end{tikzpicture}
+}{[L~U2'~L'~U2'] L F' L' U' L U L F L2' U}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) [R~U~R'~F'] R U2 R' U2 R' F R U R U2 R' U'\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#15\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} R U' R' U' R U R D R' U' R D' R' U2 R'\par}\vspace{0.35mm}
+}{Ra}
+\pllcard{13}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.395,0.500) -- (2.605,0.500);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (1.426,2.574) -- (2.574,1.426);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (1.426,2.574) -- (2.574,1.426);
+\end{tikzpicture}
+}{[R'~U2~R~U2] R' F R U R' U' R' F' R2 U'}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#14\,{\normalfont\itshape(AUF)}}\hspace{0.75mm} R' U2 R U2 R' F (R~U~R'~U') R' F' R2\par}\vspace{0.35mm}
+}{Rb}
+\pllcard{14}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (2.574,2.574) -- (0.426,0.426);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (2.574,2.574) -- (0.426,0.426);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (2.574,1.574) -- (1.426,0.426);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (2.574,1.574) -- (1.426,0.426);
+\end{tikzpicture}
+}{[R'~U~R'~U'] [x2~y'] [R'~U~R'~U'] [l~R~U'] [R'~U~R] U}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} [R'~U~R'~d'] R' F' R2 U' R' U R' F R F\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#13}\hspace{0.75mm} R' U R' U' Y R' F' R2 U' R' U R' F R F\par}\vspace{0.35mm}
+}{V}
+\pllcard{15}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (2.574,2.574) -- (0.426,0.426);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (2.574,2.574) -- (0.426,0.426);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.426,1.574) -- (1.574,0.426);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.426,1.574) -- (1.574,0.426);
+\end{tikzpicture}
+}{[F~R~U'~R'~U'~R~U~R'~F'] [R~U~R'~U'] [R'~F~R~F']}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#12\,{\normalfont\itshape($\equiv$WEB)}}\hspace{0.75mm} F R U' R' U' R U R' F' (R~U~R'~U') R' F R F'\par}\vspace{0.35mm}
+}{Y}
+\pllcard{16}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (2.574,2.574) -- (0.426,0.426);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (2.574,2.574) -- (0.426,0.426);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (1.500,2.605) -- (1.500,0.395);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (1.500,2.605) -- (1.500,0.395);
+\end{tikzpicture}
+}{\{L~U'~R~U2~L'~U~R'\} \{L~U'~R~U2~L'~U~R'\} U}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) \{L~U'~R~U2~L'~U~R'\} \{L~U'~R~U2~L'~U~R'\} U'\par}\vspace{0.35mm}
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) [R~U'~R'~U] l U F U' R' F' R U' R U l' U R'\par}\vspace{0.35mm}
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (z) D R' U R2 D' R D U' R' U R2 D' R U' R\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#16}\hspace{0.75mm} R U R' U R U R' F' (R~U~R'~U') R' F R2 U' R' U2 R U' R'\par}\vspace{0.35mm}
+}{Na}
+\pllcard{17}{gC}{22.5mm}{%
+\begin{tikzpicture}[x=6.509mm,y=-6.509mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.703mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.397mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (0.426,2.574) -- (2.574,0.426);
+\draw[pllred, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (0.426,2.574) -- (2.574,0.426);
+\draw[pllblueedge, line width=0.697mm, line cap=round, {Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}-{Stealth[length=2.148mm,width=1.627mm,inset=0.521mm]}] (1.500,2.605) -- (1.500,0.395);
+\draw[pllblue, line width=0.501mm, line cap=round, {Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}-{Stealth[length=1.953mm,width=1.432mm,inset=0.521mm]}] (1.500,2.605) -- (1.500,0.395);
+\end{tikzpicture}
+}{\{R'~U~L'~U2~R~U'~L\} \{R'~U~L'~U2~R~U'~L\} U'}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) \{R'~U~L'~U2~R~U'~L\} \{R'~U~L'~U2~R~U'~L\} U\par}\vspace{0.35mm}
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (z) U' R D' R2' U R' D U' R D' R2' U R' D R'\par}\vspace{0.35mm}
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gC!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y) R' U R' F R F' R U' R' F' U F R U R' U' R\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#17}\hspace{0.75mm} R' U' R U2 R' U' R2 B R' U' R' U R B' R' U R U R' U R\par}\vspace{0.35mm}
+}{Nb}
+\end{tcbraster}
+\vspace{2.8mm}
+\begin{noteboxenv}{gC}{60mm}{Ghi chú nhóm 3 · Hoán vị cả góc và cạnh — mẹo nhận dạng và công thức riêng}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{gC!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+\end{noteboxenv}
+\newpage
+% ================= PAGE 3 : Group 4 + tracker + notes =================
+\groupheader{4}{gD}{4}{Hoán vị cả góc và cạnh chữ G}{Corner \& Edge Cycle Permutations (G perms)}{Ga · Gb · Gc · Gd}\vspace{2.2mm}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=4mm, raster row skip=2.6mm, raster before skip=0mm, raster after skip=0mm]
+\pllcard{18}{gD}{24.5mm}{%
+\begin{tikzpicture}[x=7.092mm,y=-7.092mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,2.500) -- (0.500,0.395);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,0.500) -- (2.605,0.500);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,0.500) -- (0.426,2.574);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,2.500) -- (0.500,0.395);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,0.500) -- (0.426,2.574);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,1.500) -- (2.605,1.500);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,1.500) -- (1.426,0.426);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (1.500,0.500) -- (0.426,1.574);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,1.500) -- (2.605,1.500);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,1.500) -- (1.426,0.426);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (1.500,0.500) -- (0.426,1.574);
+\end{tikzpicture}
+}{[R2~u] R' U R' U' R u' R2 y' [R'~U~R]}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#18}\hspace{0.75mm} R2 u R' U R' U' R u' R2 F' U F\par}\vspace{0.35mm}
+}{Ga}
+\pllcard{19}{gD}{24.5mm}{%
+\begin{tikzpicture}[x=7.092mm,y=-7.092mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,2.500) -- (2.500,0.395);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,0.500) -- (2.574,2.574);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,0.500) -- (0.395,0.500);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,2.500) -- (2.500,0.395);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,0.500) -- (2.574,2.574);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,0.500) -- (0.395,0.500);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (1.500,2.500) -- (1.500,0.395);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,1.500) -- (1.426,2.574);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (1.500,0.500) -- (2.574,1.574);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (1.500,2.500) -- (1.500,0.395);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,1.500) -- (1.426,2.574);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (1.500,0.500) -- (2.574,1.574);
+\end{tikzpicture}
+}{[L'~U'~L] y' \{R2~u~R'~U~R~U'~R~u'~R2\}}{%
+{\fontsize{7.85}{9.4}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\color{gD!85!black}\tiny$\blacktriangleright$}\hspace{0.7mm} (y2) [R'~U'~R] y \{R2~u~R'~U~R~U'~R~u'~R2\}\par}\vspace{0.35mm}
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#19}\hspace{0.75mm} F' U' F R2 u R' U R U' R u' R2\par}\vspace{0.35mm}
+}{Gb}
+\pllcard{20}{gD}{24.5mm}{%
+\begin{tikzpicture}[x=7.092mm,y=-7.092mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,2.500) -- (2.605,2.500);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,2.500) -- (0.426,0.426);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,0.500) -- (0.500,2.605);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,2.500) -- (2.605,2.500);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,2.500) -- (0.426,0.426);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,0.500) -- (0.500,2.605);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (1.500,2.500) -- (0.426,1.426);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,1.500) -- (2.605,1.500);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,1.500) -- (1.426,2.574);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (1.500,2.500) -- (0.426,1.426);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,1.500) -- (2.605,1.500);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,1.500) -- (1.426,2.574);
+\end{tikzpicture}
+}{[R2~u'] R U' R U R' u R2 y [R~U'~R']}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#20}\hspace{0.75mm} R2 F2 R U2 R U2 R' F (R~U~R'~U') R' F R2\par}\vspace{0.35mm}
+}{Gc}
+\pllcard{21}{gD}{24.5mm}{%
+\begin{tikzpicture}[x=7.092mm,y=-7.092mm]
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,0.048) rectangle (0.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,0.048) rectangle (1.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,0.048) rectangle (2.953,0.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,1.048) rectangle (0.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,1.048) rectangle (1.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,1.048) rectangle (2.953,1.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (0.048,2.047) rectangle (0.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (1.048,2.047) rectangle (1.953,2.953);
+\filldraw[fill=pllyellow, draw=pllgray!52, line width=0.20pt, rounded corners=0.766mm] (2.047,2.047) rectangle (2.953,2.953);
+\draw[pllgray, line width=0.58pt, line join=round, line cap=round] (0.095,-0.060) -- (0.925,-0.060) -- (1.000,0.008) -- (1.075,-0.060) -- (1.925,-0.060) -- (2.000,0.008) -- (2.075,-0.060) -- (2.906,-0.060) .. controls (3.002,-0.060) and (3.061,-0.002) .. (3.061,0.095) -- (3.061,0.925) -- (2.993,1.000) -- (3.061,1.075) -- (3.061,1.925) -- (2.993,2.000) -- (3.061,2.075) -- (3.061,2.906) .. controls (3.061,3.002) and (3.002,3.061) .. (2.906,3.061) -- (2.075,3.061) -- (2.000,2.993) -- (1.925,3.061) -- (1.075,3.061) -- (1.000,2.993) -- (0.925,3.061) -- (0.095,3.061) .. controls (-0.002,3.061) and (-0.060,3.002) .. (-0.060,2.906) -- (-0.060,2.075) -- (0.008,2.000) -- (-0.060,1.925) -- (-0.060,1.075) -- (0.008,1.000) -- (-0.060,0.925) -- (-0.060,0.155) .. controls (-0.060,0.059) and (-0.002,-0.060) .. (0.095,-0.060) -- cycle;
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,-0.217) rectangle (0.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,-0.217) rectangle (1.920,-0.095);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,-0.217) rectangle (2.920,-0.095);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,0.080) rectangle (3.217,0.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,1.080) rectangle (3.217,1.920);
+\filldraw[fill=pllpillblue, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (3.095,2.080) rectangle (3.217,2.920);
+\filldraw[fill=pllpillgreen, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (0.080,3.095) rectangle (0.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (1.080,3.095) rectangle (1.920,3.217);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (2.080,3.095) rectangle (2.920,3.217);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,0.080) rectangle (-0.095,0.920);
+\filldraw[fill=pllpillred, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,1.080) rectangle (-0.095,1.920);
+\filldraw[fill=pllpillorange, draw=pllgray, line width=0.30pt, rounded corners=0.433mm] (-0.217,2.080) rectangle (-0.095,2.920);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,2.500) -- (0.500,0.395);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,0.500) -- (2.605,0.500);
+\draw[pllrededge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (2.500,0.500) -- (0.426,2.574);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,2.500) -- (0.500,0.395);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,0.500) -- (2.605,0.500);
+\draw[pllred, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (2.500,0.500) -- (0.426,2.574);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (1.500,2.500) -- (1.500,0.395);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (0.500,1.500) -- (1.574,2.574);
+\draw[pllblueedge, line width=0.759mm, line cap=round, -{Stealth[length=2.340mm,width=1.773mm,inset=0.567mm]}] (1.500,0.500) -- (0.426,1.574);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (1.500,2.500) -- (1.500,0.395);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (0.500,1.500) -- (1.574,2.574);
+\draw[pllblue, line width=0.546mm, line cap=round, -{Stealth[length=2.128mm,width=1.560mm,inset=0.567mm]}] (1.500,0.500) -- (0.426,1.574);
+\end{tikzpicture}
+}{[R~U~R'] y' R2 u' R U' R' U R' u R2}{%
+{\fontsize{7.55}{9.0}\selectfont\color{slate}\raggedright\hangindent=2.3mm\hangafter=1 {\fontsize{6.6}{7.2}\selectfont\bfseries\color{cc}CC\#21}\hspace{0.75mm} R2 F' R U R U' R' F' R U2 R' U2 R' F2 R2\par}\vspace{0.35mm}
+}{Gd}
+\end{tcbraster}
+\vspace{3mm}
+\begin{tcolorbox}[enhanced, colback=gD!4!white, colframe=gD!45!white, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=2mm, bottom=2mm, borderline west={2pt}{0pt}{gD}, before skip=0pt, after skip=0pt]
+  {\movebold\small\color{gD!85!black}MẸO NHỚ NHANH 21 CASE PLL}\par\vspace{1.5mm}
+  \begin{minipage}[t]{0.49\linewidth}
+    {\fontsize{7.9}{9.6}\selectfont\color{ink}\RaggedRight
+    \textbf{Cặp đối xứng}: Ua $\leftrightarrow$ Ub · Aa $\leftrightarrow$ Ab · Ja $\leftrightarrow$ Jb · Ra $\leftrightarrow$ Rb · Na $\leftrightarrow$ Nb.\par
+    \textbf{Chỉ cạnh (xanh)}: Ua, Ub, Z, H — \textbf{chỉ góc (đỏ)}: Aa, Ab, E.\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    {\fontsize{7.9}{9.6}\selectfont\color{ink}\RaggedRight
+    \textbf{Hoán đổi 2 cặp}: T, Y, F, V (mũi tên hai đầu).\par
+    \textbf{G perms (Ga–Gd)}: 4 biến thể xoay vòng — nhìn hướng khối 2×2 và vị trí cặp đèn pha.\par}
+  \end{minipage}
+\end{tcolorbox}
+
+\vspace{3mm}
+\begin{tcolorbox}[enhanced, colback=white, colframe=line, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=2.0mm, bottom=2.2mm, before skip=0pt, after skip=0pt]
+  {\movebold\small\color{ink}BẢNG THEO DÕI TIẾN ĐỘ — 21 CASE PLL}\hfill{\fontsize{7.2}{8}\selectfont\color{slate}Tick sau khi giải đúng 3 lần liên tiếp · màu theo nhóm}\par\vspace{1.6mm}
+  \makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}01}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gA!85!black}Ua}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}02}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gA!85!black}Ub}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}03}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gA!85!black}Z}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gA!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}04}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gA!85!black}H}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}05}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gB!85!black}Aa}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}06}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gB!85!black}Ab}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gB!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}07}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gB!85!black}E}}}\par\vspace{1.2mm}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}08}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}T}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}09}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}F}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}10}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Ja}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}11}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Jb}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}12}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Ra}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}13}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Rb}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}14}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}V}}}\par\vspace{1.2mm}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}15}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Y}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}16}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Na}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gC!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}17}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gC!85!black}Nb}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}18}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gD!85!black}Ga}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}19}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gD!85!black}Gb}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}20}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gD!85!black}Gc}}}\makebox[\dimexpr 0.14\linewidth\relax][l]{\checkbox[{gD!75!black}]\,\makebox[4.4mm][l]{\fontsize{7.5}{8}\selectfont\color{slate}21}\,\makebox[5.4mm][l]{\fontsize{7.5}{8}\selectfont\bfseries\color{gD!85!black}Gd}}}\par\vspace{1.2mm}
+\end{tcolorbox}
+
+\vspace{2.8mm}
+\vspace{3mm}
+\begin{tcolorbox}[enhanced, colback=gC!4!white, colframe=gC!45!white, boxrule=0.5pt, arc=2mm,
+  left=3.2mm, right=3.2mm, top=2mm, bottom=2mm, borderline west={2pt}{0pt}{gC}, before skip=0pt, after skip=0pt]
+  {\movebold\small\color{gC!85!black}LỘ TRÌNH HỌC PLL GỢI Ý}\hfill{\fontsize{7.2}{8}\selectfont\color{slate}Nhận diện theo sơ đồ mũi tên trước — sau đó mới luyện tốc độ}\par\vspace{1.6mm}
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gA!85!black}\bfseries BƯỚC 1 · NHÓM 1}\par\vspace{0.5mm}
+    {\fontsize{7.6}{9.1}\selectfont\color{ink}\RaggedRight Ua, Ub, Z, H: chỉ hoán vị cạnh, dễ nhận ra nhờ sơ đồ chỉ có mũi tên xanh.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gB!85!black}\bfseries BƯỚC 2 · NHÓM 2}\par\vspace{0.5mm}
+    {\fontsize{7.6}{9.1}\selectfont\color{ink}\RaggedRight Aa, Ab, E: chỉ hoán vị góc; sơ đồ chỉ có mũi tên đỏ. Học Aa/Ab theo cặp.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gC!85!black}\bfseries BƯỚC 3 · NHÓM 3}\par\vspace{0.5mm}
+    {\fontsize{7.6}{9.1}\selectfont\color{ink}\RaggedRight T, Y, J, R, F, V, N: nhóm phổ biến; ưu tiên T, Y, Ja/Jb rồi mới tới Na/Nb.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}
+    {\fontsize{7.1}{8.2}\selectfont\color{gD!85!black}\bfseries BƯỚC 4 · NHÓM 4}\par\vspace{0.5mm}
+    {\fontsize{7.6}{9.1}\selectfont\color{ink}\RaggedRight Ga–Gd: khó nhận nhất, học cuối theo cặp đối xứng và luyện slow-solve.}
+  \end{minipage}
+\end{tcolorbox}
+\begin{noteboxenv}{slate}{64mm}{GHI CHÚ TỰ DO · MẸO NHẬN DẠNG, CÔNG THỨC RIÊNG VÀ CÂU HỎI CẦN ÔN LẠI}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+{\noindent\color{slate!32!gray}\leaders\hbox to 1.15mm{\hss.\hss}\hfill\kern0pt\par}\vspace{1.95mm}
+\end{noteboxenv}
+\end{document}
