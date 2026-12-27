@@ -648,3 +648,73 @@ input[type="range"]#speedSlider::-moz-range-track { height: 7px; border-radius: 
   .timer-display { font-size: 48px; }
   .solve-index { display: none; }
 }
+
+/* ---------- Cube faces preview (timer scramble) ---------- */
+.cube-net-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 14px 16px 16px;
+}
+.cube-net-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 4px 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.cube-net-head h2 { margin: 0; font-size: 15px; }
+.cube-net-sub { font-size: 11px; color: var(--muted); }
+.cube-net-body {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px 28px; flex-wrap: wrap;
+}
+.cube-net {
+  --net-cell: clamp(16px, 5.2vw, 23px);
+  display: grid;
+  grid-template-areas:
+    ". u . ."
+    "l f r b"
+    ". d . .";
+  grid-template-columns: repeat(4, auto);
+  gap: 7px;
+  justify-content: center;
+  align-items: start;
+}
+.net-face-slot { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.net-face-label {
+  font-size: 9.5px; font-weight: 800; letter-spacing: .08em;
+  color: var(--muted); line-height: 1;
+}
+.net-face {
+  display: grid; grid-template-columns: repeat(3, var(--net-cell)); grid-template-rows: repeat(3, var(--net-cell));
+  gap: 2px; padding: 4px; border-radius: 7px; background: #0c1424;
+  box-shadow: 0 2px 6px rgba(15,27,53,.16);
+}
+.net-sticker {
+  display: block; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(12,20,36,.08);
+}
+.c-U { background: #ffd500; }
+.c-D { background: #f5f7fa; }
+.c-F { background: #2563eb; }
+.c-B { background: #059669; }
+.c-R { background: #e11d48; }
+.c-L { background: #f97316; }
+.net-legend {
+  display: grid; grid-template-columns: repeat(2, minmax(112px, auto));
+  gap: 7px 16px; align-content: center;
+}
+.legend-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--slate); white-space: nowrap;
+}
+.legend-item b { color: var(--ink); font-size: 11.5px; }
+.legend-swatch {
+  width: 13px; height: 13px; border-radius: 4px;
+  border: 1px solid rgba(15,27,53,.16); flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .cube-net-card { border-radius: 14px; padding: 12px; }
+  .cube-net-head { margin-bottom: 10px; }
+  .cube-net-head h2 { font-size: 14px; }
+  .cube-net-sub { font-size: 10.5px; }
+  .cube-net-body { gap: 12px 18px; }
+  .net-legend { gap: 6px 14px; }
+}

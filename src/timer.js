@@ -1,6 +1,7 @@
 // cstimer-style 3x3 timer: random scramble, Space/touch controls,
 // optional 15s WCA inspection, localStorage history, stats and JSON import/export.
 import { t, getLang } from './i18n.js';
+import { CubeState } from './cube.js';
 
 const HISTORY_KEY = 'cfop-web-timer-history-v1';
 const SETTINGS_KEY = 'cfop-web-timer-settings-v1';
@@ -45,6 +46,39 @@ export function generateScramble(length = SCRAMBLE_LENGTH) {
     lastAxis = axis;
   }
   return moves.join(' ');
+}
+
+// Coordinates for reading each face in a standard unfolded cube net:
+//         U
+//     L   F   R   B
+//         D
+const FACE_VIEW = {
+  U: { normal: [0, 1, 0], at: (r, c) => [c - 1, 1, r - 1] },
+  D: { normal: [0, -1, 0], at: (r, c) => [c - 1, -1, 1 - r] },
+  F: { normal: [0, 0, 1], at: (r, c) => [c - 1, 1 - r, 1] },
+  B: { normal: [0, 0, -1], at: (r, c) => [1 - c, 1 - r, -1] },
+  L: { normal: [-1, 0, 0], at: (r, c) => [-1, 1 - r, c - 1] },
+  R: { normal: [1, 0, 0], at: (r, c) => [1, 1 - r, 1 - c] },
+};
+
+export function scrambleFaceColors(scramble) {
+  const st = new CubeState();
+  try {
+    st.applyAlg(scramble || '');
+  } catch {
+    return null;
+  }
+  const faces = {};
+  for (const [face, spec] of Object.entries(FACE_VIEW)) {
+    const cells = [];
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        cells.push(st.colorAt(spec.at(r, c), spec.normal) || 'D');
+      }
+    }
+    faces[face] = cells;
+  }
+  return faces;
 }
 
 export function formatTime(ms) {
@@ -206,6 +240,18 @@ export class TimerView {
             </div>
           </div>
           <div class="timer-stats" id="timerStats"></div>
+          <div class="cube-net-card">
+            <div class="cube-net-head">
+              <h2>${esc(t('timer.netTitle'))}</h2>
+              <span class="cube-net-sub">${esc(t('timer.netHint'))}</span>
+            </div>
+            <div class="cube-net-body">
+              <div class="cube-net" id="timerNet" role="img"></div>
+              <div class="net-legend">
+                ${['U', 'D', 'F', 'B', 'R', 'L'].map((f) => `<span class="legend-item"><i class="legend-swatch c-${f}"></i><b>${f}</b><span>${esc(t(`color.${f}`))}</span></span>`).join('')}
+              </div>
+            </div>
+          </div>
         </div>
         <div class="timer-history-card">
           <div class="history-head">
@@ -233,6 +279,7 @@ export class TimerView {
       inspectToggle: q('#inspectToggle'),
       btnReset: q('#btnTimerReset'),
       stats: q('#timerStats'),
+      net: q('#timerNet'),
       historyList: q('#timerHistoryList'),
       historyCount: q('#timerHistoryCount'),
       clearBtn: q('#btnClearHistory'),
@@ -637,6 +684,21 @@ export class TimerView {
   updateScrambleUI() {
     if (this.els.scramble) this.els.scramble.textContent = this.currentScramble;
     this.updateCopyButton();
+    this.updateNetUI();
+  }
+
+  updateNetUI() {
+    if (!this.els.net) return;
+    const faces = scrambleFaceColors(this.currentScramble);
+    const faceHtml = (face) => {
+      const colors = faces?.[face] || Array(9).fill('U');
+      return `<div class="net-face-slot" style="grid-area:${face.toLowerCase()}">
+        <span class="net-face-label">${face}</span>
+        <div class="net-face">${colors.map((c) => `<span class="net-sticker c-${c}"></span>`).join('')}</div>
+      </div>`;
+    };
+    this.els.net.setAttribute('aria-label', t('timer.netAria', { scramble: this.currentScramble }));
+    this.els.net.innerHTML = ['U', 'L', 'F', 'R', 'B', 'D'].map(faceHtml).join('');
   }
 
   updateCopyButton() {

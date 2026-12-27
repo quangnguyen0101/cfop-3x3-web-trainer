@@ -11,7 +11,7 @@ Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **
 - **Tốc độ**: thanh trượt từ `0.1×` đến `2×`
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
 - **Song ngữ Việt / English**: mặc định tiếng Việt, chuyển bằng nút `VI | EN` ở góc trên phải; lựa chọn được lưu lại
-- **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; kiểm tra 15 giây WCA tùy chọn; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
+- **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; kiểm tra 15 giây WCA tùy chọn; xem trước **6 mặt Rubik** dạng khai triển 2D theo scramble hiện tại; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
 - **Responsive**: tối ưu cho PC, laptop, tablet, phone; sidebar dạng drawer trên màn hình nhỏ, thanh tab cuộn ngang và vùng chạm lớn
 
 ## Chạy local
@@ -92,6 +92,7 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 
 ### 6. Bấm giờ & thống kê
 - Tab **Bấm giờ** tạo scramble 3×3 ngẫu nhiên 20 move, có nút tạo scramble mới và sao chép.
+- Khung **Sáu mặt Rubik sau scramble** hiển thị sơ đồ khai triển 2D (`U / L F R B / D`) đúng theo trạng thái scramble hiện tại, kèm chú giải màu; tự cập nhật khi tạo scramble mới, sau mỗi lần giải và khi đổi ngôn ngữ.
 - Giữ `Space` (hoặc chạm/giữ vùng đồng hồ) khoảng 0,3 giây để chuyển sang trạng thái sẵn sàng (đỏ → xanh), thả để bắt đầu; bấm `Space` hoặc chạm lần nữa để dừng.
 - Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
 - Mỗi lần giải lưu `localStorage` cùng scramble và thời điểm; thống kê **Best / Mean / Ao5 / Ao12** (Ao5/Ao12 bỏ giá trị tốt nhất và xấu nhất, DNF tính là giá trị xấu nhất).
