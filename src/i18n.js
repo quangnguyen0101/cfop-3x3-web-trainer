@@ -1,0 +1,500 @@
+// Lightweight i18n: Vietnamese (default) + English.
+// Formula strings, case codes and move notation are never translated.
+
+const STORAGE_KEY = 'cfop-web-lang';
+const SUPPORTED = ['vi', 'en'];
+
+let lang = 'vi';
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (SUPPORTED.includes(saved)) lang = saved;
+} catch {}
+
+const DICT = {
+  vi: {
+    'meta.title': 'CFOP 3×3 · Web Trainer 119 case',
+    'meta.description': 'Web trainer CFOP 3x3: xem và kiểm chứng 119 trường hợp F2L, OLL, PLL bằng cube 3D, kèm bấm giờ và thống kê.',
+    'brand.subtitle': 'Web Trainer · 119 trường hợp · Cube 3D',
+    'nav.aria': 'Chọn phần',
+    'tabs.timer': 'Bấm giờ',
+    'tabs.verify': 'Kiểm chứng',
+    'lang.aria': 'Ngôn ngữ',
+    'lang.viTitle': 'Tiếng Việt',
+    'lang.enTitle': 'English',
+    'topStats': '<b>{cases}</b> case · <b>{formulas}</b> công thức<br>{web} web + {cc} CubingCompass',
+    'sound.mute': 'Tắt âm thanh',
+    'sound.unmute': 'Bật âm thanh',
+    'sidebar.aria': 'Danh sách case',
+    'sidebar.title': 'Danh sách case',
+    'sidebar.toggleTitle': 'Mở danh sách case',
+    'sidebar.closeTitle': 'Đóng danh sách case',
+    'sidebar.searchPlaceholder': 'Tìm số case, tên, công thức…',
+    'sidebar.progress': 'Đã thuộc {done}/{total} case',
+    'sidebar.empty': 'Không tìm thấy case phù hợp.',
+    'sidebar.group': 'Nhóm {group} · {title}',
+    'sidebar.caseSubOne': '{n} công thức',
+    'sidebar.caseSubMany': '{n} công thức',
+    'sidebar.caseSubCCOne': '{n} công thức · {cc} CC',
+    'sidebar.caseSubCCMany': '{n} công thức · {cc} CC',
+    'sidebar.masteredTitle': 'Đã thuộc',
+    'sidebar.notMasteredTitle': 'Chưa đánh dấu',
+    'case.f2lTitle': 'Trường hợp {num}',
+    'case.badgeTotal': '{n} tổng công thức',
+    'case.eyebrow': '{section} · Nhóm {group} · {title}',
+    'case.note': 'Ghi chú:',
+    'case.mastered': 'Đã thuộc',
+    'case.markMastered': 'Đánh dấu đã thuộc',
+    'formula.webGroup': 'Công thức web · {n}',
+    'formula.tagMain': 'Chính',
+    'formula.tagAlt': 'Thay thế',
+    'formula.tagExtra': 'Bổ sung',
+    'formula.selectedHint': 'Đang chọn · Bấm để chọn công thức',
+    'formula.selectHint': 'Bấm để chọn công thức',
+    'formula.try': '▶ Chạy thử',
+    'viewer.hint': 'Kéo để xoay cube · lăn chuột để zoom · Ô xám = phần không cần quan sát',
+    'step.title': 'Hướng dẫn từng bước',
+    'step.start': '↺ Bắt đầu',
+    'step.prev': '◀ Bước trước',
+    'step.next': 'Bước tiếp ▶',
+    'step.startTitle': 'Tua lại về trạng thái case và bắt đầu từ bước 0',
+    'step.prevTitle': 'Lùi lại một bước',
+    'step.nextTitle': 'Thực hiện move tiếp theo trong công thức',
+    'step.info': 'Bước {i} / {n}',
+    'controls.demo': '▶ Phát toàn bộ công thức',
+    'controls.demoTitle': 'Tua cube về trạng thái case rồi phát toàn bộ công thức đang chọn',
+    'controls.stop': '⏹ Dừng',
+    'controls.subtitle': 'Công cụ kiểm tra / đối chiếu',
+    'controls.scrambleMain': '⟲ Tua về case chuẩn',
+    'controls.scrambleMainTitle': 'Tua cube về trạng thái của case tính từ công thức web chính',
+    'controls.playCurrent': '▶ Chạy thử công thức này',
+    'controls.playCurrentTitle': 'Thực thi công thức đang chọn ngay từ trạng thái cube hiện tại, không tua lại',
+    'controls.reset': '↺ Cube đã giải',
+    'controls.resetTitle': 'Xóa trạng thái hiện tại và đưa cube về cube đã giải',
+    'controls.hintHtml': '<strong>Đối chiếu nhanh:</strong> bấm <em>Tua về case chuẩn</em> → chọn công thức khác → bấm <em>Chạy thử công thức này</em>. Nếu cube về trạng thái giải thì công thức đó khớp với case.',
+    'speed.label': 'Tốc độ phát',
+    'speed.slow': 'Chậm',
+    'speed.fast': 'Nhanh',
+    'speed.aria': 'Tốc độ phát',
+    'tokens.label': 'Trình tự move',
+    'tokens.empty': 'Không có move',
+    'tokens.moveCount': '· {i}/{n} move',
+    'tokens.moveTotal': '· {n} move',
+    'tokens.steps': '· {i}/{n} bước',
+    'status.ready': 'Sẵn sàng',
+    'status.stepInit': 'Bước 0 / {n} · Đã tua về trạng thái case — bấm “Bước tiếp ▶”',
+    'status.stepReady': 'Bước 0 / {n} · Cube ở trạng thái case — bấm “Bước tiếp ▶” để đi từng bước',
+    'status.stepMove': 'Bước {i}/{n}: {tok}',
+    'status.done': 'Hoàn tất — cube đã giải ✓',
+    'status.stepDone': 'Đã xong bước {i}/{n} · Bước tiếp theo: {next}',
+    'status.stepAtZero': 'Đang ở bước 0 / {n}',
+    'status.stepBackZero': 'Đã về bước 0 / {n}',
+    'status.stepBack': 'Đã lùi về bước {i} / {n} · Bước tiếp theo: {next}',
+    'status.formulaSelected': 'Đã chọn công thức — bấm “Bước tiếp ▶” để đi từng bước, “Phát toàn bộ công thức” để chạy hết, hoặc dùng “Tua về case chuẩn” + “Chạy thử công thức này” để đối chiếu',
+    'status.scrambleThenPlay': 'Đã tua về case · bắt đầu chạy…',
+    'status.playing': 'Đang chạy…',
+    'status.runningMove': 'Đang chạy: {tok} ({i}/{n})',
+    'status.stopped': 'Đã dừng',
+    'status.scrambleMainDone': 'Đã tua về case chuẩn (theo công thức chính) — chọn công thức khác rồi bấm “Chạy thử công thức này” để đối chiếu',
+    'status.resetSolved': 'Cube đã về trạng thái giải',
+
+    'verify.eyebrow': 'CHẨN ĐOÁN CÔNG THỨC',
+    'verify.title': 'Kiểm chứng {cases} case &amp; {formulas} công thức',
+    'verify.desc': 'Chạy trực tiếp bằng simulator JavaScript: kiểm tra cú pháp, round-trip nghịch đảo, độ phủ CubingCompass và đối chiếu F2L trên cùng trạng thái scramble.',
+    'verify.rerun': '↻ Chạy lại kiểm chứng',
+    'verify.totalCases': 'Tổng case',
+    'verify.totalCasesSub': 'F2L 41 · OLL 57 · PLL 21',
+    'verify.roundtrip': 'Round-trip parser',
+    'verify.roundtripPass': 'Tất cả công thức giải được sau khi tua nghịch đảo',
+    'verify.roundtripFail': '{n} công thức lỗi',
+    'verify.coverage': 'Phủ CubingCompass',
+    'verify.coverageMissing': 'Thiếu: {list}',
+    'verify.coverageOk': '{total}/{total} case có công thức CC',
+    'verify.f2l': 'Đối chiếu F2L',
+    'verify.f2lSub': '{checked} công thức kiểm tra · {skipped} bỏ qua do AUF',
+    'verify.bySection': 'Độ phủ theo phần',
+    'verify.thSection': 'Phần',
+    'verify.thCases': 'Case',
+    'verify.thWeb': 'Web',
+    'verify.thCC': 'CubingCompass',
+    'verify.thStatus': 'Trạng thái',
+    'verify.withCC': '{with}/{cases} case có CC',
+    'verify.results': 'Kết quả kiểm tra',
+    'verify.pass': 'PASS',
+    'verify.allPass': 'Tất cả kiểm tra tự động đều đạt.',
+    'verify.issuesSummary': '<strong>{n}</strong> vấn đề cần xem xét ({hard} lỗi kỹ thuật, {f2l} công thức F2L không khớp thế chính).',
+    'verify.thCase': 'Case',
+    'verify.thFormula': 'Công thức',
+    'verify.thMoves': 'Chuỗi move',
+    'verify.thIssue': 'Vấn đề',
+    'verify.issueF2L': 'Không khớp thế chính',
+    'verify.issueError': 'Lỗi',
+    'verify.openCase': 'Mở case →',
+    'verify.howTitle': 'Cách kiểm chứng hoạt động',
+    'verify.how1': '<strong>1. Round-trip parser ({total}/{total}):</strong> tua cube về trạng thái nghịch đảo của công thức rồi thực thi công thức — phải quay về cube giải. Bước này bắt lỗi cú pháp move, ký hiệu lạ hoặc lỗi parser.',
+    'verify.how2': '<strong>2. Đối chiếu F2L ({checked} công thức):</strong> lấy trạng thái scramble từ <em>công thức chính web</em>, sau đó chạy từng công thức thay thế / CubingCompass. Công thức phải giải xong cross + cả 4 slot F2L (các mảnh tầng cuối được phép chưa giải). Các công thức CC có nhãn AUF được bỏ qua tự động.',
+    'verify.how3': '<strong>3. Phủ CubingCompass:</strong> kiểm tra mỗi case F2L/OLL/PLL đều có công thức bổ sung CC và đúng số lượng 119 cặp.',
+    'verify.how4': '<strong>4. OLL / PLL:</strong> kiểm tra cú pháp, round-trip và độ phủ CC tự động; để đối chiếu trực quan, mở từng case, bấm <em>“Tua về case chuẩn”</em> rồi chọn công thức khác và bấm <em>“Chạy thử công thức này”</em> trên cube 3D.',
+    'verify.note': 'Lưu ý: dữ liệu nguồn F2L case 6 và 7 đã được đối chiếu và chỉnh sửa (bỏ công thức thay thế sai ở case 6, sửa công thức thay thế ở case 7). Mọi sai lệch phát hiện thêm sẽ hiển thị trong bảng cảnh báo phía trên; bạn có thể xác nhận trực tiếp trên cube 3D trước khi sửa file PDF.',
+    'verify.reasonRoundtrip': 'Round-trip nghịch đảo không đưa về cube giải',
+    'verify.reasonSyntax': 'Lỗi cú pháp: {detail}',
+    'verify.reasonF2L': 'Không giải cùng thế F2L với công thức chính',
+    'verify.reasonExec': 'Lỗi thực thi: {detail}',
+
+    'timer.eyebrow': 'LUYỆN TỐC ĐỘ',
+    'timer.title': 'Bấm giờ',
+    'timer.desc': 'Bấm giờ kiểu cstimer: scramble 3×3 ngẫu nhiên, giữ Space hoặc chạm để chuẩn bị, thả để bắt đầu. Có tùy chọn kiểm tra 15 giây theo WCA.',
+    'timer.scrambleLabel': 'Scramble',
+    'timer.scrambleSub': '20 move ngẫu nhiên',
+    'timer.newScramble': '↻ Scramble mới',
+    'timer.copy': 'Sao chép',
+    'timer.copied': 'Đã chép ✓',
+    'timer.copyFailed': 'Không chép được',
+    'timer.inspection': 'Kiểm tra 15 giây (WCA)',
+    'timer.reset': '↺ Đặt lại',
+    'timer.hintIdle': 'Giữ Space (hoặc chạm) để chuẩn bị • Thả để bắt đầu',
+    'timer.hintIdleInspect': 'Nhấn Space (hoặc chạm) để bắt đầu kiểm tra 15 giây',
+    'timer.hintInspect': 'Đang kiểm tra 15 giây • Giữ Space (hoặc chạm) khi sẵn sàng giải',
+    'timer.hintHold': 'Đang giữ… giữ thêm một chút',
+    'timer.hintReady': 'Thả để bắt đầu!',
+    'timer.hintRunning': 'Bấm Space (hoặc chạm) để dừng',
+    'timer.statBest': 'Tốt nhất',
+    'timer.statMean': 'Trung bình',
+    'timer.statAo5': 'Ao5',
+    'timer.statAo12': 'Ao12',
+    'timer.history': 'Lịch sử giải',
+    'timer.historyCountOne': '{n} lần',
+    'timer.historyCountMany': '{n} lần',
+    'timer.export': 'Xuất JSON',
+    'timer.import': 'Nhập JSON',
+    'timer.clear': 'Xóa hết',
+    'timer.clearConfirm': 'Bấm lần nữa để xóa hết',
+    'timer.historyEmpty': 'Chưa có lần giải nào. Giữ Space hoặc chạm vào đồng hồ để bắt đầu.',
+    'timer.addPlus2': 'Thêm +2',
+    'timer.removePlus2': 'Bỏ +2',
+    'timer.markDnf': 'Đánh dấu DNF',
+    'timer.unmarkDnf': 'Bỏ DNF',
+    'timer.deleteSolve': 'Xóa lần giải',
+    'timer.exportedOne': 'Đã xuất {n} lần giải',
+    'timer.exportedMany': 'Đã xuất {n} lần giải',
+    'timer.importedOne': 'Đã nhập {n} lần giải',
+    'timer.importedMany': 'Đã nhập {n} lần giải',
+    'timer.importNone': 'Không có lần giải mới (đã trùng)',
+    'timer.importEmpty': 'Không tìm thấy lần giải hợp lệ',
+    'timer.importInvalid': 'File JSON không hợp lệ',
+    'timer.cleared': 'Đã xóa lịch sử',
+    'timer.resetDone': 'Đã đặt lại đồng hồ',
+    'timer.noSolves': '—',
+  },
+
+  en: {
+    'meta.title': 'CFOP 3×3 · 119-Case Web Trainer',
+    'meta.description': 'CFOP 3x3 web trainer: explore and verify 119 F2L, OLL and PLL cases on a 3D cube, with a built-in timer and stats.',
+    'brand.subtitle': 'Web Trainer · 119 cases · 3D Cube',
+    'nav.aria': 'Choose section',
+    'tabs.timer': 'Timer',
+    'tabs.verify': 'Verify',
+    'lang.aria': 'Language',
+    'lang.viTitle': 'Tiếng Việt',
+    'lang.enTitle': 'English',
+    'topStats': '<b>{cases}</b> cases · <b>{formulas}</b> formulas<br>{web} web + {cc} CubingCompass',
+    'sound.mute': 'Mute sound',
+    'sound.unmute': 'Unmute sound',
+    'sidebar.aria': 'Case list',
+    'sidebar.title': 'Cases',
+    'sidebar.toggleTitle': 'Open case list',
+    'sidebar.closeTitle': 'Close case list',
+    'sidebar.searchPlaceholder': 'Search case number, name, algorithm…',
+    'sidebar.progress': 'Mastered {done}/{total} cases',
+    'sidebar.empty': 'No matching cases found.',
+    'sidebar.group': 'Group {group} · {title}',
+    'sidebar.caseSubOne': '{n} formula',
+    'sidebar.caseSubMany': '{n} formulas',
+    'sidebar.caseSubCCOne': '{n} formula · {cc} CC',
+    'sidebar.caseSubCCMany': '{n} formulas · {cc} CC',
+    'sidebar.masteredTitle': 'Mastered',
+    'sidebar.notMasteredTitle': 'Not marked',
+    'case.f2lTitle': 'Case {num}',
+    'case.badgeTotal': '{n} formulas total',
+    'case.eyebrow': '{section} · Group {group} · {title}',
+    'case.note': 'Note:',
+    'case.mastered': 'Mastered',
+    'case.markMastered': 'Mark as mastered',
+    'formula.webGroup': 'Web formulas · {n}',
+    'formula.tagMain': 'Main',
+    'formula.tagAlt': 'Alt',
+    'formula.tagExtra': 'Extra',
+    'formula.selectedHint': 'Selected · Click to select formula',
+    'formula.selectHint': 'Click to select formula',
+    'formula.try': '▶ Try',
+    'viewer.hint': 'Drag to rotate · scroll to zoom · Gray stickers = irrelevant pieces',
+    'step.title': 'Step-by-step guide',
+    'step.start': '↺ Start',
+    'step.prev': '◀ Prev',
+    'step.next': 'Next ▶',
+    'step.startTitle': 'Reset cube to the case state and start from step 0',
+    'step.prevTitle': 'Go back one move',
+    'step.nextTitle': 'Perform the next move of the algorithm',
+    'step.info': 'Step {i} / {n}',
+    'controls.demo': '▶ Play full algorithm',
+    'controls.demoTitle': 'Reset the cube to the case state and play the selected algorithm',
+    'controls.stop': '⏹ Stop',
+    'controls.subtitle': 'Check / compare tools',
+    'controls.scrambleMain': '⟲ Reset to standard case',
+    'controls.scrambleMainTitle': 'Reset the cube to the case state defined by the main web algorithm',
+    'controls.playCurrent': '▶ Try this algorithm',
+    'controls.playCurrentTitle': 'Execute the selected algorithm from the current cube state without resetting',
+    'controls.reset': '↺ Solved cube',
+    'controls.resetTitle': 'Clear current state and reset the cube to solved',
+    'controls.hintHtml': '<strong>Quick check:</strong> click <em>Reset to standard case</em> → pick another algorithm → click <em>Try this algorithm</em>. If the cube returns to solved, the algorithm matches the case.',
+    'speed.label': 'Playback speed',
+    'speed.slow': 'Slow',
+    'speed.fast': 'Fast',
+    'speed.aria': 'Playback speed',
+    'tokens.label': 'Move sequence',
+    'tokens.empty': 'No moves',
+    'tokens.moveCount': '· {i}/{n} move',
+    'tokens.moveTotal': '· {n} moves',
+    'tokens.steps': '· {i}/{n} steps',
+    'status.ready': 'Ready',
+    'status.stepInit': 'Step 0 / {n} · Cube reset to case state — press “Next ▶”',
+    'status.stepReady': 'Step 0 / {n} · Cube is at the case state — press “Next ▶” to step through',
+    'status.stepMove': 'Step {i}/{n}: {tok}',
+    'status.done': 'Done — cube solved ✓',
+    'status.stepDone': 'Finished step {i}/{n} · Next move: {next}',
+    'status.stepAtZero': 'At step 0 / {n}',
+    'status.stepBackZero': 'Back at step 0 / {n}',
+    'status.stepBack': 'Went back to step {i} / {n} · Next move: {next}',
+    'status.formulaSelected': 'Algorithm selected — press “Next ▶” to step through, “Play full algorithm” to run it all, or use “Reset to standard case” + “Try this algorithm” to compare',
+    'status.scrambleThenPlay': 'Reset to case · playing…',
+    'status.playing': 'Playing…',
+    'status.runningMove': 'Playing: {tok} ({i}/{n})',
+    'status.stopped': 'Stopped',
+    'status.scrambleMainDone': 'Reset to the standard case (main algorithm) — pick another algorithm, then press “Try this algorithm” to compare',
+    'status.resetSolved': 'Cube reset to solved',
+
+    'verify.eyebrow': 'FORMULA DIAGNOSTICS',
+    'verify.title': 'Verify {cases} cases &amp; {formulas} formulas',
+    'verify.desc': 'Runs directly in the JavaScript simulator: syntax checks, inverse round-trips, CubingCompass coverage and F2L comparison from the same scramble state.',
+    'verify.rerun': '↻ Run verification again',
+    'verify.totalCases': 'Total cases',
+    'verify.totalCasesSub': 'F2L 41 · OLL 57 · PLL 21',
+    'verify.roundtrip': 'Round-trip parser',
+    'verify.roundtripPass': 'Every algorithm returns to solved after inverse scramble',
+    'verify.roundtripFail': '{n} formulas failed',
+    'verify.coverage': 'CubingCompass coverage',
+    'verify.coverageMissing': 'Missing: {list}',
+    'verify.coverageOk': '{total}/{total} cases have a CC algorithm',
+    'verify.f2l': 'F2L comparison',
+    'verify.f2lSub': '{checked} algorithms checked · {skipped} skipped due to AUF',
+    'verify.bySection': 'Coverage by section',
+    'verify.thSection': 'Section',
+    'verify.thCases': 'Cases',
+    'verify.thWeb': 'Web',
+    'verify.thCC': 'CubingCompass',
+    'verify.thStatus': 'Status',
+    'verify.withCC': '{with}/{cases} cases with CC',
+    'verify.results': 'Verification results',
+    'verify.pass': 'PASS',
+    'verify.allPass': 'All automated checks passed.',
+    'verify.issuesSummary': '<strong>{n}</strong> issues to review ({hard} technical errors, {f2l} F2L algorithms not matching the main case).',
+    'verify.thCase': 'Case',
+    'verify.thFormula': 'Formula',
+    'verify.thMoves': 'Moves',
+    'verify.thIssue': 'Issue',
+    'verify.issueF2L': 'F2L mismatch',
+    'verify.issueError': 'Error',
+    'verify.openCase': 'Open case →',
+    'verify.howTitle': 'How verification works',
+    'verify.how1': '<strong>1. Round-trip parser ({total}/{total}):</strong> scramble the cube with the inverse algorithm, then execute the algorithm — it must return to solved. This catches invalid move syntax, unknown symbols or parser bugs.',
+    'verify.how2': '<strong>2. F2L comparison ({checked} algorithms):</strong> take the scramble state from the <em>main web algorithm</em>, then run every alternate / CubingCompass algorithm. It must solve the cross + all 4 F2L slots (last-layer pieces may remain unsolved). CC algorithms tagged AUF are skipped automatically.',
+    'verify.how3': '<strong>3. CubingCompass coverage:</strong> checks that every F2L/OLL/PLL case has a CC extra algorithm and the expected 119 pairs.',
+    'verify.how4': '<strong>4. OLL / PLL:</strong> syntax, round-trip and CC coverage are checked automatically; for a visual check, open any case, press <em>“Reset to standard case”</em>, pick another algorithm and press <em>“Try this algorithm”</em> on the 3D cube.',
+    'verify.note': 'Note: source data for F2L cases 6 and 7 was fixed after review (invalid alternate removed in case 6, alternate corrected in case 7). Any further discrepancies will show up in the warning table above; confirm them on the 3D cube before editing the PDF files.',
+    'verify.reasonRoundtrip': 'Inverse round-trip does not return to solved',
+    'verify.reasonSyntax': 'Syntax error: {detail}',
+    'verify.reasonF2L': 'Does not solve the same F2L case as the main algorithm',
+    'verify.reasonExec': 'Execution error: {detail}',
+
+    'timer.eyebrow': 'SPEEDSOLVING',
+    'timer.title': 'Timer',
+    'timer.desc': 'cstimer-style timer: random 3×3 scramble, hold Space or touch to get ready, release to start. Optional 15-second WCA inspection.',
+    'timer.scrambleLabel': 'Scramble',
+    'timer.scrambleSub': '20 random moves',
+    'timer.newScramble': '↻ New scramble',
+    'timer.copy': 'Copy',
+    'timer.copied': 'Copied ✓',
+    'timer.copyFailed': 'Copy failed',
+    'timer.inspection': '15s inspection (WCA)',
+    'timer.reset': '↺ Reset',
+    'timer.hintIdle': 'Hold Space (or touch) to get ready • Release to start',
+    'timer.hintIdleInspect': 'Press Space (or touch) to start 15s inspection',
+    'timer.hintInspect': '15s inspection running • Hold Space (or touch) when ready to solve',
+    'timer.hintHold': 'Holding… keep holding a moment',
+    'timer.hintReady': 'Release to start!',
+    'timer.hintRunning': 'Press Space (or touch) to stop',
+    'timer.statBest': 'Best',
+    'timer.statMean': 'Mean',
+    'timer.statAo5': 'Ao5',
+    'timer.statAo12': 'Ao12',
+    'timer.history': 'Solve history',
+    'timer.historyCountOne': '{n} solve',
+    'timer.historyCountMany': '{n} solves',
+    'timer.export': 'Export JSON',
+    'timer.import': 'Import JSON',
+    'timer.clear': 'Clear all',
+    'timer.clearConfirm': 'Click again to clear all',
+    'timer.historyEmpty': 'No solves yet. Hold Space or touch the timer to start.',
+    'timer.addPlus2': 'Add +2',
+    'timer.removePlus2': 'Remove +2',
+    'timer.markDnf': 'Mark DNF',
+    'timer.unmarkDnf': 'Unmark DNF',
+    'timer.deleteSolve': 'Delete solve',
+    'timer.exportedOne': 'Exported {n} solve',
+    'timer.exportedMany': 'Exported {n} solves',
+    'timer.importedOne': 'Imported {n} solve',
+    'timer.importedMany': 'Imported {n} solves',
+    'timer.importNone': 'No new solves (duplicates skipped)',
+    'timer.importEmpty': 'No valid solves found',
+    'timer.importInvalid': 'Invalid JSON file',
+    'timer.cleared': 'History cleared',
+    'timer.resetDone': 'Timer reset',
+    'timer.noSolves': '—',
+  },
+};
+
+const GROUP_I18N = {
+  vi: {
+    F2L: {
+      1: { title: 'Góc ở trên đỉnh, góc và cạnh kề nhau', desc: 'Góc nằm trên, mặt màu FL hướng ngang, màu cạnh trùng với màu góc' },
+      2: { title: 'Góc ở trên, mặt trắng hướng sang ngang, cạnh đối diện với màu', desc: 'Góc nằm trên, mặt màu FL hướng ngang, màu cạnh ngược với màu góc' },
+      3: { title: 'Góc ở bên trên, mặt trắng hướng lên trên', desc: 'Góc nằm trên, mặt trắng hướng lên trên' },
+      4: { title: 'Góc bên dưới, cạnh bên trên', desc: 'Góc đã vào slot, cạnh còn ở tầng trên' },
+      5: { title: 'Cạnh bên dưới, góc bên trên', desc: 'Cạnh đã vào slot, góc còn ở tầng trên' },
+      6: { title: 'Góc bên dưới, cạnh bên dưới', desc: 'Cả góc và cạnh đều nằm dưới, chưa đúng hướng' },
+    },
+    OLL: {
+      1: { title: 'Tất cả góc đã định hướng', desc: 'Tất cả góc đã định hướng · chỉ còn xử lý hướng cạnh' },
+      2: { title: 'Không cạnh nào đúng hướng', desc: 'Không có cạnh nào đúng hướng' },
+      3: { title: 'Hình chữ C', desc: 'Các trường hợp hình chữ C' },
+      4: { title: 'Hình chữ I', desc: 'Các trường hợp hình chữ I' },
+      5: { title: 'Hình chữ L', desc: 'Các trường hợp hình chữ L' },
+      6: { title: 'Hình chữ P', desc: 'Các trường hợp hình chữ P' },
+      7: { title: 'Hình chữ T', desc: 'Các trường hợp hình chữ T' },
+      8: { title: 'Hình chữ W', desc: 'Các trường hợp hình chữ W' },
+      9: { title: 'Hình dáng khó (Awkward)', desc: 'Các trường hợp hình dáng khó' },
+      10: { title: 'Hình con cá (Fish)', desc: 'Các trường hợp hình con cá' },
+      11: { title: 'Nước đi mã (Knight Move)', desc: 'Các trường hợp nước đi mã' },
+      12: { title: 'Tia sét lớn (Big Lightning Bolts)', desc: 'Các trường hợp tia sét lớn' },
+      13: { title: 'Tia sét nhỏ (Small Lightning Bolts)', desc: 'Các trường hợp tia sét nhỏ' },
+      14: { title: 'Hình vuông (Square)', desc: 'Các trường hợp hình vuông' },
+      15: { title: 'Mũi tên & chữ H', desc: 'Các trường hợp mũi tên & chữ H' },
+    },
+    PLL: {
+      1: { title: 'Hoán vị cạnh', desc: 'Chỉ hoán vị cạnh' },
+      2: { title: 'Hoán vị góc', desc: 'Chỉ hoán vị góc' },
+      3: { title: 'Hoán vị cả góc và cạnh', desc: 'Trao đổi cả góc và cạnh' },
+      4: { title: 'Hoán vị cả góc và cạnh chữ G', desc: 'Hoán vị vòng góc và cạnh (G perms)' },
+    },
+  },
+  en: {
+    F2L: {
+      1: { title: 'Corner on top, corner & edge adjacent', desc: 'Corner on top, FL color facing side, edge colors match' },
+      2: { title: 'Corner on top, white facing side, edge opposite', desc: 'Corner on top, FL color facing side, edge colors opposite' },
+      3: { title: 'Corner on top, white facing up', desc: 'Corner on top, white sticker facing up' },
+      4: { title: 'Corner down, edge on top', desc: 'Corner in slot, edge on top' },
+      5: { title: 'Edge down, corner on top', desc: 'Edge in slot, corner on top' },
+      6: { title: 'Corner down, edge down', desc: 'Corner and edge both down, misoriented' },
+    },
+    OLL: {
+      1: { title: 'All corners oriented', desc: 'All corners oriented · only edge orientation remains' },
+      2: { title: 'No edges correctly oriented', desc: 'No edges correctly oriented' },
+      3: { title: 'C shapes', desc: 'C shape cases' },
+      4: { title: 'I shapes', desc: 'I shape cases' },
+      5: { title: 'L shapes', desc: 'L shape cases' },
+      6: { title: 'P shapes', desc: 'P shape cases' },
+      7: { title: 'T shapes', desc: 'T shape cases' },
+      8: { title: 'W shapes', desc: 'W shape cases' },
+      9: { title: 'Awkward shapes', desc: 'Awkward shape cases' },
+      10: { title: 'Fish shapes', desc: 'Fish shape cases' },
+      11: { title: 'Knight Move shapes', desc: 'Knight Move shape cases' },
+      12: { title: 'Big Lightning Bolts', desc: 'Big Lightning Bolts shape cases' },
+      13: { title: 'Small Lightning Bolts', desc: 'Small Lightning Bolts shape cases' },
+      14: { title: 'Square shapes', desc: 'Square shape cases' },
+      15: { title: 'Arrow & H shapes', desc: 'Arrow & H shape cases' },
+    },
+    PLL: {
+      1: { title: 'Edge Permutations Only', desc: 'Edge permutations only' },
+      2: { title: 'Corner Permutations Only', desc: 'Corner permutations only' },
+      3: { title: 'Corner & Edge Swap Permutations', desc: 'Corner & edge swap permutations' },
+      4: { title: 'Corner & Edge Cycle Permutations (G perms)', desc: 'Corner & edge cycle permutations (G perms)' },
+    },
+  },
+};
+
+const NOTES_EN = {
+  'f2l-14': ["The final R' U R can be omitted if the back slot is empty."],
+};
+
+export function getLang() {
+  return lang;
+}
+
+export function setLang(next) {
+  if (!SUPPORTED.includes(next)) return;
+  lang = next;
+  try { localStorage.setItem(STORAGE_KEY, lang); } catch {}
+  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+}
+
+export function t(key, vars) {
+  let s = DICT[lang]?.[key];
+  if (s == null) s = DICT.vi[key];
+  if (s == null) return key;
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
+  }
+  return s;
+}
+
+export function applyStatic(root = document) {
+  root.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  root.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  root.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.title = t(el.dataset.i18nTitle);
+  });
+  root.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
+  });
+  root.querySelectorAll('[data-i18n-content]').forEach((el) => {
+    el.setAttribute('content', t(el.dataset.i18nContent));
+  });
+}
+
+export function localizeGroup(c) {
+  const entry = GROUP_I18N[lang]?.[c.section]?.[c.group];
+  if (!entry) return { title: c.groupTitle, desc: c.groupDesc };
+  return { title: entry.title, desc: entry.desc };
+}
+
+export function localizeNotes(c) {
+  const notes = c.notes || [];
+  if (lang === 'en' && NOTES_EN[c.id]) return NOTES_EN[c.id];
+  if (lang === 'vi') return notes.map((n) => n.replace(/^Lưu ý:\s*/i, ''));
+  return notes;
+}
+
+export function localizeFormulaLabel(f) {
+  if (lang === 'en') {
+    if (f.label === 'Web chính') return 'Web main';
+    const m = /^Web thay thế (\d+)$/.exec(f.label || '');
+    if (m) return `Web alt ${m[1]}`;
+  }
+  return f.label;
+}

@@ -1,6 +1,6 @@
 # CFOP 3×3 · Web Trainer
 
-Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **119 trường hợp** (F2L · OLL · PLL) và công cụ kiểm chứng công thức tự động.
+Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **119 trường hợp** (F2L · OLL · PLL), công cụ kiểm chứng công thức tự động và bấm giờ kiểu cstimer.
 
 - **119 case**: F2L 41 · OLL 57 · PLL 21
 - **311 công thức**: 192 web + 119 CubingCompass
@@ -10,6 +10,9 @@ Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **
 - **Âm thanh**: tiếng xoay cube thật (CC0), khác tiếng whoosh khi xoay nguyên khối `x/y/z`; bật/tắt bằng icon loa góc trên phải
 - **Tốc độ**: thanh trượt từ `0.1×` đến `2×`
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
+- **Song ngữ Việt / English**: mặc định tiếng Việt, chuyển bằng nút `VI | EN` ở góc trên phải; lựa chọn được lưu lại
+- **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; kiểm tra 15 giây WCA tùy chọn; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
+- **Responsive**: tối ưu cho PC, laptop, tablet, phone; sidebar dạng drawer trên màn hình nhỏ, thanh tab cuộn ngang và vùng chạm lớn
 
 ## Chạy local
 
@@ -29,12 +32,14 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 .
 ├── index.html                     # trang chính
 ├── src/
-│   ├── main.js                    # UI, sidebar, điều khiển, tab kiểm chứng
+│   ├── main.js                    # UI, sidebar, điều khiển, tab kiểm chứng / bấm giờ
 │   ├── cube.js                    # simulator cube 3x3 + parser move
 │   ├── cube3d.js                  # renderer Three.js + animation
 │   ├── verify.js                  # logic kiểm chứng công thức
 │   ├── sound.js                   # âm thanh xoay cube
-│   ├── style.css                  # giao diện
+│   ├── i18n.js                    # song ngữ Việt / English
+│   ├── timer.js                   # bấm giờ, scramble, thống kê, lịch sử
+│   ├── style.css                  # giao diện + responsive
 │   ├── rubik-turn.wav             # sample tiếng xoay (CC0)
 │   └── data/cases.json            # 119 case / 311 công thức
 ├── vendor/three/                  # Three.js r188 (vendor offline)
@@ -84,6 +89,19 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 - Xoay nguyên khối `x / y / z` phát tiếng whoosh nhẹ khác với tiếng xoay mặt cube (không có tiếng “tách” nhựa).
 - Nút loa ở góc trên bên phải bật/tắt âm thanh; trạng thái lưu trong `localStorage`.
 - Thanh trượt tốc độ từ `0.1×` đến `2×`, mốc `0.25× / 0.5× / 1× / 1.5× / 2×`.
+
+### 6. Bấm giờ & thống kê
+- Tab **Bấm giờ** tạo scramble 3×3 ngẫu nhiên 20 move, có nút tạo scramble mới và sao chép.
+- Giữ `Space` (hoặc chạm/giữ vùng đồng hồ) khoảng 0,3 giây để chuyển sang trạng thái sẵn sàng (đỏ → xanh), thả để bắt đầu; bấm `Space` hoặc chạm lần nữa để dừng.
+- Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
+- Mỗi lần giải lưu `localStorage` cùng scramble và thời điểm; thống kê **Best / Mean / Ao5 / Ao12** (Ao5/Ao12 bỏ giá trị tốt nhất và xấu nhất, DNF tính là giá trị xấu nhất).
+- Trong lịch sử có thể bật/tắt `+2`, `DNF`, xóa từng lần giải, xóa toàn bộ (bấm xác nhận 2 lần), xuất file JSON và nhập lại từ file JSON (tự bỏ qua lần giải trùng `id`).
+- Khóa `localStorage`: `cfop-web-timer-history-v1`, `cfop-web-timer-settings-v1`, `cfop-web-lang`, `cfop-web-mastered-v1`, `cfop-web-sound`.
+
+### 7. Giao diện responsive
+- **PC / laptop**: sidebar cố định, cube 3D và danh sách công thức chia 2 cột; tự chuyển 1 cột khi màn hình hẹp hơn.
+- **Tablet / phone**: nút menu mở sidebar dạng drawer kèm nền mờ; thanh tab cuộn ngang; vùng chạm nút và ô lịch sử tối ưu cho cảm ứng; bố cục timer chuyển 1 cột, thống kê 2×2 trên phone.
+- Bảng kiểm chứng cuộn ngang gọn trong thẻ trên màn hình nhỏ, không tạo cuộn ngang toàn trang.
 
 ## Deploy GitHub Pages
 

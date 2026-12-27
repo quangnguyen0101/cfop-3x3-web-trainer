@@ -20,10 +20,10 @@ export function verifyCase(c) {
       st.applyAlg(invertAlg(f.alg));
       st.applyAlg(f.alg);
       if (!st.isSolved()) {
-        issues.push({ caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg, reason: 'Round-trip nghịch đảo không đưa về cube giải' });
+        issues.push({ caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg, code: 'roundtrip', detail: '', reason: 'Round-trip nghịch đảo không đưa về cube giải' });
       }
     } catch (e) {
-      issues.push({ caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg, reason: `Lỗi cú pháp: ${e.message}` });
+      issues.push({ caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg, code: 'syntax', detail: e.message, reason: `Lỗi cú pháp: ${e.message}` });
     }
   }
 
@@ -44,11 +44,13 @@ export function verifyCase(c) {
           issues.push({
             caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg,
             reason: 'Không giải cùng thế F2L với công thức chính',
+            code: 'f2lConflict',
+            detail: '',
             kind: 'conflict',
           });
         }
       } catch (e) {
-        issues.push({ caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg, reason: `Lỗi thực thi: ${e.message}` });
+        issues.push({ caseId: c.id, formulaId: f.id, label: f.label, alg: f.alg, code: 'exec', detail: e.message, reason: `Lỗi thực thi: ${e.message}` });
       }
     }
   }

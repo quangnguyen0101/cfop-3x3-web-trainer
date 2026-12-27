@@ -2,9 +2,10 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Web trainer CFOP 3x3: xem và kiểm chứng 119 trường hợp F2L, OLL, PLL bằng cube 3D." />
-    <title>CFOP 3×3 · Web Trainer 119 case</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Web trainer CFOP 3x3: xem và kiểm chứng 119 trường hợp F2L, OLL, PLL bằng cube 3D, kèm bấm giờ và thống kê." data-i18n-content="meta.description" />
+    <meta name="theme-color" content="#0f1b35" />
+    <title data-i18n="meta.title">CFOP 3×3 · Web Trainer 119 case</title>
     <link rel="stylesheet" href="./src/style.css" />
     <script type="importmap">
       {
@@ -25,17 +26,27 @@
           </div>
           <div class="brand-text">
             <strong>CFOP 3×3</strong>
-            <span>Web Trainer · 119 trường hợp · Cube 3D</span>
+            <span data-i18n="brand.subtitle">Web Trainer · 119 trường hợp · Cube 3D</span>
           </div>
         </div>
-        <nav class="tabs" id="tabs" aria-label="Chọn phần">
+        <nav class="tabs" id="tabs" aria-label="Chọn phần" data-i18n-aria-label="nav.aria">
           <button class="tab active" data-section="F2L">F2L <small>41</small></button>
           <button class="tab" data-section="OLL">OLL <small>57</small></button>
           <button class="tab" data-section="PLL">PLL <small>21</small></button>
-          <button class="tab tab-verify" data-section="VERIFY">✓ Kiểm chứng</button>
+          <button class="tab tab-timer" data-section="TIMER">⏱ <span data-i18n="tabs.timer">Bấm giờ</span></button>
+          <button class="tab tab-verify" data-section="VERIFY">✓ <span data-i18n="tabs.verify">Kiểm chứng</span></button>
         </nav>
         <div class="top-right">
           <div class="top-stats" id="topStats"></div>
+          <button id="btnSidebar" class="icon-btn sidebar-toggle" type="button" title="Mở danh sách case" aria-label="Mở danh sách case" aria-controls="sidebar" aria-expanded="false" data-i18n-title="sidebar.toggleTitle" data-i18n-aria-label="sidebar.toggleTitle">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <div class="lang-switch" id="langSwitch" role="group" aria-label="Ngôn ngữ" data-i18n-aria-label="lang.aria">
+            <button type="button" data-lang="vi" class="active" aria-pressed="true" title="Tiếng Việt" data-i18n-title="lang.viTitle">VI</button>
+            <button type="button" data-lang="en" aria-pressed="false" title="English" data-i18n-title="lang.enTitle">EN</button>
+          </div>
           <button id="btnSound" class="sound-toggle" type="button" title="Tắt âm thanh" aria-label="Tắt âm thanh" aria-pressed="true">
             <svg class="ic-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="4 9 8 9 13 5 13 19 8 15 4 15 4 9" fill="currentColor" stroke="none"></polygon>
@@ -52,9 +63,17 @@
       </header>
 
       <main id="explorer" class="explorer">
-        <aside class="sidebar" aria-label="Danh sách case">
+        <aside class="sidebar" id="sidebar" aria-label="Danh sách case" data-i18n-aria-label="sidebar.aria">
           <div class="sidebar-head">
-            <input id="searchInput" type="search" placeholder="Tìm số case, tên, công thức…" autocomplete="off" />
+            <div class="sidebar-head-row">
+              <strong class="sidebar-title" data-i18n="sidebar.title">Danh sách case</strong>
+              <button id="btnSidebarClose" class="icon-btn sidebar-close" type="button" title="Đóng" aria-label="Đóng" data-i18n-title="sidebar.closeTitle" data-i18n-aria-label="sidebar.closeTitle">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+              </button>
+            </div>
+            <input id="searchInput" type="search" placeholder="Tìm số case, tên, công thức…" autocomplete="off" data-i18n-placeholder="sidebar.searchPlaceholder" />
             <div class="progress-line"><span id="progressText"></span><span class="progress-bar"><i id="progressFill"></i></span></div>
           </div>
           <div id="caseList" class="case-list"></div>
@@ -67,44 +86,44 @@
             <div class="viewer-col">
               <div class="viewer-card">
                 <div id="cube3d" class="cube-stage"></div>
-                <div class="viewer-hint">Kéo để xoay cube · lăn chuột để zoom · Ô xám = phần không cần quan sát</div>
+                <div class="viewer-hint" data-i18n="viewer.hint">Kéo để xoay cube · lăn chuột để zoom · Ô xám = phần không cần quan sát</div>
                 <div class="status-row">
                   <span id="statusDot" class="status-dot"></span>
-                  <span id="statusText">Sẵn sàng</span>
+                  <span id="statusText" data-i18n="status.ready">Sẵn sàng</span>
                 </div>
               </div>
 
               <div class="controls-card">
                 <div class="step-box">
                   <div class="step-head">
-                    <span>Hướng dẫn từng bước</span>
+                    <span data-i18n="step.title">Hướng dẫn từng bước</span>
                     <span id="stepInfo" class="step-info">Bước 0 / 0</span>
                   </div>
                   <div class="step-buttons">
-                    <button id="btnStepStart" class="btn btn-soft" title="Tua lại về trạng thái case và bắt đầu từ bước 0">↺ Bắt đầu</button>
-                    <button id="btnStepPrev" class="btn btn-soft" title="Lùi lại một bước">◀ Bước trước</button>
-                    <button id="btnStepNext" class="btn btn-next" title="Thực hiện move tiếp theo trong công thức">Bước tiếp ▶</button>
+                    <button id="btnStepStart" class="btn btn-soft" type="button" title="Tua lại về trạng thái case và bắt đầu từ bước 0" data-i18n="step.start" data-i18n-title="step.startTitle">↺ Bắt đầu</button>
+                    <button id="btnStepPrev" class="btn btn-soft" type="button" title="Lùi lại một bước" data-i18n="step.prev" data-i18n-title="step.prevTitle">◀ Bước trước</button>
+                    <button id="btnStepNext" class="btn btn-next" type="button" title="Thực hiện move tiếp theo trong công thức" data-i18n="step.next" data-i18n-title="step.nextTitle">Bước tiếp ▶</button>
                   </div>
                 </div>
                 <div class="controls-primary">
-                  <button id="btnDemo" class="btn btn-primary" title="Tua cube về trạng thái case rồi phát toàn bộ công thức đang chọn">▶ Phát toàn bộ công thức</button>
-                  <button id="btnStop" class="btn btn-ghost">⏹ Dừng</button>
+                  <button id="btnDemo" class="btn btn-primary" type="button" title="Tua cube về trạng thái case rồi phát toàn bộ công thức đang chọn" data-i18n="controls.demo" data-i18n-title="controls.demoTitle">▶ Phát toàn bộ công thức</button>
+                  <button id="btnStop" class="btn btn-ghost" type="button" data-i18n="controls.stop">⏹ Dừng</button>
                 </div>
-                <div class="controls-subtitle">Công cụ kiểm tra / đối chiếu</div>
+                <div class="controls-subtitle" data-i18n="controls.subtitle">Công cụ kiểm tra / đối chiếu</div>
                 <div class="controls-secondary">
-                  <button id="btnScrambleMain" class="btn btn-soft" title="Tua cube về trạng thái của case tính từ công thức web chính">⟲ Tua về case chuẩn</button>
-                  <button id="btnPlayCurrent" class="btn btn-soft" title="Thực thi công thức đang chọn ngay từ trạng thái cube hiện tại, không tua lại">▶ Chạy thử công thức này</button>
-                  <button id="btnReset" class="btn btn-soft" title="Xóa trạng thái hiện tại và đưa cube về cube đã giải">↺ Cube đã giải</button>
+                  <button id="btnScrambleMain" class="btn btn-soft" type="button" title="Tua cube về trạng thái của case tính từ công thức web chính" data-i18n="controls.scrambleMain" data-i18n-title="controls.scrambleMainTitle">⟲ Tua về case chuẩn</button>
+                  <button id="btnPlayCurrent" class="btn btn-soft" type="button" title="Thực thi công thức đang chọn ngay từ trạng thái cube hiện tại, không tua lại" data-i18n="controls.playCurrent" data-i18n-title="controls.playCurrentTitle">▶ Chạy thử công thức này</button>
+                  <button id="btnReset" class="btn btn-soft" type="button" title="Xóa trạng thái hiện tại và đưa cube về cube đã giải" data-i18n="controls.reset" data-i18n-title="controls.resetTitle">↺ Cube đã giải</button>
                 </div>
                 <div class="speed-control">
                   <div class="speed-head">
-                    <span>Tốc độ phát</span>
+                    <span data-i18n="speed.label">Tốc độ phát</span>
                     <strong id="speedValue">1×</strong>
                   </div>
                   <div class="speed-track-row">
-                    <span class="speed-end">Chậm</span>
+                    <span class="speed-end" data-i18n="speed.slow">Chậm</span>
                     <div class="speed-track-inner">
-                      <input id="speedSlider" type="range" min="0.1" max="2" step="0.05" value="1" aria-label="Tốc độ phát" />
+                      <input id="speedSlider" type="range" min="0.1" max="2" step="0.05" value="1" aria-label="Tốc độ phát" data-i18n-aria-label="speed.aria" />
                       <div class="speed-ticks" aria-hidden="true">
                         <span style="left:0%">0.1×</span>
                         <span style="left:7.8947%">0.25×</span>
@@ -114,14 +133,14 @@
                         <span style="left:100%">2×</span>
                       </div>
                     </div>
-                    <span class="speed-end">Nhanh</span>
+                    <span class="speed-end" data-i18n="speed.fast">Nhanh</span>
                   </div>
                 </div>
-                <div class="controls-hint">
+                <div class="controls-hint" data-i18n-html="controls.hintHtml">
                   <strong>Đối chiếu nhanh:</strong> bấm <em>Tua về case chuẩn</em> → chọn công thức khác → bấm <em>Chạy thử công thức này</em>. Nếu cube về trạng thái giải thì công thức đó khớp với case.
                 </div>
                 <div class="token-strip-wrap">
-                  <div class="token-strip-label">Trình tự move <span id="tokenProgress"></span></div>
+                  <div class="token-strip-label"><span class="token-label-text" data-i18n="tokens.label">Trình tự move</span> <span id="tokenProgress"></span></div>
                   <div id="tokenStrip" class="token-strip"></div>
                 </div>
               </div>
@@ -134,7 +153,10 @@
         </section>
       </main>
 
+      <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
       <section id="verifyView" class="verify-view" hidden></section>
+      <section id="timerView" class="timer-view" hidden></section>
     </div>
     <script type="module" src="./src/main.js"></script>
   </body>

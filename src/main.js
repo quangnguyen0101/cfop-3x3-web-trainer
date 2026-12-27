@@ -2,6 +2,8 @@ import { Cube3D } from './cube3d.js';
 import { verifyAll } from './verify.js';
 import { tokenize } from './cube.js';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js';
+import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js';
+import { TimerView } from './timer.js';
 
 const SECTION_COLORS = { F2L: '#2563eb', OLL: '#d97706', PLL: '#7c3aed' };
 const GROUP_COLORS = {
@@ -16,7 +18,7 @@ let caseById = new Map();
 
 const state = {
   section: 'F2L',
-  view: 'cases',
+  view: 'cases', // cases | verify | timer
   selectedBySection: { F2L: 'f2l-1', OLL: 'oll-1', PLL: 'pll-1' },
   activeFormulaId: null,
   search: '',
@@ -25,9 +27,11 @@ const state = {
 };
 
 let cube3d = null;
+let timer = null;
 let stepSession = { formulaId: null, tokens: [], index: 0 };
 let stepBusy = false;
 let playbackId = 0;
+let statusSpec = { key: 'status.ready', vars: null, cls: '' };
 
 function loadMastered() {
   try {
@@ -50,7 +54,7 @@ function activeFormula(c = currentCase()) {
   return c.formulas.find((f) => f.id === state.activeFormulaId) || c.formulas[0];
 }
 function caseTitle(c) {
-  if (c.section === 'F2L') return `Trường hợp ${String(c.num).padStart(2, '0')}`;
+  if (c.section === 'F2L') return t('case.f2lTitle', { num: String(c.num).padStart(2, '0') });
   if (c.section === 'OLL') return `OLL ${String(c.num).padStart(2, '0')}`;
   return `PLL ${String(c.num).padStart(2, '0')} · ${c.code}`;
 }
@@ -58,6 +62,14 @@ function caseSubTitle(c) {
   if (c.section === 'OLL' && c.code) return c.code;
   if (c.section === 'PLL') return c.code;
   return '';
+}
+function caseSubText(c) {
+  const n = c.formulas.length;
+  const cc = c.ccCount || 0;
+  let key;
+  if (cc) key = n === 1 ? 'sidebar.caseSubCCOne' : 'sidebar.caseSubCCMany';
+  else key = n === 1 ? 'sidebar.caseSubOne' : 'sidebar.caseSubMany';
+  return t(key, { n, cc });
 }
 
 // ---------- DOM refs ----------
@@ -67,6 +79,12 @@ const els = {
   topStats: $('#topStats'),
   explorer: $('#explorer'),
   verifyView: $('#verifyView'),
+  timerView: $('#timerView'),
+  sidebar: $('#sidebar'),
+  sidebarBackdrop: $('#sidebarBackdrop'),
+  btnSidebar: $('#btnSidebar'),
+  btnSidebarClose: $('#btnSidebarClose'),
+  langSwitch: $('#langSwitch'),
   searchInput: $('#searchInput'),
   progressText: $('#progressText'),
   progressFill: $('#progressFill'),
@@ -95,8 +113,8 @@ const els = {
 function updateProgress() {
   const total = cases.length;
   const done = state.mastered.size;
-  els.progressText.textContent = `Đã thuộc ${done}/${total} case`;
-  els.progressFill.style.width = `${(done / total) * 100}%`;
+  els.progressText.textContent = t('sidebar.progress', { done, total });
+  els.progressFill.style.width = `${(total ? (done / total) * 100 : 0)}%`;
 }
 
 function renderSidebar() {
@@ -105,33 +123,38 @@ function renderSidebar() {
     if (!q) return true;
     if (c.code && c.code.toLowerCase().includes(q)) return true;
     if (String(c.num).includes(q)) return true;
-    if (c.groupTitle.toLowerCase().includes(q)) return true;
+    const g = localizeGroup(c);
+    if (g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)) return true;
+    if (c.groupTitle.toLowerCase().includes(q) || c.groupDesc.toLowerCase().includes(q)) return true;
     if (`${c.section} ${c.num}`.toLowerCase().includes(q)) return true;
     return c.formulas.some((f) => f.alg.toLowerCase().includes(q));
   });
   const groups = new Map();
   for (const c of list) {
-    if (!groups.has(c.group)) groups.set(c.group, { title: c.groupTitle, color: groupColor(c), items: [] });
+    if (!groups.has(c.group)) {
+      groups.set(c.group, { title: localizeGroup(c).title, color: groupColor(c), items: [] });
+    }
     groups.get(c.group).items.push(c);
   }
   if (!list.length) {
-    els.caseList.innerHTML = `<div class="empty-formulas" style="padding:18px 10px">Không tìm thấy case phù hợp.</div>`;
+    els.caseList.innerHTML = `<div class="empty-formulas" style="padding:18px 10px">${esc(t('sidebar.empty'))}</div>`;
     updateProgress();
     return;
   }
   let html = '';
   for (const [, g] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
-    html += `<div class="group-title" style="--group-color:${g.color}">Nhóm ${g.items[0].group} · ${esc(g.title)}</div>`;
+    html += `<div class="group-title" style="--group-color:${g.color}">${esc(t('sidebar.group', { group: g.items[0].group, title: g.title }))}</div>`;
     for (const c of g.items) {
       const active = c.id === state.selectedBySection[state.section];
       const mastered = state.mastered.has(c.id);
       const name = c.section === 'F2L' ? '' : c.section === 'OLL' ? (c.code || '') : c.code;
-      const sub = `${c.formulas.length} công thức${c.ccCount ? ` · ${c.ccCount} CC` : ''}`;
-      html += `<button class="case-item ${active ? 'active' : ''}" data-case-id="${c.id}" style="--group-color:${g.color}">
+      const sub = caseSubText(c);
+      const dotTitle = mastered ? t('sidebar.masteredTitle') : t('sidebar.notMasteredTitle');
+      html += `<button class="case-item ${active ? 'active' : ''}" type="button" data-case-id="${c.id}" style="--group-color:${g.color}">
         <span class="case-num">${String(c.num).padStart(2, '0')}</span>
         <span class="case-info"><strong>${esc(name || `Case ${c.num}`)}</strong><span>${esc(sub)}</span></span>
         ${c.ccCount ? '<span class="case-badge">CC</span>' : ''}
-        <span class="mastered-dot ${mastered ? 'on' : ''}" title="${mastered ? 'Đã thuộc' : 'Chưa đánh dấu'}"></span>
+        <span class="mastered-dot ${mastered ? 'on' : ''}" title="${esc(dotTitle)}"></span>
       </button>`;
     }
   }
@@ -142,8 +165,23 @@ function renderSidebar() {
 // ---------- Detail ----------
 function renderTabs() {
   for (const btn of els.tabs.querySelectorAll('.tab')) {
-    const active = state.view === 'verify' ? btn.dataset.section === 'VERIFY' : btn.dataset.section === state.section;
+    const sec = btn.dataset.section;
+    let active;
+    if (state.view === 'verify') active = sec === 'VERIFY';
+    else if (state.view === 'timer') active = sec === 'TIMER';
+    else active = sec === state.section;
     btn.classList.toggle('active', active);
+  }
+  if (els.btnSidebar) els.btnSidebar.hidden = state.view !== 'cases';
+  // On narrow screens the tab strip scrolls horizontally: keep the active tab visible.
+  const activeBtn = els.tabs.querySelector('.tab.active');
+  if (activeBtn && els.tabs.scrollWidth > els.tabs.clientWidth + 1) {
+    const tabsRect = els.tabs.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const btnLeft = btnRect.left - tabsRect.left + els.tabs.scrollLeft;
+    const target = btnLeft - (els.tabs.clientWidth - btnRect.width) / 2;
+    const max = els.tabs.scrollWidth - els.tabs.clientWidth;
+    els.tabs.scrollLeft = Math.max(0, Math.min(max, target));
   }
 }
 
@@ -154,21 +192,22 @@ function renderCaseHeader() {
   const secColor = sectionColor(c.section);
   const mastered = state.mastered.has(c.id);
   const sub = caseSubTitle(c);
+  const g = localizeGroup(c);
   const tags = [];
   tags.push(`<span class="pill">${c.webCount} web</span>`);
   tags.push(`<span class="pill cc">${c.ccCount} CubingCompass</span>`);
-  tags.push(`<span class="pill">${c.formulas.length} tổng công thức</span>`);
+  tags.push(`<span class="pill">${esc(t('case.badgeTotal', { n: c.formulas.length }))}</span>`);
   const nameNote = c.section === 'PLL' ? '' : sub ? ` · ${esc(sub)}` : '';
   els.caseHeader.innerHTML = `
     <div class="case-header-card" style="--section-color:${secColor};--group-color:${color}">
       <div class="case-header-main">
-        <div class="eyebrow" style="color:${color}">${SECTION_LABEL[c.section]} · Nhóm ${c.group} · ${esc(c.groupTitle)}</div>
+        <div class="eyebrow" style="color:${color}">${esc(t('case.eyebrow', { section: SECTION_LABEL[c.section], group: c.group, title: g.title }))}</div>
         <h1 class="case-title">${esc(caseTitle(c).split(' · ')[0])}${nameNote ? `<small>${esc(sub)}</small>` : ''}</h1>
-        <div class="case-desc">${esc(c.groupDesc)}</div>
+        <div class="case-desc">${esc(g.desc)}</div>
         <div class="pill-row">${tags.join('')}</div>
       </div>
-      <button class="master-btn ${mastered ? 'on' : ''}" data-action="toggle-master">
-        <span class="box">${mastered ? '✓' : ''}</span>${mastered ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}
+      <button class="master-btn ${mastered ? 'on' : ''}" type="button" data-action="toggle-master">
+        <span class="box">${mastered ? '✓' : ''}</span>${mastered ? esc(t('case.mastered')) : esc(t('case.markMastered'))}
       </button>
     </div>`;
 }
@@ -184,28 +223,28 @@ function renderFormulaPanel() {
   const renderCard = (f) => {
     const isActive = active && f.id === active.id;
     const tagsHtml = [];
-    if (f.kind === 'web-main') tagsHtml.push('<span class="tag web">Chính</span>');
-    if (f.kind === 'web-alt') tagsHtml.push('<span class="tag">Thay thế</span>');
-    if (f.kind === 'cc') tagsHtml.push('<span class="tag cc-tag">Bổ sung</span>');
-    for (const t of f.tags || []) {
-      if (t === 'AUF') tagsHtml.push('<span class="tag auf">AUF</span>');
-      else if (t === '≡WEB') tagsHtml.push('<span class="tag">≡WEB</span>');
+    if (f.kind === 'web-main') tagsHtml.push(`<span class="tag web">${esc(t('formula.tagMain'))}</span>`);
+    if (f.kind === 'web-alt') tagsHtml.push(`<span class="tag">${esc(t('formula.tagAlt'))}</span>`);
+    if (f.kind === 'cc') tagsHtml.push(`<span class="tag cc-tag">${esc(t('formula.tagExtra'))}</span>`);
+    for (const tag of f.tags || []) {
+      if (tag === 'AUF') tagsHtml.push('<span class="tag auf">AUF</span>');
+      else if (tag === '≡WEB') tagsHtml.push('<span class="tag">≡WEB</span>');
     }
     return `<div class="formula-card ${isActive ? 'active' : ''} ${f.kind === 'cc' ? 'cc' : f.kind === 'web-main' ? 'web-main' : ''}" data-formula-id="${f.id}">
       <div class="formula-head">
-        <span class="formula-label">${esc(f.label)}</span>
+        <span class="formula-label">${esc(localizeFormulaLabel(f))}</span>
         ${tagsHtml.join('')}
       </div>
       <div class="formula-alg">${esc(f.alg)}</div>
       <div class="formula-actions">
-        <button class="mini-play" data-action="demo-formula" data-formula-id="${f.id}">▶ Chạy thử</button>
-        <span class="formula-hint">${isActive ? 'Đang chọn · ' : ''}Bấm để chọn công thức</span>
+        <button class="mini-play" type="button" data-action="demo-formula" data-formula-id="${f.id}">${esc(t('formula.try'))}</button>
+        <span class="formula-hint">${esc(isActive ? t('formula.selectedHint') : t('formula.selectHint'))}</span>
       </div>
     </div>`;
   };
 
   let html = `<div class="formula-group">
-    <div class="formula-group-title"><span class="dot" style="background:${color}"></span>Công thức web · ${webFormulas.length}</div>
+    <div class="formula-group-title"><span class="dot" style="background:${color}"></span>${esc(t('formula.webGroup', { n: webFormulas.length }))}</div>
     ${webFormulas.map(renderCard).join('')}
   </div>`;
   if (ccFormulas.length) {
@@ -214,32 +253,40 @@ function renderFormulaPanel() {
       ${ccFormulas.map(renderCard).join('')}
     </div>`;
   }
-  if (c.notes && c.notes.length) {
-    html += `<div class="case-note"><strong>Ghi chú:</strong> ${c.notes.map(esc).join(' ')}</div>`;
+  const notes = localizeNotes(c);
+  if (notes.length) {
+    html += `<div class="case-note"><strong>${esc(t('case.note'))}</strong> ${notes.map(esc).join(' ')}</div>`;
   }
   els.formulaPanel.innerHTML = html;
 }
 
-function setStatus(text, cls = '') {
-  els.statusText.textContent = text;
-  els.statusDot.className = `status-dot ${cls}`.trim();
+function setStatusByKey(key, vars = null, cls = '') {
+  statusSpec = { key, vars, cls };
+  refreshStatus();
+}
+
+function refreshStatus() {
+  els.statusText.textContent = t(statusSpec.key, statusSpec.vars);
+  els.statusDot.className = `status-dot ${statusSpec.cls}`.trim();
 }
 
 function renderTokenStrip(alg, activeIndex = -1, doneAll = false) {
   let tokens = [];
   try { tokens = tokenize(alg); } catch { tokens = []; }
   if (!tokens.length) {
-    els.tokenStrip.innerHTML = '<span class="tok empty">Không có move</span>';
+    els.tokenStrip.innerHTML = `<span class="tok empty">${esc(t('tokens.empty'))}</span>`;
     els.tokenProgress.textContent = '';
     return;
   }
-  els.tokenStrip.innerHTML = tokens.map((t, i) => {
+  els.tokenStrip.innerHTML = tokens.map((tok, i) => {
     let cls = 'tok';
     if (doneAll || (activeIndex >= 0 && i < activeIndex)) cls += ' done';
     if (i === activeIndex) cls += ' active';
-    return `<span class="${cls}" data-token-index="${i}">${esc(t)}</span>`;
+    return `<span class="${cls}" data-token-index="${i}">${esc(tok)}</span>`;
   }).join('');
-  els.tokenProgress.textContent = activeIndex >= 0 ? `· ${activeIndex + 1}/${tokens.length} move` : `· ${tokens.length} move`;
+  els.tokenProgress.textContent = activeIndex >= 0
+    ? t('tokens.moveCount', { i: activeIndex + 1, n: tokens.length })
+    : t('tokens.moveTotal', { n: tokens.length });
 }
 
 function highlightToken(index) {
@@ -248,7 +295,7 @@ function highlightToken(index) {
     el.classList.toggle('active', i === index);
     el.classList.toggle('done', i < index);
   });
-  els.tokenProgress.textContent = `· ${index + 1}/${elsTok.length} move`;
+  els.tokenProgress.textContent = t('tokens.moveCount', { i: index + 1, n: elsTok.length });
 }
 
 function markAllTokensDone() {
@@ -258,27 +305,21 @@ function markAllTokensDone() {
   });
 }
 
-function resetPlaybackUI(message = 'Sẵn sàng') {
-  const f = activeFormula();
-  if (f) renderTokenStrip(f.alg);
-  setStatus(message, '');
-}
-
 function renderStepStrip(alg, doneCount = 0, activeIndex = -1) {
   let tokens = [];
   try { tokens = tokenize(alg); } catch { tokens = []; }
   if (!tokens.length) {
-    els.tokenStrip.innerHTML = '<span class="tok empty">Không có move</span>';
+    els.tokenStrip.innerHTML = `<span class="tok empty">${esc(t('tokens.empty'))}</span>`;
     els.tokenProgress.textContent = '';
     return;
   }
-  els.tokenStrip.innerHTML = tokens.map((t, i) => {
+  els.tokenStrip.innerHTML = tokens.map((tok, i) => {
     let cls = 'tok';
     if (i < doneCount) cls += ' done';
     if (i === activeIndex) cls += ' active';
-    return `<span class="${cls}" data-token-index="${i}">${esc(t)}</span>`;
+    return `<span class="${cls}" data-token-index="${i}">${esc(tok)}</span>`;
   }).join('');
-  els.tokenProgress.textContent = `· ${doneCount}/${tokens.length} bước`;
+  els.tokenProgress.textContent = t('tokens.steps', { i: doneCount, n: tokens.length });
 }
 
 function updateStepUI() {
@@ -287,7 +328,7 @@ function updateStepUI() {
   const total = stepSession.tokens.length || tokenize(f.alg).length;
   const valid = stepSession.formulaId === f.id;
   const index = valid ? stepSession.index : 0;
-  els.stepInfo.textContent = `Bước ${index} / ${total}`;
+  els.stepInfo.textContent = t('step.info', { i: index, n: total });
   els.btnStepNext.disabled = stepBusy || total === 0 || (valid && index >= total);
   els.btnStepPrev.disabled = stepBusy || !valid || index <= 0;
   els.btnStepStart.disabled = stepBusy || total === 0;
@@ -315,7 +356,7 @@ function startSteps() {
   stepBusy = false;
   cube3d.cancelPlayback();
   setStepSession(f, { scramble: true });
-  setStatus(`Bước 0 / ${stepSession.tokens.length} · Đã tua về trạng thái case — bấm “Bước tiếp ▶”`, '');
+  setStatusByKey('status.stepInit', { n: stepSession.tokens.length }, '');
 }
 
 async function stepNext() {
@@ -334,7 +375,7 @@ async function stepNext() {
   const myId = ++playbackId;
   renderStepStrip(f.alg, idx, idx);
   updateStepUI();
-  setStatus(`Bước ${idx + 1}/${tokens.length}: ${tok}`, 'playing');
+  setStatusByKey('status.stepMove', { i: idx + 1, n: tokens.length, tok }, 'playing');
   const ok = await cube3d.playAlgorithm(tok, { ms: currentSpeedMs() });
   stepBusy = false;
   if (myId !== playbackId) {
@@ -350,9 +391,9 @@ async function stepNext() {
   updateStepUI();
   if (!ok) return;
   if (stepSession.index >= tokens.length) {
-    setStatus('Hoàn tất — cube đã giải ✓', 'done');
+    setStatusByKey('status.done', null, 'done');
   } else {
-    setStatus(`Đã xong bước ${idx + 1}/${tokens.length} · Bước tiếp theo: ${tokens[idx + 1]}`, '');
+    setStatusByKey('status.stepDone', { i: idx + 1, n: tokens.length, next: tokens[idx + 1] }, '');
   }
 }
 
@@ -365,7 +406,7 @@ function stepPrev() {
     return;
   }
   if (stepSession.index <= 0) {
-    setStatus(`Đang ở bước 0 / ${stepSession.tokens.length}`, '');
+    setStatusByKey('status.stepAtZero', { n: stepSession.tokens.length }, '');
     return;
   }
   cube3d.cancelPlayback();
@@ -377,7 +418,8 @@ function stepPrev() {
   stepSession.index = newIndex;
   renderStepStrip(f.alg, newIndex);
   updateStepUI();
-  setStatus(newIndex === 0 ? `Đã về bước 0 / ${tokens.length}` : `Đã lùi về bước ${newIndex} / ${tokens.length} · Bước tiếp theo: ${tokens[newIndex]}`, '');
+  if (newIndex === 0) setStatusByKey('status.stepBackZero', { n: tokens.length }, '');
+  else setStatusByKey('status.stepBack', { i: newIndex, n: tokens.length, next: tokens[newIndex] }, '');
 }
 
 function renderDetail({ scramble = true } = {}) {
@@ -394,28 +436,32 @@ function renderDetail({ scramble = true } = {}) {
     cube3d.cancelPlayback();
     cube3d.scrambleToInverse(f.alg);
     setStepSession(f, { scramble: false });
-    setStatus(`Bước 0 / ${stepSession.tokens.length} · Cube ở trạng thái case — bấm “Bước tiếp ▶” để đi từng bước`, '');
+    setStatusByKey('status.stepReady', { n: stepSession.tokens.length }, '');
   } else {
     invalidateStepSession(f);
-    setStatus('Sẵn sàng', '');
+    setStatusByKey('status.ready', null, '');
   }
 }
 
 function selectCase(caseId, opts = {}) {
   const c = caseById.get(caseId);
   if (!c) return;
+  const previousView = state.view;
   state.section = c.section;
   state.selectedBySection[c.section] = c.id;
   state.activeFormulaId = opts.formulaId || c.formulas[0].id;
+  state.view = 'cases';
+  if (previousView === 'timer' && timer) timer.leave();
   cube3d.cancelPlayback();
   cube3d.setSection(c.section);
+  els.verifyView.hidden = true;
+  els.timerView.hidden = true;
+  els.explorer.classList.remove('hidden');
   renderTabs();
   renderSidebar();
   renderDetail({ scramble: opts.scramble !== false });
-  if (state.view !== 'cases') {
-    state.view = 'cases';
-    els.verifyView.hidden = true;
-    els.explorer.classList.remove('hidden');
+  closeSidebar();
+  if (previousView !== 'cases') {
     requestAnimationFrame(() => cube3d.resize());
   }
 }
@@ -427,7 +473,7 @@ function selectFormula(formulaId) {
   renderFormulaPanel();
   const f = activeFormula(c);
   invalidateStepSession(f);
-  setStatus('Đã chọn công thức — bấm “Bước tiếp ▶” để đi từng bước, “Phát toàn bộ công thức” để chạy hết, hoặc dùng “Tua về case chuẩn” + “Chạy thử công thức này” để đối chiếu', '');
+  setStatusByKey('status.formulaSelected', null, '');
 }
 
 function currentSpeedMs() {
@@ -451,22 +497,22 @@ function playAlg(alg, { scrambleFirst = false, label = '' } = {}) {
   renderTokenStrip(alg);
   const total = tokenize(alg).length;
   const ms = currentSpeedMs();
-  setStatus(scrambleFirst ? 'Đã tua về case · bắt đầu chạy…' : 'Đang chạy…', 'playing');
+  setStatusByKey(scrambleFirst ? 'status.scrambleThenPlay' : 'status.playing', null, 'playing');
   cube3d.playAlgorithm(alg, {
     ms,
     onStep: (i, tok) => {
       if (myId !== playbackId) return;
       highlightToken(i);
-      setStatus(`Đang chạy: ${tok} (${i + 1}/${total})`, 'playing');
+      setStatusByKey('status.runningMove', { tok, i: i + 1, n: total }, 'playing');
     },
     onDone: () => {
       if (myId !== playbackId) return;
       markAllTokensDone();
-      setStatus('Hoàn tất — cube đã giải ✓', 'done');
+      setStatusByKey('status.done', null, 'done');
     },
     onCancel: () => {
       if (myId !== playbackId) return;
-      setStatus('Đã dừng', '');
+      setStatusByKey('status.stopped', null, '');
     },
   });
 }
@@ -491,7 +537,7 @@ function scrambleMain() {
   } else {
     invalidateStepSession(f);
   }
-  setStatus('Đã tua về case chuẩn (theo công thức chính) — chọn công thức khác rồi bấm “Chạy thử công thức này” để đối chiếu', '');
+  setStatusByKey('status.scrambleMainDone', null, '');
 }
 
 function playCurrentState() {
@@ -505,7 +551,7 @@ function resetSolved() {
   cube3d.reset();
   const f = activeFormula();
   if (f) invalidateStepSession(f);
-  setStatus('Cube đã về trạng thái giải', '');
+  setStatusByKey('status.resetSolved', null, '');
 }
 
 function toggleMastered() {
@@ -523,7 +569,7 @@ function updateSoundButton() {
   if (!els.btnSound) return;
   els.btnSound.classList.toggle('off', !on);
   els.btnSound.setAttribute('aria-pressed', String(on));
-  const label = on ? 'Tắt âm thanh' : 'Bật âm thanh';
+  const label = on ? t('sound.mute') : t('sound.unmute');
   els.btnSound.title = label;
   els.btnSound.setAttribute('aria-label', label);
 }
@@ -540,7 +586,22 @@ function toggleSound() {
 
 // ---------- Tabs / verify view ----------
 function updateTopStats() {
-  els.topStats.innerHTML = `<b>${cases.length}</b> case · <b>${data.meta.totalFormulas}</b> công thức<br>${data.meta.totalWeb} web + ${data.meta.totalCC} CubingCompass`;
+  els.topStats.innerHTML = t('topStats', {
+    cases: cases.length,
+    formulas: data.meta.totalFormulas,
+    web: data.meta.totalWeb,
+    cc: data.meta.totalCC,
+  });
+}
+
+function issueReason(iss) {
+  switch (iss.code) {
+    case 'roundtrip': return t('verify.reasonRoundtrip');
+    case 'syntax': return t('verify.reasonSyntax', { detail: iss.detail || '' });
+    case 'f2lConflict': return t('verify.reasonF2L');
+    case 'exec': return t('verify.reasonExec', { detail: iss.detail || '' });
+    default: return iss.reason || '';
+  }
 }
 
 function renderVerify() {
@@ -553,49 +614,51 @@ function renderVerify() {
   const allGood = issues.length === 0;
   let html = `<div class="verify-head">
     <div>
-      <div class="eyebrow" style="color:${allGood ? 'var(--ok)' : '#b45309'}">CHẨN ĐOÁN CÔNG THỨC</div>
-      <h1>Kiểm chứng ${res.totalCases} case &amp; ${res.totalFormulas} công thức</h1>
-      <p>Chạy trực tiếp bằng simulator JavaScript: kiểm tra cú pháp, round-trip nghịch đảo, độ phủ CubingCompass và đối chiếu F2L trên cùng trạng thái scramble.</p>
+      <div class="eyebrow" style="color:${allGood ? 'var(--ok)' : '#b45309'}">${esc(t('verify.eyebrow'))}</div>
+      <h1>${t('verify.title', { cases: res.totalCases, formulas: res.totalFormulas })}</h1>
+      <p>${esc(t('verify.desc'))}</p>
     </div>
-    <button class="open-case-btn" id="btnRerunVerify">↻ Chạy lại kiểm chứng</button>
+    <button class="open-case-btn" id="btnRerunVerify" type="button">${esc(t('verify.rerun'))}</button>
   </div>
   <div class="verify-grid">
-    <div class="stat-card"><div class="k">Tổng case</div><div class="v">${res.totalCases}</div><div class="s">F2L 41 · OLL 57 · PLL 21</div></div>
-    <div class="stat-card ${res.selfFail ? 'warn' : 'good'}"><div class="k">Round-trip parser</div><div class="v">${res.selfOk}/${res.totalFormulas}</div><div class="s">${res.selfFail ? `${res.selfFail} công thức lỗi` : 'Tất cả công thức giải được sau khi tua nghịch đảo'}</div></div>
-    <div class="stat-card ${res.missingCC.length ? 'warn' : 'good'}"><div class="k">Phủ CubingCompass</div><div class="v">${res.totalCases - res.missingCC.length}/${res.totalCases}</div><div class="s">${res.missingCC.length ? `Thiếu: ${res.missingCC.join(', ')}` : `${res.totalCases}/${res.totalCases} case có công thức CC`}</div></div>
-    <div class="stat-card ${f2lIssues.length ? 'warn' : 'good'}"><div class="k">Đối chiếu F2L</div><div class="v">${f2lIssues.length}</div><div class="s">${res.f2lChecked} công thức kiểm tra · ${res.f2lSkipped} bỏ qua do AUF</div></div>
+    <div class="stat-card"><div class="k">${esc(t('verify.totalCases'))}</div><div class="v">${res.totalCases}</div><div class="s">${esc(t('verify.totalCasesSub'))}</div></div>
+    <div class="stat-card ${res.selfFail ? 'warn' : 'good'}"><div class="k">${esc(t('verify.roundtrip'))}</div><div class="v">${res.selfOk}/${res.totalFormulas}</div><div class="s">${esc(res.selfFail ? t('verify.roundtripFail', { n: res.selfFail }) : t('verify.roundtripPass'))}</div></div>
+    <div class="stat-card ${res.missingCC.length ? 'warn' : 'good'}"><div class="k">${esc(t('verify.coverage'))}</div><div class="v">${res.totalCases - res.missingCC.length}/${res.totalCases}</div><div class="s">${esc(res.missingCC.length ? t('verify.coverageMissing', { list: res.missingCC.join(', ') }) : t('verify.coverageOk', { total: res.totalCases }))}</div></div>
+    <div class="stat-card ${f2lIssues.length ? 'warn' : 'good'}"><div class="k">${esc(t('verify.f2l'))}</div><div class="v">${f2lIssues.length}</div><div class="s">${esc(t('verify.f2lSub', { checked: res.f2lChecked, skipped: res.f2lSkipped }))}</div></div>
   </div>
   <div class="verify-card">
-    <h2>Độ phủ theo phần</h2>
+    <h2>${esc(t('verify.bySection'))}</h2>
     <div class="table-wrap"><table class="verify-table">
-      <thead><tr><th>Phần</th><th>Case</th><th>Web</th><th>CubingCompass</th><th>Trạng thái</th></tr></thead>
+      <thead><tr><th>${esc(t('verify.thSection'))}</th><th>${esc(t('verify.thCases'))}</th><th>${esc(t('verify.thWeb'))}</th><th>${esc(t('verify.thCC'))}</th><th>${esc(t('verify.thStatus'))}</th></tr></thead>
       <tbody>
         ${secs.map((s) => {
           const info = res.bySection[s];
           return `<tr>
             <td><span class="issue-badge" style="background:${secColor(s)}18;color:${secColor(s)}">${s}</span></td>
             <td>${info.cases}</td><td>${info.web}</td><td>${info.cc}</td>
-            <td><span class="issue-badge pass">${info.withCC}/${info.cases} case có CC</span></td>
+            <td><span class="issue-badge pass">${esc(t('verify.withCC', { with: info.withCC, cases: info.cases }))}</span></td>
           </tr>`;
         }).join('')}
       </tbody>
     </table></div>
   </div>
   <div class="verify-card">
-    <h2>Kết quả kiểm tra</h2>
-    ${allGood ? `<p><span class="issue-badge pass">PASS</span> Tất cả kiểm tra tự động đều đạt.</p>` : `
-      <p><strong>${issues.length}</strong> vấn đề cần xem xét (${hardIssues.length} lỗi kỹ thuật, ${f2lIssues.length} công thức F2L không khớp thế chính).</p>
+    <h2>${esc(t('verify.results'))}</h2>
+    ${allGood ? `<p><span class="issue-badge pass">${esc(t('verify.pass'))}</span> ${esc(t('verify.allPass'))}</p>` : `
+      <p>${t('verify.issuesSummary', { n: issues.length, hard: hardIssues.length, f2l: f2lIssues.length })}</p>
       <div class="table-wrap"><table class="verify-table">
-        <thead><tr><th>Case</th><th>Công thức</th><th>Chuỗi move</th><th>Vấn đề</th><th></th></tr></thead>
+        <thead><tr><th>${esc(t('verify.thCase'))}</th><th>${esc(t('verify.thFormula'))}</th><th>${esc(t('verify.thMoves'))}</th><th>${esc(t('verify.thIssue'))}</th><th></th></tr></thead>
         <tbody>
           ${issues.map((iss) => {
             const c = caseById.get(iss.caseId);
+            const f = c ? c.formulas.find((x) => x.id === iss.formulaId) : null;
+            const label = f ? localizeFormulaLabel(f) : iss.label;
             return `<tr>
               <td><strong>${esc(c ? caseTitle(c) : iss.caseId)}</strong><div class="formula-hint">${esc(c ? c.section : '')}</div></td>
-              <td>${esc(iss.label)}</td>
+              <td>${esc(label)}</td>
               <td class="mono">${esc(iss.alg)}</td>
-              <td><span class="issue-badge">${esc(iss.kind === 'conflict' ? 'Không khớp thế chính' : 'Lỗi')}</span><div class="formula-hint" style="margin-top:4px">${esc(iss.reason)}</div></td>
-              <td><button class="open-case-btn" data-open-case="${iss.caseId}" data-formula-id="${iss.formulaId}">Mở case →</button></td>
+              <td><span class="issue-badge">${esc(iss.kind === 'conflict' ? t('verify.issueF2L') : t('verify.issueError'))}</span><div class="formula-hint" style="margin-top:4px">${esc(issueReason(iss))}</div></td>
+              <td><button class="open-case-btn" type="button" data-open-case="${esc(iss.caseId)}" data-formula-id="${esc(iss.formulaId)}">${esc(t('verify.openCase'))}</button></td>
             </tr>`;
           }).join('')}
         </tbody>
@@ -603,12 +666,12 @@ function renderVerify() {
     `}
   </div>
   <div class="verify-card">
-    <h2>Cách kiểm chứng hoạt động</h2>
-    <p><strong>1. Round-trip parser (${res.totalFormulas}/${res.totalFormulas}):</strong> tua cube về trạng thái nghịch đảo của công thức rồi thực thi công thức — phải quay về cube giải. Bước này bắt lỗi cú pháp move, ký hiệu lạ hoặc lỗi parser.</p>
-    <p><strong>2. Đối chiếu F2L (${res.f2lChecked} công thức):</strong> lấy trạng thái scramble từ <em>công thức chính web</em>, sau đó chạy từng công thức thay thế / CubingCompass. Công thức phải giải xong cross + cả 4 slot F2L (các mảnh tầng cuối được phép chưa giải). Các công thức CC có nhãn AUF được bỏ qua tự động.</p>
-    <p><strong>3. Phủ CubingCompass:</strong> kiểm tra mỗi case F2L/OLL/PLL đều có công thức bổ sung CC và đúng số lượng 119 cặp.</p>
-    <p><strong>4. OLL / PLL:</strong> kiểm tra cú pháp, round-trip và độ phủ CC tự động; để đối chiếu trực quan, mở từng case, bấm <em>“Tua về case chuẩn”</em> rồi chọn công thức khác và bấm <em>“Chạy thử công thức này”</em> trên cube 3D.</p>
-    <p class="formula-hint">Lưu ý: dữ liệu nguồn F2L case 6 và 7 đã được đối chiếu và chỉnh sửa (bỏ công thức thay thế sai ở case 6, sửa công thức thay thế ở case 7). Mọi sai lệch phát hiện thêm sẽ hiển thị trong bảng cảnh báo phía trên; bạn có thể xác nhận trực tiếp trên cube 3D trước khi sửa file PDF.</p>
+    <h2>${esc(t('verify.howTitle'))}</h2>
+    <p>${t('verify.how1', { total: res.totalFormulas })}</p>
+    <p>${t('verify.how2', { checked: res.f2lChecked })}</p>
+    <p>${t('verify.how3')}</p>
+    <p>${t('verify.how4')}</p>
+    <p class="formula-hint">${esc(t('verify.note'))}</p>
   </div>`;
   els.verifyView.innerHTML = html;
   const rerun = $('#btnRerunVerify');
@@ -628,16 +691,34 @@ function setView(target) {
   if (target === 'VERIFY') {
     state.view = 'verify';
     cube3d.cancelPlayback();
+    if (timer) timer.leave();
+    closeSidebar();
     els.explorer.classList.add('hidden');
+    els.timerView.hidden = true;
     els.verifyView.hidden = false;
     renderTabs();
     renderVerify();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
+  if (target === 'TIMER') {
+    state.view = 'timer';
+    cube3d.cancelPlayback();
+    closeSidebar();
+    els.explorer.classList.add('hidden');
+    els.verifyView.hidden = true;
+    els.timerView.hidden = false;
+    if (timer) timer.enter();
+    renderTabs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
   state.view = 'cases';
   state.section = target;
+  if (timer) timer.leave();
+  closeSidebar();
   els.verifyView.hidden = true;
+  els.timerView.hidden = true;
   els.explorer.classList.remove('hidden');
   renderTabs();
   state.activeFormulaId = null;
@@ -648,11 +729,64 @@ function setView(target) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ---------- Mobile sidebar drawer ----------
+function closeSidebar() {
+  document.body.classList.remove('sidebar-open');
+  if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = true;
+  if (els.btnSidebar) els.btnSidebar.setAttribute('aria-expanded', 'false');
+}
+
+function openSidebar() {
+  if (window.innerWidth > 960) return;
+  document.body.classList.add('sidebar-open');
+  if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = false;
+  if (els.btnSidebar) els.btnSidebar.setAttribute('aria-expanded', 'true');
+}
+
+// ---------- Language ----------
+function updateLangSwitchUI() {
+  const current = getLang();
+  document.documentElement.lang = current;
+  document.querySelectorAll('#langSwitch [data-lang]').forEach((btn) => {
+    const active = btn.dataset.lang === current;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function refreshLanguage() {
+  applyStatic(document);
+  updateLangSwitchUI();
+  updateTopStats();
+  updateSoundButton();
+  renderTabs();
+  renderSidebar();
+  renderCaseHeader();
+  renderFormulaPanel();
+  const f = activeFormula();
+  if (f) {
+    if (stepSession.formulaId === f.id) renderStepStrip(f.alg, stepSession.index);
+    else renderStepStrip(f.alg, 0);
+  }
+  updateStepUI();
+  refreshStatus();
+  if (state.view === 'verify') renderVerify();
+  if (timer) timer.refreshLanguage();
+}
+
 function bindEvents() {
   els.tabs.addEventListener('click', (e) => {
     const btn = e.target.closest('.tab');
     if (!btn) return;
     setView(btn.dataset.section);
+  });
+  els.langSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-lang]');
+    if (!btn) return;
+    const next = btn.dataset.lang;
+    if (next === getLang()) return;
+    setLang(next);
+    refreshLanguage();
   });
   els.searchInput.addEventListener('input', () => {
     state.search = els.searchInput.value;
@@ -686,7 +820,7 @@ function bindEvents() {
     cube3d.cancelPlayback();
     stepBusy = false;
     updateStepUI();
-    setStatus('Đã dừng', '');
+    setStatusByKey('status.stopped', null, '');
   });
   els.btnStepStart.addEventListener('click', startSteps);
   els.btnStepNext.addEventListener('click', stepNext);
@@ -709,18 +843,29 @@ function bindEvents() {
   window.addEventListener('pointerdown', () => unlockAudio(), { once: true });
   window.addEventListener('keydown', () => unlockAudio(), { once: true });
   updateSoundButton();
+
+  // Mobile sidebar drawer
+  if (els.btnSidebar) els.btnSidebar.addEventListener('click', openSidebar);
+  if (els.btnSidebarClose) els.btnSidebarClose.addEventListener('click', closeSidebar);
+  if (els.sidebarBackdrop) els.sidebarBackdrop.addEventListener('click', closeSidebar);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('sidebar-open')) closeSidebar();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) closeSidebar();
+  });
 }
 
 function init(loadedData) {
   data = loadedData;
   cases = data.cases;
   caseById = new Map(cases.map((c) => [c.id, c]));
-  updateTopStats();
+  document.documentElement.lang = getLang();
+  timer = new TimerView(els.timerView);
   cube3d = new Cube3D(document.getElementById('cube3d'));
   cube3d.setSection(state.section);
   bindEvents();
-  renderTabs();
-  renderSidebar();
+  refreshLanguage();
   renderDetail({ scramble: true });
 }
 
@@ -730,7 +875,7 @@ async function boot() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     init(await res.json());
   } catch (err) {
-    document.getElementById('app').innerHTML = `<div style="padding:32px;font-family:sans-serif"><h2>Không tải được dữ liệu</h2><p>${String(err)}</p><p>Hãy chạy web qua HTTP server, ví dụ: <code>python3 -m http.server 5173</code> trong thư mục <code>cfop-web</code>.</p></div>`;
+    document.getElementById('app').innerHTML = `<div style="padding:32px;font-family:sans-serif"><h2>Không tải được dữ liệu</h2><p>${esc(String(err))}</p><p>Hãy chạy web qua HTTP server, ví dụ: <code>python3 -m http.server 5173</code> trong thư mục <code>cfop-3x3-web-trainer</code>.</p></div>`;
   }
 }
 
