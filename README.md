@@ -120,6 +120,8 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=3` ở `index.html` và các câu lệnh `import ... from './...js?v=3'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+
 ## Nguồn & ghi công
 
 - Công thức web: [rubikstore.vn](https://rubikstore.vn) — 41 F2L / 57 OLL / 21 PLL nâng cao (Rubik Ocean).

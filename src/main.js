@@ -1,10 +1,10 @@
-import { Cube3D } from './cube3d.js';
-import { verifyAll } from './verify.js';
-import { tokenize } from './cube.js';
-import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js';
-import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js';
-import { TimerView } from './timer.js';
-import { getTheme, toggleTheme, syncThemeColor } from './theme.js';
+import { Cube3D } from './cube3d.js?v=3';
+import { verifyAll } from './verify.js?v=3';
+import { tokenize } from './cube.js?v=3';
+import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=3';
+import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=3';
+import { TimerView } from './timer.js?v=3';
+import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=3';
 
 const SECTION_COLORS = { F2L: 'var(--f2l)', OLL: 'var(--oll)', PLL: 'var(--pll)' };
 const GROUP_COLORS = {
@@ -583,6 +583,10 @@ function updateThemeButton() {
   els.btnTheme.title = label;
   els.btnTheme.setAttribute('aria-label', label);
   els.btnTheme.setAttribute('aria-pressed', String(dark));
+  const moon = els.btnTheme.querySelector('.ic-moon');
+  const sun = els.btnTheme.querySelector('.ic-sun');
+  if (moon) moon.hidden = dark;
+  if (sun) sun.hidden = !dark;
 }
 
 function onToggleTheme() {

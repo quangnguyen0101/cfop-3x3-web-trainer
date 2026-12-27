@@ -1,7 +1,7 @@
 // cstimer-style 3x3 timer: random scramble, Space/touch controls,
 // optional 15s WCA inspection, localStorage history, stats and JSON import/export.
-import { t, getLang } from './i18n.js';
-import { CubeState } from './cube.js';
+import { t, getLang } from './i18n.js?v=3';
+import { CubeState } from './cube.js?v=3';
 
 const HISTORY_KEY = 'cfop-web-timer-history-v1';
 const SETTINGS_KEY = 'cfop-web-timer-settings-v1';

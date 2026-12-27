@@ -18,7 +18,7 @@
         document.documentElement.dataset.theme = theme;
       })();
     </script>
-    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/style.css?v=3" />
     <script type="importmap">
       {
         "imports": {
@@ -179,6 +179,18 @@
       <section id="verifyView" class="verify-view" hidden></section>
       <section id="timerView" class="timer-view" hidden></section>
     </div>
-    <script type="module" src="./src/main.js"></script>
+    <script>
+      // Keep the theme icon correct even if CSS is still cached from an older deploy.
+      (function () {
+        var dark = document.documentElement.dataset.theme === 'dark';
+        var btn = document.getElementById('btnTheme');
+        if (!btn) return;
+        var moon = btn.querySelector('.ic-moon');
+        var sun = btn.querySelector('.ic-sun');
+        if (moon) moon.hidden = dark;
+        if (sun) sun.hidden = !dark;
+      })();
+    </script>
+    <script type="module" src="./src/main.js?v=3"></script>
   </body>
 </html>
