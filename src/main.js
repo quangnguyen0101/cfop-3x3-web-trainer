@@ -4,10 +4,11 @@ import { tokenize } from './cube.js';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js';
 import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js';
 import { TimerView } from './timer.js';
+import { getTheme, toggleTheme, syncThemeColor } from './theme.js';
 
-const SECTION_COLORS = { F2L: '#2563eb', OLL: '#d97706', PLL: '#7c3aed' };
+const SECTION_COLORS = { F2L: 'var(--f2l)', OLL: 'var(--oll)', PLL: 'var(--pll)' };
 const GROUP_COLORS = {
-  gA: '#2563eb', gB: '#0891b2', gC: '#d97706', gD: '#7c3aed', gE: '#e11d48', gF: '#059669',
+  gA: 'var(--gA)', gB: 'var(--gB)', gC: 'var(--gC)', gD: 'var(--gD)', gE: 'var(--gE)', gF: 'var(--gF)',
 };
 const SECTION_LABEL = { F2L: 'F2L', OLL: 'OLL', PLL: 'PLL' };
 const STORAGE_KEY = 'cfop-web-mastered-v1';
@@ -107,6 +108,7 @@ const els = {
   btnStepPrev: $('#btnStepPrev'),
   btnStepNext: $('#btnStepNext'),
   btnSound: $('#btnSound'),
+  btnTheme: $('#btnTheme'),
 };
 
 // ---------- Sidebar ----------
@@ -574,6 +576,20 @@ function updateSoundButton() {
   els.btnSound.setAttribute('aria-label', label);
 }
 
+function updateThemeButton() {
+  if (!els.btnTheme) return;
+  const dark = getTheme() === 'dark';
+  const label = t(dark ? 'theme.toLight' : 'theme.toDark');
+  els.btnTheme.title = label;
+  els.btnTheme.setAttribute('aria-label', label);
+  els.btnTheme.setAttribute('aria-pressed', String(dark));
+}
+
+function onToggleTheme() {
+  toggleTheme();
+  updateThemeButton();
+}
+
 function toggleSound() {
   const next = !isSoundEnabled();
   setSoundEnabled(next);
@@ -614,7 +630,7 @@ function renderVerify() {
   const allGood = issues.length === 0;
   let html = `<div class="verify-head">
     <div>
-      <div class="eyebrow" style="color:${allGood ? 'var(--ok)' : '#b45309'}">${esc(t('verify.eyebrow'))}</div>
+      <div class="eyebrow" style="color:${allGood ? 'var(--ok)' : 'var(--warn)'}">${esc(t('verify.eyebrow'))}</div>
       <h1>${t('verify.title', { cases: res.totalCases, formulas: res.totalFormulas })}</h1>
       <p>${esc(t('verify.desc'))}</p>
     </div>
@@ -634,7 +650,7 @@ function renderVerify() {
         ${secs.map((s) => {
           const info = res.bySection[s];
           return `<tr>
-            <td><span class="issue-badge" style="background:${secColor(s)}18;color:${secColor(s)}">${s}</span></td>
+            <td><span class="issue-badge section-tag" style="--sec-color:${secColor(s)}">${s}</span></td>
             <td>${info.cases}</td><td>${info.web}</td><td>${info.cc}</td>
             <td><span class="issue-badge pass">${esc(t('verify.withCC', { with: info.withCC, cases: info.cases }))}</span></td>
           </tr>`;
@@ -759,6 +775,7 @@ function refreshLanguage() {
   updateLangSwitchUI();
   updateTopStats();
   updateSoundButton();
+  updateThemeButton();
   renderTabs();
   renderSidebar();
   renderCaseHeader();
@@ -840,6 +857,7 @@ function bindEvents() {
   els.speedSlider.addEventListener('input', syncSpeedUI);
   syncSpeedUI();
   els.btnSound.addEventListener('click', toggleSound);
+  if (els.btnTheme) els.btnTheme.addEventListener('click', onToggleTheme);
   window.addEventListener('pointerdown', () => unlockAudio(), { once: true });
   window.addEventListener('keydown', () => unlockAudio(), { once: true });
   updateSoundButton();
@@ -861,6 +879,7 @@ function init(loadedData) {
   cases = data.cases;
   caseById = new Map(cases.map((c) => [c.id, c]));
   document.documentElement.lang = getLang();
+  syncThemeColor();
   timer = new TimerView(els.timerView);
   cube3d = new Cube3D(document.getElementById('cube3d'));
   cube3d.setSection(state.section);

@@ -11,6 +11,7 @@ Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **
 - **Tốc độ**: thanh trượt từ `0.1×` đến `2×`
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
 - **Song ngữ Việt / English**: mặc định tiếng Việt, chuyển bằng nút `VI | EN` ở góc trên phải; lựa chọn được lưu lại
+- **Chế độ Sáng / Tối**: nút mặt trăng / mặt trời ở góc trên phải; lần đầu tự theo cài đặt hệ thống, sau đó lưu lựa chọn trong `localStorage` — áp dụng cho cả tab học, bấm giờ, kiểm chứng và drawer mobile
 - **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; kiểm tra 15 giây WCA tùy chọn; xem trước **6 mặt Rubik** dạng khai triển 2D theo scramble hiện tại; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
 - **Responsive**: tối ưu cho PC, laptop, tablet, phone; sidebar dạng drawer trên màn hình nhỏ, thanh tab cuộn ngang và vùng chạm lớn
 
@@ -38,7 +39,8 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 │   ├── verify.js                  # logic kiểm chứng công thức
 │   ├── sound.js                   # âm thanh xoay cube
 │   ├── i18n.js                    # song ngữ Việt / English
-│   ├── timer.js                   # bấm giờ, scramble, thống kê, lịch sử
+│   ├── theme.js                   # chuyển chế độ sáng / tối
+│   ├── timer.js                   # bấm giờ, scramble, 6 mặt cube, thống kê, lịch sử
 │   ├── style.css                  # giao diện + responsive
 │   ├── rubik-turn.wav             # sample tiếng xoay (CC0)
 │   └── data/cases.json            # 119 case / 311 công thức
@@ -97,11 +99,12 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 - Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
 - Mỗi lần giải lưu `localStorage` cùng scramble và thời điểm; thống kê **Best / Mean / Ao5 / Ao12** (Ao5/Ao12 bỏ giá trị tốt nhất và xấu nhất, DNF tính là giá trị xấu nhất).
 - Trong lịch sử có thể bật/tắt `+2`, `DNF`, xóa từng lần giải, xóa toàn bộ (bấm xác nhận 2 lần), xuất file JSON và nhập lại từ file JSON (tự bỏ qua lần giải trùng `id`).
-- Khóa `localStorage`: `cfop-web-timer-history-v1`, `cfop-web-timer-settings-v1`, `cfop-web-lang`, `cfop-web-mastered-v1`, `cfop-web-sound`.
+- Khóa `localStorage`: `cfop-web-timer-history-v1`, `cfop-web-timer-settings-v1`, `cfop-web-lang`, `cfop-web-theme`, `cfop-web-mastered-v1`, `cfop-web-sound`.
 
-### 7. Giao diện responsive
+### 7. Giao diện responsive & sáng / tối
 - **PC / laptop**: sidebar cố định, cube 3D và danh sách công thức chia 2 cột; tự chuyển 1 cột khi màn hình hẹp hơn.
 - **Tablet / phone**: nút menu mở sidebar dạng drawer kèm nền mờ; thanh tab cuộn ngang; vùng chạm nút và ô lịch sử tối ưu cho cảm ứng; bố cục timer chuyển 1 cột, thống kê 2×2 trên phone.
+- **Chế độ Sáng / Tối**: nút mặt trăng (sáng) / mặt trời (tối) trên header; theme được đặt trước khi vẽ trang để tránh nháy màu, tự theo `prefers-color-scheme` lần đầu và ghi đè bằng lựa chọn người dùng trong `localStorage`.
 - Bảng kiểm chứng cuộn ngang gọn trong thẻ trên màn hình nhỏ, không tạo cuộn ngang toàn trang.
 
 ## Deploy GitHub Pages
