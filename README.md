@@ -12,7 +12,7 @@ Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
 - **Song ngữ Việt / English**: mặc định tiếng Việt, chuyển bằng nút `VI | EN` ở góc trên phải; lựa chọn được lưu lại
 - **Chế độ Sáng / Tối**: nút mặt trăng / mặt trời ở góc trên phải; lần đầu tự theo cài đặt hệ thống, sau đó lưu lựa chọn trong `localStorage` — áp dụng cho cả tab học, bấm giờ, kiểm chứng và drawer mobile
-- **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; kiểm tra 15 giây WCA tùy chọn; xem trước **6 mặt Rubik** dạng khai triển 2D theo scramble hiện tại; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
+- **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; **chế độ focus toàn màn hình** khi đồng hồ chạy; kiểm tra 15 giây WCA tùy chọn; giữ màn hình sáng; xem trước **6 mặt Rubik** dạng khai triển 2D theo scramble hiện tại; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
 - **Responsive**: tối ưu cho PC, laptop, tablet, phone; sidebar dạng drawer trên màn hình nhỏ, thanh tab cuộn ngang và vùng chạm lớn
 
 ## Chạy local
@@ -97,6 +97,7 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 - Tab **Bấm giờ** tạo scramble 3×3 ngẫu nhiên 20 move, có nút tạo scramble mới và sao chép.
 - Khung **Sáu mặt Rubik sau scramble** hiển thị sơ đồ khai triển 2D (`U / L F R B / D`) đúng theo trạng thái scramble hiện tại, kèm chú giải màu; tự cập nhật khi tạo scramble mới, sau mỗi lần giải và khi đổi ngôn ngữ.
 - Giữ `Space` (hoặc chạm/giữ vùng đồng hồ) khoảng 0,3 giây để chuyển sang trạng thái sẵn sàng (đỏ → xanh), thả để bắt đầu; bấm `Space` hoặc chạm lần nữa để dừng.
+- **Chế độ focus**: ngay khi đồng hồ bắt đầu chạy, app chuyển sang màn hình toàn màn hình chỉ còn đồng hồ cỡ lớn và dòng gợi ý dừng — ẩn header, scramble, thống kê, 6 mặt cube và lịch sử; dừng giờ sẽ tự trở lại giao diện bình thường. Khi bật kiểm tra 15 giây, scramble vẫn hiển thị trong lúc kiểm tra, chỉ vào focus lúc bắt đầu giải.
 - **Giữ màn hình sáng** (bật mặc định): dùng Screen Wake Lock API để điện thoại không tự khóa/tắt màn hình khi đang mở tab Bấm giờ; tự nhả khi rời tab, tự xin lại khi quay lại tab hoặc khi màn hình bật lại; có thể tắt trong tab Bấm giờ (lưu trong `cfop-web-timer-settings-v1`). Trình duyệt không hỗ trợ sẽ hiển thị tùy chọn bị khóa kèm chú thích.
 - Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
 - Mỗi lần giải lưu `localStorage` cùng scramble và thời điểm; thống kê **Best / Mean / Ao5 / Ao12** (Ao5/Ao12 bỏ giá trị tốt nhất và xấu nhất, DNF tính là giá trị xấu nhất).
@@ -122,7 +123,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=4` ở `index.html` và các câu lệnh `import ... from './...js?v=4'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=5` ở `index.html` và các câu lệnh `import ... from './...js?v=5'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 

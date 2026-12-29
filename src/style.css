@@ -989,3 +989,54 @@ html[data-theme="dark"] .legend-swatch { border-color: rgba(255, 255, 255, 0.25)
 .timer-options > .btn { margin-left: auto; }
 .timer-check.is-disabled { opacity: .55; cursor: not-allowed; }
 .timer-check.is-disabled input { cursor: not-allowed; }
+
+/* ---------- Timer focus mode while running ---------- */
+body.timer-focus { overflow: hidden; }
+.timer-view.focus-mode {
+  position: fixed; inset: 0; z-index: 100; width: 100%; max-width: none; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.10), transparent 58%),
+    var(--bg);
+}
+html[data-theme="dark"] .timer-view.focus-mode {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.18), transparent 58%),
+    var(--bg);
+}
+.timer-view.focus-mode .timer-head,
+.timer-view.focus-mode .scramble-head,
+.timer-view.focus-mode .timer-scramble,
+.timer-view.focus-mode .timer-options,
+.timer-view.focus-mode .timer-stats,
+.timer-view.focus-mode .cube-net-card,
+.timer-view.focus-mode .timer-history-card { display: none !important; }
+.timer-view.focus-mode .timer-grid,
+.timer-view.focus-mode .timer-main { display: block; width: 100%; max-width: none; }
+.timer-view.focus-mode .timer-card {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0;
+}
+body.timer-focus .timer-view.focus-mode .timer-stage {
+  position: fixed; inset: 0; z-index: 101; width: 100%; height: 100%;
+  min-height: 100vh; min-height: 100dvh;
+  border: 0 !important; border-radius: 0; background: transparent !important; box-shadow: none !important;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  cursor: pointer;
+}
+.timer-view.focus-mode .timer-display {
+  font-size: clamp(64px, 20vw, 200px); letter-spacing: -0.05em; line-height: 1;
+  animation: focus-in 0.18s ease-out;
+}
+.timer-view.focus-mode .timer-hint {
+  position: absolute; left: 16px; right: 16px;
+  bottom: max(26px, env(safe-area-inset-bottom)); margin: 0 auto;
+  max-width: 420px; font-size: 12.5px; opacity: 0.72; pointer-events: none;
+}
+.timer-view.focus-mode .timer-stage:focus-visible { box-shadow: none !important; }
+@keyframes focus-in {
+  from { opacity: 0.5; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer-view.focus-mode .timer-display { animation: none; }
+}

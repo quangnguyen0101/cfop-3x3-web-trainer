@@ -1,8 +1,8 @@
 // cstimer-style 3x3 timer: random scramble, Space/touch controls,
 // optional 15s WCA inspection, localStorage history, stats and JSON import/export.
-import { t, getLang } from './i18n.js?v=4';
-import { CubeState } from './cube.js?v=4';
-import { isWakeLockSupported, setWakeLock } from './wakelock.js?v=4';
+import { t, getLang } from './i18n.js?v=5';
+import { CubeState } from './cube.js?v=5';
+import { isWakeLockSupported, setWakeLock } from './wakelock.js?v=5';
 
 const HISTORY_KEY = 'cfop-web-timer-history-v1';
 const SETTINGS_KEY = 'cfop-web-timer-settings-v1';
@@ -473,6 +473,9 @@ export class TimerView {
   }
 
   updatePhaseUI() {
+    const focus = !!(this.active && this.phase === 'running');
+    this.root.classList.toggle('focus-mode', focus);
+    if (typeof document !== 'undefined') document.body.classList.toggle('timer-focus', focus);
     if (!this.els.stage) return;
     this.els.stage.className = `timer-stage phase-${this.phase}`;
     this.els.stage.dataset.phase = this.phase;
