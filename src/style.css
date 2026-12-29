@@ -980,3 +980,12 @@ html[data-theme="dark"] .legend-swatch { border-color: rgba(255, 255, 255, 0.25)
 @media (max-width: 345px) {
   .brand-text { display: none; }
 }
+
+/* ---------- Timer wake-lock option ---------- */
+.timer-toggles {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px;
+  min-width: 0;
+}
+.timer-options > .btn { margin-left: auto; }
+.timer-check.is-disabled { opacity: .55; cursor: not-allowed; }
+.timer-check.is-disabled input { cursor: not-allowed; }

@@ -1,7 +1,8 @@
 // cstimer-style 3x3 timer: random scramble, Space/touch controls,
 // optional 15s WCA inspection, localStorage history, stats and JSON import/export.
-import { t, getLang } from './i18n.js?v=3';
-import { CubeState } from './cube.js?v=3';
+import { t, getLang } from './i18n.js?v=4';
+import { CubeState } from './cube.js?v=4';
+import { isWakeLockSupported, setWakeLock } from './wakelock.js?v=4';
 
 const HISTORY_KEY = 'cfop-web-timer-history-v1';
 const SETTINGS_KEY = 'cfop-web-timer-settings-v1';
@@ -153,15 +154,20 @@ function loadSolves() {
 
 function loadSettings() {
   try {
-    const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-    return { inspection: !!raw.inspection };
+    const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {};
+    return { inspection: !!raw.inspection, keepAwake: raw.keepAwake !== false };
   } catch {
-    return { inspection: false };
+    return { inspection: false, keepAwake: true };
   }
 }
 
 function saveSettings(settings) {
-  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ inspection: !!settings.inspection })); } catch {}
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      inspection: !!settings.inspection,
+      keepAwake: settings.keepAwake !== false,
+    }));
+  } catch {}
 }
 
 function isTypingTarget(target) {
@@ -184,6 +190,7 @@ export class TimerView {
     this.root = root;
     this.solves = loadSolves();
     this.settings = loadSettings();
+    this.wakeSupported = isWakeLockSupported();
     this.currentScramble = generateScramble();
     this.phase = 'idle'; // idle | inspect | hold | ready | running
     this.holdTimer = null;
@@ -232,10 +239,16 @@ export class TimerView {
               <div class="timer-hint" id="timerHint"></div>
             </div>
             <div class="timer-options">
-              <label class="timer-check">
-                <input type="checkbox" id="inspectToggle" ${this.settings.inspection ? 'checked' : ''} />
-                <span>${esc(t('timer.inspection'))}</span>
-              </label>
+              <div class="timer-toggles">
+                <label class="timer-check">
+                  <input type="checkbox" id="inspectToggle" ${this.settings.inspection ? 'checked' : ''} />
+                  <span>${esc(t('timer.inspection'))}</span>
+                </label>
+                <label class="timer-check ${this.wakeSupported ? '' : 'is-disabled'}" title="${esc(this.wakeSupported ? t('timer.keepAwakeTitle') : t('timer.keepAwakeUnsupported'))}">
+                  <input type="checkbox" id="wakeToggle" ${this.wakeSupported && this.settings.keepAwake ? 'checked' : ''} ${this.wakeSupported ? '' : 'disabled'} />
+                  <span>${esc(t('timer.keepAwake'))}</span>
+                </label>
+              </div>
               <button class="btn btn-ghost btn-small" id="btnTimerReset" data-action="reset-timer" type="button">${esc(t('timer.reset'))}</button>
             </div>
           </div>
@@ -308,6 +321,10 @@ export class TimerView {
         saveSettings(this.settings);
         if (this.phase !== 'idle') this.cancelCurrent();
         else this.updatePhaseUI();
+      } else if (target.id === 'wakeToggle') {
+        this.settings.keepAwake = !!target.checked;
+        saveSettings(this.settings);
+        this.syncWakeLock();
       } else if (target.id === 'timerImportInput') {
         const file = target.files && target.files[0];
         target.value = '';
@@ -375,10 +392,12 @@ export class TimerView {
   enter() {
     this.active = true;
     this.updatePhaseUI();
+    this.syncWakeLock();
   }
 
   leave() {
     this.active = false;
+    this.syncWakeLock();
     if (this.phase === 'running') {
       this.stopRunning();
     } else {
@@ -399,6 +418,12 @@ export class TimerView {
     this.clearNotice();
     this.renderShell();
     if (this.phase === 'running' || this.phase === 'inspect') this.startTicker();
+  }
+
+  syncWakeLock() {
+    if (!this.wakeSupported) return;
+    const shouldHold = !!(this.active && this.settings.keepAwake);
+    setWakeLock(shouldHold);
   }
 
   // ---------- state helpers ----------
@@ -493,6 +518,7 @@ export class TimerView {
   // ---------- timer state machine ----------
   primaryDown(source, pointerId) {
     const pid = pointerId ?? null;
+    this.syncWakeLock();
     if (this.phase === 'idle') {
       if (this.settings.inspection) {
         this.startInspection(source, pid);

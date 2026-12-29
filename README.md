@@ -40,6 +40,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 │   ├── sound.js                   # âm thanh xoay cube
 │   ├── i18n.js                    # song ngữ Việt / English
 │   ├── theme.js                   # chuyển chế độ sáng / tối
+│   ├── wakelock.js                # giữ màn hình sáng khi dùng bấm giờ
 │   ├── timer.js                   # bấm giờ, scramble, 6 mặt cube, thống kê, lịch sử
 │   ├── style.css                  # giao diện + responsive
 │   ├── rubik-turn.wav             # sample tiếng xoay (CC0)
@@ -96,6 +97,7 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 - Tab **Bấm giờ** tạo scramble 3×3 ngẫu nhiên 20 move, có nút tạo scramble mới và sao chép.
 - Khung **Sáu mặt Rubik sau scramble** hiển thị sơ đồ khai triển 2D (`U / L F R B / D`) đúng theo trạng thái scramble hiện tại, kèm chú giải màu; tự cập nhật khi tạo scramble mới, sau mỗi lần giải và khi đổi ngôn ngữ.
 - Giữ `Space` (hoặc chạm/giữ vùng đồng hồ) khoảng 0,3 giây để chuyển sang trạng thái sẵn sàng (đỏ → xanh), thả để bắt đầu; bấm `Space` hoặc chạm lần nữa để dừng.
+- **Giữ màn hình sáng** (bật mặc định): dùng Screen Wake Lock API để điện thoại không tự khóa/tắt màn hình khi đang mở tab Bấm giờ; tự nhả khi rời tab, tự xin lại khi quay lại tab hoặc khi màn hình bật lại; có thể tắt trong tab Bấm giờ (lưu trong `cfop-web-timer-settings-v1`). Trình duyệt không hỗ trợ sẽ hiển thị tùy chọn bị khóa kèm chú thích.
 - Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
 - Mỗi lần giải lưu `localStorage` cùng scramble và thời điểm; thống kê **Best / Mean / Ao5 / Ao12** (Ao5/Ao12 bỏ giá trị tốt nhất và xấu nhất, DNF tính là giá trị xấu nhất).
 - Trong lịch sử có thể bật/tắt `+2`, `DNF`, xóa từng lần giải, xóa toàn bộ (bấm xác nhận 2 lần), xuất file JSON và nhập lại từ file JSON (tự bỏ qua lần giải trùng `id`).
@@ -120,7 +122,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=3` ở `index.html` và các câu lệnh `import ... from './...js?v=3'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=4` ở `index.html` và các câu lệnh `import ... from './...js?v=4'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 

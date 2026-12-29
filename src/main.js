@@ -1,10 +1,10 @@
-import { Cube3D } from './cube3d.js?v=3';
-import { verifyAll } from './verify.js?v=3';
-import { tokenize } from './cube.js?v=3';
-import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=3';
-import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=3';
-import { TimerView } from './timer.js?v=3';
-import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=3';
+import { Cube3D } from './cube3d.js?v=4';
+import { verifyAll } from './verify.js?v=4';
+import { tokenize } from './cube.js?v=4';
+import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=4';
+import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=4';
+import { TimerView } from './timer.js?v=4';
+import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=4';
 
 const SECTION_COLORS = { F2L: 'var(--f2l)', OLL: 'var(--oll)', PLL: 'var(--pll)' };
 const GROUP_COLORS = {
