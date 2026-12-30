@@ -53,9 +53,9 @@ button { cursor: pointer; }
   border: 1px solid rgba(255,255,255,0.16);
 }
 .lg { border-radius: 3px; display: block; }
-.lg-u { background: #ffd500; } .lg-f { background: #3b82f6; }
+.lg-u { background: #ffd500; } .lg-f { background: #10b981; }
 .lg-r { background: #f43f5e; } .lg-l { background: #f97316; }
-.lg-d { background: #f8fafc; } .lg-b { background: #10b981; }
+.lg-d { background: #f8fafc; } .lg-b { background: #3b82f6; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 17px; letter-spacing: .02em; }
 .brand-text span { font-size: 11.5px; color: #b7c4dc; margin-top: 3px; }
@@ -701,8 +701,8 @@ input[type="range"]#speedSlider::-moz-range-track { height: 7px; border-radius: 
 }
 .c-U { background: #ffd500; }
 .c-D { background: #f5f7fa; }
-.c-F { background: #2563eb; }
-.c-B { background: #059669; }
+.c-F { background: #059669; }
+.c-B { background: #2563eb; }
 .c-R { background: #e11d48; }
 .c-L { background: #f97316; }
 .net-legend {

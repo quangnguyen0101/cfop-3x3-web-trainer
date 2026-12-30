@@ -10,6 +10,7 @@ Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **
 - **Âm thanh**: tiếng xoay cube thật (CC0), khác tiếng whoosh khi xoay nguyên khối `x/y/z`; bật/tắt bằng icon loa góc trên phải
 - **Tốc độ**: thanh trượt từ `0.1×` đến `2×`
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
+- **Quy ước màu**: `U` vàng · `D` trắng · `F` xanh lá · `B` xanh dương · `R` đỏ · `L` cam (đồng bộ cube 3D, sơ đồ 6 mặt, chú giải và favicon)
 - **Song ngữ Việt / English**: mặc định tiếng Việt, chuyển bằng nút `VI | EN` ở góc trên phải; lựa chọn được lưu lại
 - **Chế độ Sáng / Tối**: nút mặt trăng / mặt trời ở góc trên phải; lần đầu tự theo cài đặt hệ thống, sau đó lưu lựa chọn trong `localStorage` — áp dụng cho cả tab học, bấm giờ, kiểm chứng và drawer mobile
 - **Bấm giờ**: scramble 3×3 ngẫu nhiên 20 move, giữ Space / chạm để chuẩn bị, thả để bắt đầu; **chế độ focus toàn màn hình** khi đồng hồ chạy; kiểm tra 15 giây WCA tùy chọn; giữ màn hình sáng; xem trước **6 mặt Rubik** dạng khai triển 2D theo scramble hiện tại; lịch sử lưu `localStorage`; thống kê Best / Mean / Ao5 / Ao12; thêm `+2` / `DNF`, xóa từng lần, xóa hết, xuất–nhập JSON
@@ -124,7 +125,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=5` ở `index.html` và các câu lệnh `import ... from './...js?v=5'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=6` ở `index.html` và các câu lệnh `import ... from './...js?v=6'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 

@@ -9,10 +9,10 @@ export const FACE_VEC = {
   U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0],
 };
 export const COLOR_HEX = {
-  U: 0xffd500, D: 0xf5f7fa, F: 0x2563eb, B: 0x059669, R: 0xe11d48, L: 0xf97316,
+  U: 0xffd500, D: 0xf5f7fa, F: 0x059669, B: 0x2563eb, R: 0xe11d48, L: 0xf97316,
 };
 export const COLOR_NAME_VI = {
-  U: 'Vàng', D: 'Trắng', F: 'Xanh dương', B: 'Xanh lá', R: 'Đỏ', L: 'Cam',
+  U: 'Vàng', D: 'Trắng', F: 'Xanh lá', B: 'Xanh dương', R: 'Đỏ', L: 'Cam',
 };
 
 const BASE = {
