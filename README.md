@@ -32,6 +32,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 ```text
 .
 ├── index.html                     # trang chính
+├── favicon.svg / favicon-32.png / apple-touch-icon.png  # icon tab & mobile
 ├── src/
 │   ├── main.js                    # UI, sidebar, điều khiển, tab kiểm chứng / bấm giờ
 │   ├── cube.js                    # simulator cube 3x3 + parser move
