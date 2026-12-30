@@ -3,10 +3,10 @@
 Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **119 trường hợp** (F2L · OLL · PLL), công cụ kiểm chứng công thức tự động và bấm giờ kiểu cstimer.
 
 - **119 case**: F2L 41 · OLL 57 · PLL 21
-- **311 công thức**: 192 web + 119 CubingCompass
+- **310 công thức**: 191 web + 119 CubingCompass
 - **Cube 3D**: Three.js, sticker bo góc, xoay/zoom, animation từng move
 - **Từng bước**: Next / Prev / Bắt đầu lại; highlight token đang chạy
-- **Kiểm chứng**: round-trip parser 311/311, phủ CubingCompass 119/119, đối chiếu F2L trên cùng scramble chính
+- **Kiểm chứng**: round-trip parser 310/310, phủ CubingCompass 119/119, đối chiếu F2L trên cùng scramble chính
 - **Âm thanh**: tiếng xoay cube thật (CC0), khác tiếng whoosh khi xoay nguyên khối `x/y/z`; bật/tắt bằng icon loa góc trên phải
 - **Tốc độ**: thanh trượt từ `0.1×` đến `2×`
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
@@ -46,7 +46,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 │   ├── timer.js                   # bấm giờ, scramble, 6 mặt cube, thống kê, lịch sử
 │   ├── style.css                  # giao diện + responsive
 │   ├── rubik-turn.wav             # sample tiếng xoay (CC0)
-│   └── data/cases.json            # 119 case / 311 công thức
+│   └── data/cases.json            # 119 case / 310 công thức
 ├── vendor/three/                  # Three.js r188 (vendor offline)
 ├── scripts/export_data.py         # xuất lại cases.json từ pipeline nguồn
 ├── booklets/                      # sổ học A4/A5 (PDF + LaTeX)
@@ -126,7 +126,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=7` ở `index.html` và các câu lệnh `import ... from './...js?v=7'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=8` ở `index.html` và các câu lệnh `import ... from './...js?v=8'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 

@@ -153,15 +153,18 @@ for n in range(1, 22):
 
 tot_web = sum(c["webCount"] for c in cases)
 tot_cc = sum(c["ccCount"] for c in cases)
+def section_stats(section):
+    rows = [c for c in cases if c["section"] == section]
+    return {
+        "cases": len(rows),
+        "web": sum(c["webCount"] for c in rows),
+        "cc": sum(c["ccCount"] for c in rows),
+    }
 meta = {
     "title": "CFOP 3×3 · 119 trường hợp",
     "totalCases": len(cases), "totalFormulas": tot_web + tot_cc,
     "totalWeb": tot_web, "totalCC": tot_cc,
-    "sections": {
-        "F2L": {"cases": 41, "web": 73, "cc": 41},
-        "OLL": {"cases": 57, "web": 83, "cc": 57},
-        "PLL": {"cases": 21, "web": 36, "cc": 21},
-    },
+    "sections": {s: section_stats(s) for s in ("F2L", "OLL", "PLL")},
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"meta": meta, "cases": cases}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
