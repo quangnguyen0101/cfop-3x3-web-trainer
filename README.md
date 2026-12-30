@@ -3,10 +3,10 @@
 Web app học và luyện **CFOP 3×3** với cube 3D tương tác, kèm bộ **119 trường hợp** (F2L · OLL · PLL), công cụ kiểm chứng công thức tự động và bấm giờ kiểu cstimer.
 
 - **119 case**: F2L 41 · OLL 57 · PLL 21
-- **310 công thức**: 191 web + 119 CubingCompass
+- **276 công thức duy nhất**: 191 web + 85 CubingCompass (34 công thức CC trùng công thức web đã gộp vào thẻ web với nhãn `≡CC#xx`, vẫn phủ 119/119 case)
 - **Cube 3D**: Three.js, sticker bo góc, xoay/zoom, animation từng move
 - **Từng bước**: Next / Prev / Bắt đầu lại; highlight token đang chạy
-- **Kiểm chứng**: round-trip parser 310/310, phủ CubingCompass 119/119, đối chiếu F2L trên cùng scramble chính
+- **Kiểm chứng**: round-trip parser 276/276, phủ CubingCompass 119/119 (34 trùng web đã gộp), đối chiếu F2L trên cùng scramble chính
 - **Âm thanh**: tiếng xoay cube thật (CC0), khác tiếng whoosh khi xoay nguyên khối `x/y/z`; bật/tắt bằng icon loa góc trên phải
 - **Tốc độ**: thanh trượt từ `0.1×` đến `2×`
 - **Học theo màu**: F2L giữ màu phần F2L + tâm; OLL chỉ tô vàng sticker định hướng; PLL giữ màu tầng cuối — phần còn lại màu xám
@@ -46,7 +46,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 │   ├── timer.js                   # bấm giờ, scramble, 6 mặt cube, thống kê, lịch sử
 │   ├── style.css                  # giao diện + responsive
 │   ├── rubik-turn.wav             # sample tiếng xoay (CC0)
-│   └── data/cases.json            # 119 case / 310 công thức
+│   └── data/cases.json            # 119 case / 276 công thức duy nhất
 ├── vendor/three/                  # Three.js r188 (vendor offline)
 ├── scripts/export_data.py         # xuất lại cases.json từ pipeline nguồn
 ├── booklets/                      # sổ học A4/A5 (PDF + LaTeX)
@@ -65,6 +65,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 ### 1. Xem case & cube 3D
 - Chọn **F2L / OLL / PLL**, lọc theo nhóm, tìm theo số case, tên hoặc chuỗi move.
 - **Ghi nhớ công thức đang học**: bấm chọn công thức nào trong case thì lựa chọn được lưu vào `localStorage` theo từng case, tự chọn lại khi mở lại case / tải lại trang; thẻ công thức có nhãn `★ Đang học` và case có dấu `★` trong danh sách.
+- **Chống trùng công thức**: công thức CC trùng với công thức web được gộp thành một thẻ duy nhất, gắn nhãn `≡CC#xx` (34 trường hợp trong F2L/OLL/PLL); không hiển thị hoặc in lặp trong sổ học.
 - Cube 3D hiển thị đúng trạng thái case (nghịch đảo công thức đang chọn).
 - Kéo chuột để xoay góc nhìn, lăn chuột để zoom.
 - Ô màu xám = sticker không cần quan sát (giống sơ đồ trong sổ học).
@@ -86,7 +87,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 - **Round-trip parser**: tua nghịch đảo công thức rồi thực thi lại → phải về cube giải.
 - **Đối chiếu F2L**: lấy scramble từ công thức web chính, chạy từng công thức thay thế / CC; phải giải xong cross + cả 4 slot F2L. Công thức CC có AUF được bỏ qua tự động.
-- **Độ phủ CubingCompass**: xác nhận 119/119 case có công thức CC.
+- **Độ phủ CubingCompass**: xác nhận 119/119 case có công thức CC (34 công thức CC trùng web đã gộp thành nhãn `≡CC#xx` trên thẻ web).
 - Hiển thị cảnh báo nếu có công thức không khớp thế chính và cho phép mở trực tiếp case đó.
 
 ### 5. Âm thanh & tốc độ
@@ -126,7 +127,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=8` ở `index.html` và các câu lệnh `import ... from './...js?v=8'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=9` ở `index.html` và các câu lệnh `import ... from './...js?v=9'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 

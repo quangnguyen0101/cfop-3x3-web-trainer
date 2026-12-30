@@ -1,10 +1,10 @@
-import { Cube3D } from './cube3d.js?v=8';
-import { verifyAll } from './verify.js?v=8';
-import { tokenize } from './cube.js?v=8';
-import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=8';
-import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=8';
-import { TimerView } from './timer.js?v=8';
-import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=8';
+import { Cube3D } from './cube3d.js?v=9';
+import { verifyAll } from './verify.js?v=9';
+import { tokenize } from './cube.js?v=9';
+import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=9';
+import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=9';
+import { TimerView } from './timer.js?v=9';
+import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=9';
 
 const SECTION_COLORS = { F2L: 'var(--f2l)', OLL: 'var(--oll)', PLL: 'var(--pll)' };
 const GROUP_COLORS = {
@@ -94,8 +94,10 @@ function caseSubTitle(c) {
 function caseSubText(c) {
   const n = c.formulas.length;
   const cc = c.ccCount || 0;
+  const merged = c.ccMerged || 0;
   let key;
-  if (cc) key = n === 1 ? 'sidebar.caseSubCCOne' : 'sidebar.caseSubCCMany';
+  if (cc && merged) key = n === 1 ? 'sidebar.caseSubCCMergedOne' : 'sidebar.caseSubCCMergedMany';
+  else if (cc) key = n === 1 ? 'sidebar.caseSubCCOne' : 'sidebar.caseSubCCMany';
   else key = n === 1 ? 'sidebar.caseSubOne' : 'sidebar.caseSubMany';
   return t(key, { n, cc });
 }
@@ -229,7 +231,8 @@ function renderCaseHeader() {
   const g = localizeGroup(c);
   const tags = [];
   tags.push(`<span class="pill">${c.webCount} web</span>`);
-  tags.push(`<span class="pill cc">${c.ccCount} CubingCompass</span>`);
+  const ccPill = c.ccMerged ? t('case.badgeCCMerged', { n: c.ccCount }) : `${c.ccCount} CubingCompass`;
+  tags.push(`<span class="pill cc">${esc(ccPill)}</span>`);
   tags.push(`<span class="pill">${esc(t('case.badgeTotal', { n: c.formulas.length }))}</span>`);
   const nameNote = c.section === 'PLL' ? '' : sub ? ` · ${esc(sub)}` : '';
   els.caseHeader.innerHTML = `
@@ -266,6 +269,9 @@ function renderFormulaPanel() {
     for (const tag of f.tags || []) {
       if (tag === 'AUF') tagsHtml.push('<span class="tag auf">AUF</span>');
       else if (tag === '≡WEB') tagsHtml.push('<span class="tag">≡WEB</span>');
+      else if (tag.startsWith('≡CC#')) {
+        tagsHtml.push(`<span class="tag cc-tag merged-cc" title="${esc(t('formula.ccMergedTitle'))}">${esc(tag)}</span>`);
+      }
     }
     if (isChosen) {
       tagsHtml.push(`<span class="tag learning" title="${esc(t('formula.learningTitle'))}">${esc(t('formula.learningTag'))}</span>`);
@@ -654,7 +660,8 @@ function updateTopStats() {
     cases: cases.length,
     formulas: data.meta.totalFormulas,
     web: data.meta.totalWeb,
-    cc: data.meta.totalCC,
+    cc: data.meta.totalCCStandalone ?? data.meta.totalCC,
+    merged: data.meta.totalCCMerged ?? 0,
   });
 }
 
@@ -676,6 +683,11 @@ function renderVerify() {
   const f2lIssues = issues.filter((i) => i.kind === 'conflict');
   const hardIssues = issues.filter((i) => i.kind !== 'conflict');
   const allGood = issues.length === 0;
+  const coverageSub = res.missingCC.length
+    ? t('verify.coverageMissing', { list: res.missingCC.join(', ') })
+    : t(res.ccMerged ? 'verify.coverageOkMerged' : 'verify.coverageOk', {
+        total: res.totalCases, merged: res.ccMerged || 0,
+      });
   let html = `<div class="verify-head">
     <div>
       <div class="eyebrow" style="color:${allGood ? 'var(--ok)' : 'var(--warn)'}">${esc(t('verify.eyebrow'))}</div>
@@ -687,7 +699,7 @@ function renderVerify() {
   <div class="verify-grid">
     <div class="stat-card"><div class="k">${esc(t('verify.totalCases'))}</div><div class="v">${res.totalCases}</div><div class="s">${esc(t('verify.totalCasesSub'))}</div></div>
     <div class="stat-card ${res.selfFail ? 'warn' : 'good'}"><div class="k">${esc(t('verify.roundtrip'))}</div><div class="v">${res.selfOk}/${res.totalFormulas}</div><div class="s">${esc(res.selfFail ? t('verify.roundtripFail', { n: res.selfFail }) : t('verify.roundtripPass'))}</div></div>
-    <div class="stat-card ${res.missingCC.length ? 'warn' : 'good'}"><div class="k">${esc(t('verify.coverage'))}</div><div class="v">${res.totalCases - res.missingCC.length}/${res.totalCases}</div><div class="s">${esc(res.missingCC.length ? t('verify.coverageMissing', { list: res.missingCC.join(', ') }) : t('verify.coverageOk', { total: res.totalCases }))}</div></div>
+    <div class="stat-card ${res.missingCC.length ? 'warn' : 'good'}"><div class="k">${esc(t('verify.coverage'))}</div><div class="v">${res.totalCases - res.missingCC.length}/${res.totalCases}</div><div class="s">${esc(coverageSub)}</div></div>
     <div class="stat-card ${f2lIssues.length ? 'warn' : 'good'}"><div class="k">${esc(t('verify.f2l'))}</div><div class="v">${f2lIssues.length}</div><div class="s">${esc(t('verify.f2lSub', { checked: res.f2lChecked, skipped: res.f2lSkipped }))}</div></div>
   </div>
   <div class="verify-card">
@@ -938,7 +950,7 @@ function init(loadedData) {
 
 async function boot() {
   try {
-    const res = await fetch(new URL('./data/cases.json?v=8', import.meta.url));
+    const res = await fetch(new URL('./data/cases.json?v=9', import.meta.url));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     init(await res.json());
   } catch (err) {

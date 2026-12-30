@@ -2,24 +2,29 @@
   "meta": {
     "title": "CFOP 3×3 · 119 trường hợp",
     "totalCases": 119,
-    "totalFormulas": 310,
+    "totalFormulas": 276,
     "totalWeb": 191,
     "totalCC": 119,
+    "totalCCMerged": 34,
+    "totalCCStandalone": 85,
     "sections": {
       "F2L": {
         "cases": 41,
         "web": 72,
-        "cc": 41
+        "cc": 41,
+        "ccMerged": 13
       },
       "OLL": {
         "cases": 57,
         "web": 83,
-        "cc": 57
+        "cc": 57,
+        "ccMerged": 17
       },
       "PLL": {
         "cases": 21,
         "web": 36,
-        "cc": 21
+        "cc": 21,
+        "ccMerged": 4
       }
     }
   },
@@ -40,7 +45,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U (R U' R')",
-          "tags": []
+          "tags": [
+            "≡CC#02"
+          ]
         },
         {
           "id": "f2l-1-web-alt-1",
@@ -50,21 +57,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "f2l-1-cc-2",
-          "kind": "cc",
-          "label": "CC#02",
-          "alg": "U R U' R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 2
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-2",
@@ -104,7 +101,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-3",
@@ -135,7 +133,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-4",
@@ -175,7 +174,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-5",
@@ -206,7 +206,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-6",
@@ -237,7 +238,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-7",
@@ -277,7 +279,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-8",
@@ -312,23 +315,14 @@
           "label": "Web thay thế 2",
           "alg": "(R U' R') U2 (F' U' F)",
           "tags": [
-            "≡WEB"
+            "≡WEB",
+            "≡CC#07"
           ]
-        },
-        {
-          "id": "f2l-8-cc-7",
-          "kind": "cc",
-          "label": "CC#07",
-          "alg": "R U' R' U2 F' U' F",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 7
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-9",
@@ -359,7 +353,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-10",
@@ -377,22 +372,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "(R U R')",
-          "tags": []
-        },
-        {
-          "id": "f2l-10-cc-4",
-          "kind": "cc",
-          "label": "CC#04",
-          "alg": "R U R'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 4
+            "≡CC#04"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-11",
@@ -441,7 +428,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-12",
@@ -459,22 +447,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U' R U R' U (R U R')",
-          "tags": []
-        },
-        {
-          "id": "f2l-12-cc-13",
-          "kind": "cc",
-          "label": "CC#13",
-          "alg": "U' R U R' U R U R'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 13
+            "≡CC#13"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-13",
@@ -505,7 +485,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-14",
@@ -547,7 +528,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-15",
@@ -565,22 +547,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "d R' U R U' (R' U' R)",
-          "tags": []
-        },
-        {
-          "id": "f2l-15-cc-10",
-          "kind": "cc",
-          "label": "CC#10",
-          "alg": "d R' U R U' R' U' R",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 10
+            "≡CC#10"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-16",
@@ -598,22 +572,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U' R U' R' U(R U R')",
-          "tags": []
-        },
-        {
-          "id": "f2l-16-cc-9",
-          "kind": "cc",
-          "label": "CC#09",
-          "alg": "U' R U' R' U R U R'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 9
+            "≡CC#09"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-17",
@@ -644,7 +610,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-18",
@@ -684,7 +651,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-19",
@@ -702,7 +670,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U R U2 R' U (R U' R')",
-          "tags": []
+          "tags": [
+            "≡CC#22"
+          ]
         },
         {
           "id": "f2l-19-web-alt-1",
@@ -712,21 +682,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "f2l-19-cc-22",
-          "kind": "cc",
-          "label": "CC#22",
-          "alg": "U R U2 R' U R U' R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 22
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-20",
@@ -757,7 +717,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-21",
@@ -775,7 +736,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U2 R U R' U (R U' R')",
-          "tags": []
+          "tags": [
+            "≡CC#23"
+          ]
         },
         {
           "id": "f2l-21-web-alt-1",
@@ -785,21 +748,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "f2l-21-cc-23",
-          "kind": "cc",
-          "label": "CC#23",
-          "alg": "U2 R U R' U R U' R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 23
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-22",
@@ -839,7 +792,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-23",
@@ -888,7 +842,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-24",
@@ -937,7 +892,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-25",
@@ -977,7 +933,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-26",
@@ -1026,7 +983,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-27",
@@ -1059,7 +1017,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-28",
@@ -1092,7 +1051,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-29",
@@ -1110,22 +1070,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "R U' R' U (R U' R')",
-          "tags": []
-        },
-        {
-          "id": "f2l-29-cc-28",
-          "kind": "cc",
-          "label": "CC#28",
-          "alg": "R U' R' U R U' R'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 28
+            "≡CC#28"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-30",
@@ -1165,7 +1117,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-31",
@@ -1183,7 +1136,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U' R U' R' U2 (R U' R')",
-          "tags": []
+          "tags": [
+            "≡CC#34"
+          ]
         },
         {
           "id": "f2l-31-web-alt-1",
@@ -1193,21 +1148,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "f2l-31-cc-34",
-          "kind": "cc",
-          "label": "CC#34",
-          "alg": "U' R U' R' U2 R U' R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 34
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-32",
@@ -1256,7 +1201,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-33",
@@ -1274,22 +1220,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "U' R U R' d (R' U' R)",
-          "tags": []
-        },
-        {
-          "id": "f2l-33-cc-36",
-          "kind": "cc",
-          "label": "CC#36",
-          "alg": "U' R U R' d R' U' R",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 36
+            "≡CC#36"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-34",
@@ -1307,7 +1245,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "d R' U' R d' (R U R')",
-          "tags": []
+          "tags": [
+            "≡CC#35"
+          ]
         },
         {
           "id": "f2l-34-web-alt-1",
@@ -1317,21 +1257,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "f2l-34-cc-35",
-          "kind": "cc",
-          "label": "CC#35",
-          "alg": "d R' U' R d' R U R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 35
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-35",
@@ -1362,7 +1292,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-36",
@@ -1380,7 +1311,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[R U R' U'][R U R' U'](R U R')",
-          "tags": []
+          "tags": [
+            "≡CC#31"
+          ]
         },
         {
           "id": "f2l-36-web-alt-1",
@@ -1390,21 +1323,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "f2l-36-cc-31",
-          "kind": "cc",
-          "label": "CC#31",
-          "alg": "R U R' U' R U R' U' R U R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 31
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "f2l-37",
@@ -1444,7 +1367,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-38",
@@ -1484,7 +1408,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-39",
@@ -1515,7 +1440,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-40",
@@ -1555,7 +1481,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "f2l-41",
@@ -1604,7 +1531,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-1",
@@ -1635,7 +1563,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-2",
@@ -1653,22 +1582,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[F R U R' U' F'] [f R U R' U' f']",
-          "tags": []
-        },
-        {
-          "id": "oll-2-cc-10",
-          "kind": "cc",
-          "label": "CC#10",
-          "alg": "F (R U R' U') F' f (R U R' U') f'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 10
+            "≡CC#10"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-3",
@@ -1701,7 +1622,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-4",
@@ -1734,7 +1656,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-5",
@@ -1752,7 +1675,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "l' U2 L U L' U l",
-          "tags": []
+          "tags": [
+            "≡CC#28"
+          ]
         },
         {
           "id": "oll-5-web-alt-1",
@@ -1762,21 +1687,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "oll-5-cc-28",
-          "kind": "cc",
-          "label": "CC#28",
-          "alg": "l' U2 L U L' U l",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 28
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-6",
@@ -1807,7 +1722,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-7",
@@ -1838,7 +1754,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-8",
@@ -1880,7 +1797,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-9",
@@ -1906,23 +1824,14 @@
           "label": "Web thay thế 1",
           "alg": "[R' U' R] y' x' R U' R' F R U R'",
           "tags": [
-            "≡WEB"
+            "≡WEB",
+            "≡CC#39"
           ]
-        },
-        {
-          "id": "oll-9-cc-39",
-          "kind": "cc",
-          "label": "CC#39",
-          "alg": "R' U' R y' x' R U' R' F R U R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 39
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-10",
@@ -1964,7 +1873,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-11",
@@ -2013,7 +1923,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-12",
@@ -2055,7 +1966,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-13",
@@ -2086,7 +1998,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-14",
@@ -2117,7 +2030,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-15",
@@ -2150,7 +2064,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-16",
@@ -2183,7 +2098,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-17",
@@ -2201,22 +2117,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[R U R' U] [R' F R F'] U2 [R' F R F']",
-          "tags": []
-        },
-        {
-          "id": "oll-17-cc-13",
-          "kind": "cc",
-          "label": "CC#13",
-          "alg": "R U R' U R' F R F' U2 R' F R F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 13
+            "≡CC#13"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-18",
@@ -2247,7 +2155,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-19",
@@ -2287,7 +2196,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-20",
@@ -2318,7 +2228,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-21",
@@ -2336,7 +2247,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "R U2 R' U' R U R' U' R U' R'",
-          "tags": []
+          "tags": [
+            "≡CC#01"
+          ]
         },
         {
           "id": "oll-21-web-alt-1",
@@ -2355,21 +2268,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "oll-21-cc-1",
-          "kind": "cc",
-          "label": "CC#01",
-          "alg": "R U2 R' U' (R U R' U') R U' R'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 1
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-22",
@@ -2400,7 +2303,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-23",
@@ -2433,7 +2337,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-24",
@@ -2466,7 +2371,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-25",
@@ -2499,7 +2405,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-26",
@@ -2541,7 +2448,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-27",
@@ -2583,7 +2491,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-28",
@@ -2616,7 +2525,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-29",
@@ -2651,23 +2561,14 @@
           "label": "Web thay thế 2",
           "alg": "L2 U' L B L' U L2 U' [r' U' r]",
           "tags": [
-            "≡WEB"
+            "≡WEB",
+            "≡CC#36"
           ]
-        },
-        {
-          "id": "oll-29-cc-36",
-          "kind": "cc",
-          "label": "CC#36",
-          "alg": "L2 U' L B L' U L2 U' r' U' r",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 36
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-30",
@@ -2698,7 +2599,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-31",
@@ -2729,7 +2631,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-32",
@@ -2771,7 +2674,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-33",
@@ -2789,22 +2693,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[R U R' U'] [R' F R F']",
-          "tags": []
-        },
-        {
-          "id": "oll-33-cc-51",
-          "kind": "cc",
-          "label": "CC#51",
-          "alg": "R U R' U' R' F R F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 51
+            "≡CC#51"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-34",
@@ -2822,22 +2718,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "R U R2 U' R' F R U R U' F'",
-          "tags": []
-        },
-        {
-          "id": "oll-34-cc-42",
-          "kind": "cc",
-          "label": "CC#42",
-          "alg": "R U R2 U' R' F R U R U' F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 42
+            "≡CC#42"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-35",
@@ -2870,7 +2758,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-36",
@@ -2888,7 +2777,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[L' U' L U'] [L' U L U] [L F' L' F]",
-          "tags": []
+          "tags": [
+            "≡CC#54"
+          ]
         },
         {
           "id": "oll-36-web-alt-1",
@@ -2898,21 +2789,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "oll-36-cc-54",
-          "kind": "cc",
-          "label": "CC#54",
-          "alg": "L' U' L U' L' U L U L F' L' F",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 54
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-37",
@@ -2930,22 +2811,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "F R U' R' U' R U R' F'",
-          "tags": []
-        },
-        {
-          "id": "oll-37-cc-37",
-          "kind": "cc",
-          "label": "CC#37",
-          "alg": "F R U' R' U' R U R' F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 37
+            "≡CC#37"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-38",
@@ -2963,22 +2836,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[R U R' U] [R U' R' U'] [R' F R F']",
-          "tags": []
-        },
-        {
-          "id": "oll-38-cc-53",
-          "kind": "cc",
-          "label": "CC#53",
-          "alg": "R U R' U R U' R' U' R' F R F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 53
+            "≡CC#53"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-39",
@@ -3009,7 +2874,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-40",
@@ -3040,7 +2906,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-41",
@@ -3058,7 +2925,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[R U' R' U2] R U y R U' R' U' F'",
-          "tags": []
+          "tags": [
+            "≡CC#31"
+          ]
         },
         {
           "id": "oll-41-web-alt-1",
@@ -3068,21 +2937,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "oll-41-cc-31",
-          "kind": "cc",
-          "label": "CC#31",
-          "alg": "R U' R' U2 R U y R U' R' U' F'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 31
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-42",
@@ -3133,7 +2992,8 @@
         }
       ],
       "webCount": 3,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-43",
@@ -3175,7 +3035,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-44",
@@ -3208,7 +3069,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-45",
@@ -3226,22 +3088,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "F [R U R' U'] F'",
-          "tags": []
-        },
-        {
-          "id": "oll-45-cc-52",
-          "kind": "cc",
-          "label": "CC#52",
-          "alg": "F R U R' U' F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 52
+            "≡CC#52"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-46",
@@ -3274,7 +3128,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-47",
@@ -3300,23 +3155,14 @@
           "label": "Web thay thế 1",
           "alg": "[F' L' U' L U] [L' U' L U] F",
           "tags": [
-            "≡WEB"
+            "≡WEB",
+            "≡CC#23"
           ]
-        },
-        {
-          "id": "oll-47-cc-23",
-          "kind": "cc",
-          "label": "CC#23",
-          "alg": "F' L' U' L U L' U' L U F",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 23
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-48",
@@ -3334,22 +3180,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "F [R U R' U'] [R U R' U'] F'",
-          "tags": []
-        },
-        {
-          "id": "oll-48-cc-26",
-          "kind": "cc",
-          "label": "CC#26",
-          "alg": "F (R U R' U') (R U R' U') F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 26
+            "≡CC#26"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-49",
@@ -3380,7 +3218,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-50",
@@ -3422,7 +3261,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-51",
@@ -3440,22 +3280,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "f [R U R' U'] [R U R' U'] f'",
-          "tags": []
-        },
-        {
-          "id": "oll-51-cc-19",
-          "kind": "cc",
-          "label": "CC#19",
-          "alg": "f (R U R' U') (R U R' U') f'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 19
+            "≡CC#19"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-52",
@@ -3473,7 +3305,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "R U R' U R d' R U' R' F'",
-          "tags": []
+          "tags": [
+            "≡CC#17"
+          ]
         },
         {
           "id": "oll-52-web-alt-1",
@@ -3483,21 +3317,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "oll-52-cc-17",
-          "kind": "cc",
-          "label": "CC#17",
-          "alg": "R U R' U R d' R U' R' F'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 17
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "oll-53",
@@ -3539,7 +3363,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-54",
@@ -3570,7 +3395,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-55",
@@ -3610,7 +3436,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-56",
@@ -3650,7 +3477,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "oll-57",
@@ -3681,7 +3509,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-1",
@@ -3723,7 +3552,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-2",
@@ -3763,7 +3593,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-3",
@@ -3803,7 +3634,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-4",
@@ -3821,22 +3653,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "M2 U M2 U2 M2 U M2",
-          "tags": []
-        },
-        {
-          "id": "pll-4-cc-4",
-          "kind": "cc",
-          "label": "CC#04",
-          "alg": "M2 U M2 U2 M2 U M2",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 4
+            "≡CC#04"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "pll-5",
@@ -3867,7 +3691,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-6",
@@ -3898,7 +3723,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-7",
@@ -3916,7 +3742,9 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "x' [R U' R' D] [R U R' D'] [R U R' D] [R U' R' D']",
-          "tags": []
+          "tags": [
+            "≡CC#07"
+          ]
         },
         {
           "id": "pll-7-web-alt-1",
@@ -3926,21 +3754,11 @@
           "tags": [
             "≡WEB"
           ]
-        },
-        {
-          "id": "pll-7-cc-7",
-          "kind": "cc",
-          "label": "CC#07",
-          "alg": "X' R U' R' D R U R' D' R U R' D R U' R' D'",
-          "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 7
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "pll-8",
@@ -3958,22 +3776,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[R U R' U'] R' F R2 U' R' U' [R U R' F']",
-          "tags": []
-        },
-        {
-          "id": "pll-8-cc-10",
-          "kind": "cc",
-          "label": "CC#10",
-          "alg": "(R U R' U') R' F R2 U' R' U' R U R' F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 10
+            "≡CC#10"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "pll-9",
@@ -4013,7 +3823,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-10",
@@ -4055,7 +3866,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-11",
@@ -4088,7 +3900,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-12",
@@ -4130,7 +3943,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-13",
@@ -4163,7 +3977,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-14",
@@ -4203,7 +4018,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-15",
@@ -4221,22 +4037,14 @@
           "kind": "web-main",
           "label": "Web chính",
           "alg": "[F R U' R' U' R U R' F'] [R U R' U'] [R' F R F']",
-          "tags": []
-        },
-        {
-          "id": "pll-15-cc-12",
-          "kind": "cc",
-          "label": "CC#12",
-          "alg": "F R U' R' U' R U R' F' (R U R' U') R' F R F'",
           "tags": [
-            "≡WEB"
-          ],
-          "auf": 0,
-          "ccNo": 12
+            "≡CC#12"
+          ]
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 1
     },
     {
       "id": "pll-16",
@@ -4294,7 +4102,8 @@
         }
       ],
       "webCount": 4,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-17",
@@ -4352,7 +4161,8 @@
         }
       ],
       "webCount": 4,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-18",
@@ -4383,7 +4193,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-19",
@@ -4423,7 +4234,8 @@
         }
       ],
       "webCount": 2,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-20",
@@ -4454,7 +4266,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     },
     {
       "id": "pll-21",
@@ -4485,7 +4298,8 @@
         }
       ],
       "webCount": 1,
-      "ccCount": 1
+      "ccCount": 1,
+      "ccMerged": 0
     }
   ]
 }

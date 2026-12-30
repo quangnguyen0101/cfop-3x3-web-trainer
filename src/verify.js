@@ -1,4 +1,4 @@
-import { CubeState, stateFromAlg, invertAlg, tokenize } from './cube.js?v=8';
+import { CubeState, stateFromAlg, invertAlg, tokenize } from './cube.js?v=9';
 
 function isF2LSolved(st) {
   const norm = st.centerNormalized();
@@ -62,16 +62,19 @@ export function verifyAll(data) {
   const allIssues = [];
   let formulas = 0;
   let selfOk = 0;
+  let ccMerged = 0;
   let f2lChecked = 0, f2lSkipped = 0, f2lIssues = 0;
   const cases = data.cases;
 
   // coverage stats
   const bySection = {};
   for (const c of cases) {
-    bySection[c.section] = bySection[c.section] || { cases: 0, web: 0, cc: 0, withCC: 0 };
+    bySection[c.section] = bySection[c.section] || { cases: 0, web: 0, cc: 0, ccMerged: 0, withCC: 0 };
     bySection[c.section].cases++;
     bySection[c.section].web += c.webCount;
     bySection[c.section].cc += c.ccCount;
+    bySection[c.section].ccMerged += c.ccMerged || 0;
+    ccMerged += c.ccMerged || 0;
     if (c.ccCount > 0) bySection[c.section].withCC++;
   }
 
@@ -100,6 +103,7 @@ export function verifyAll(data) {
     totalFormulas: formulas,
     selfOk,
     selfFail: formulas - selfOk,
+    ccMerged,
     bySection,
     missingCC,
     f2lChecked, f2lSkipped, f2lIssues,
