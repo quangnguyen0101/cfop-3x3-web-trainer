@@ -64,6 +64,7 @@ Lưu ý: cần chạy qua HTTP server (không mở trực tiếp `file://`) đ�
 
 ### 1. Xem case & cube 3D
 - Chọn **F2L / OLL / PLL**, lọc theo nhóm, tìm theo số case, tên hoặc chuỗi move.
+- **Ghi nhớ công thức đang học**: bấm chọn công thức nào trong case thì lựa chọn được lưu vào `localStorage` theo từng case, tự chọn lại khi mở lại case / tải lại trang; thẻ công thức có nhãn `★ Đang học` và case có dấu `★` trong danh sách.
 - Cube 3D hiển thị đúng trạng thái case (nghịch đảo công thức đang chọn).
 - Kéo chuột để xoay góc nhìn, lăn chuột để zoom.
 - Ô màu xám = sticker không cần quan sát (giống sơ đồ trong sổ học).
@@ -104,7 +105,7 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 - Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
 - Mỗi lần giải lưu `localStorage` cùng scramble và thời điểm; thống kê **Best / Mean / Ao5 / Ao12** (Ao5/Ao12 bỏ giá trị tốt nhất và xấu nhất, DNF tính là giá trị xấu nhất).
 - Trong lịch sử có thể bật/tắt `+2`, `DNF`, xóa từng lần giải, xóa toàn bộ (bấm xác nhận 2 lần), xuất file JSON và nhập lại từ file JSON (tự bỏ qua lần giải trùng `id`).
-- Khóa `localStorage`: `cfop-web-timer-history-v1`, `cfop-web-timer-settings-v1`, `cfop-web-lang`, `cfop-web-theme`, `cfop-web-mastered-v1`, `cfop-web-sound`.
+- Khóa `localStorage`: `cfop-web-timer-history-v1`, `cfop-web-timer-settings-v1`, `cfop-web-lang`, `cfop-web-theme`, `cfop-web-mastered-v1`, `cfop-web-chosen-formulas-v1`, `cfop-web-sound`.
 
 ### 7. Giao diện responsive & sáng / tối
 - **PC / laptop**: sidebar cố định, cube 3D và danh sách công thức chia 2 cột; tự chuyển 1 cột khi màn hình hẹp hơn.
@@ -125,7 +126,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=6` ở `index.html` và các câu lệnh `import ... from './...js?v=6'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=7` ở `index.html` và các câu lệnh `import ... from './...js?v=7'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 

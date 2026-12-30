@@ -1,10 +1,10 @@
-import { Cube3D } from './cube3d.js?v=6';
-import { verifyAll } from './verify.js?v=6';
-import { tokenize } from './cube.js?v=6';
-import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=6';
-import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=6';
-import { TimerView } from './timer.js?v=6';
-import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=6';
+import { Cube3D } from './cube3d.js?v=7';
+import { verifyAll } from './verify.js?v=7';
+import { tokenize } from './cube.js?v=7';
+import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=7';
+import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=7';
+import { TimerView } from './timer.js?v=7';
+import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=7';
 
 const SECTION_COLORS = { F2L: 'var(--f2l)', OLL: 'var(--oll)', PLL: 'var(--pll)' };
 const GROUP_COLORS = {
@@ -12,6 +12,7 @@ const GROUP_COLORS = {
 };
 const SECTION_LABEL = { F2L: 'F2L', OLL: 'OLL', PLL: 'PLL' };
 const STORAGE_KEY = 'cfop-web-mastered-v1';
+const CHOSEN_KEY = 'cfop-web-chosen-formulas-v1';
 
 let data = null;
 let cases = [];
@@ -25,6 +26,7 @@ const state = {
   search: '',
   speed: 1,
   mastered: loadMastered(),
+  chosenFormulas: loadChosenFormulas(),
 };
 
 let cube3d = null;
@@ -44,6 +46,31 @@ function loadMastered() {
 function saveMastered() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.mastered])); } catch {}
 }
+function loadChosenFormulas() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHOSEN_KEY) || '{}');
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    return raw;
+  } catch {
+    return {};
+  }
+}
+function saveChosenFormulas() {
+  try { localStorage.setItem(CHOSEN_KEY, JSON.stringify(state.chosenFormulas)); } catch {}
+}
+function chosenFormula(c) {
+  if (!c) return null;
+  const id = state.chosenFormulas[c.id];
+  if (!id) return null;
+  return c.formulas.find((f) => f.id === id) || null;
+}
+function rememberFormula(c, formulaId) {
+  if (!c || !c.formulas.some((f) => f.id === formulaId)) return false;
+  if (state.chosenFormulas[c.id] === formulaId) return false;
+  state.chosenFormulas[c.id] = formulaId;
+  saveChosenFormulas();
+  return true;
+}
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 }
@@ -52,7 +79,7 @@ function sectionColor(sec) { return SECTION_COLORS[sec] || SECTION_COLORS.F2L; }
 function currentCase() { return caseById.get(state.selectedBySection[state.section]) || cases.find((c) => c.section === state.section); }
 function activeFormula(c = currentCase()) {
   if (!c) return null;
-  return c.formulas.find((f) => f.id === state.activeFormulaId) || c.formulas[0];
+  return c.formulas.find((f) => f.id === state.activeFormulaId) || chosenFormula(c) || c.formulas[0];
 }
 function caseTitle(c) {
   if (c.section === 'F2L') return t('case.f2lTitle', { num: String(c.num).padStart(2, '0') });
@@ -138,6 +165,7 @@ function renderSidebar() {
     }
     groups.get(c.group).items.push(c);
   }
+  const prevScroll = els.caseList.scrollTop;
   if (!list.length) {
     els.caseList.innerHTML = `<div class="empty-formulas" style="padding:18px 10px">${esc(t('sidebar.empty'))}</div>`;
     updateProgress();
@@ -149,18 +177,22 @@ function renderSidebar() {
     for (const c of g.items) {
       const active = c.id === state.selectedBySection[state.section];
       const mastered = state.mastered.has(c.id);
+      const chosen = chosenFormula(c);
       const name = c.section === 'F2L' ? '' : c.section === 'OLL' ? (c.code || '') : c.code;
       const sub = caseSubText(c);
       const dotTitle = mastered ? t('sidebar.masteredTitle') : t('sidebar.notMasteredTitle');
+      const chosenTitle = chosen ? t('sidebar.chosenTitle', { label: localizeFormulaLabel(chosen) }) : '';
       html += `<button class="case-item ${active ? 'active' : ''}" type="button" data-case-id="${c.id}" style="--group-color:${g.color}">
         <span class="case-num">${String(c.num).padStart(2, '0')}</span>
         <span class="case-info"><strong>${esc(name || `Case ${c.num}`)}</strong><span>${esc(sub)}</span></span>
+        ${chosen ? `<span class="chosen-mark" title="${esc(chosenTitle)}" aria-label="${esc(chosenTitle)}">★</span>` : ''}
         ${c.ccCount ? '<span class="case-badge">CC</span>' : ''}
         <span class="mastered-dot ${mastered ? 'on' : ''}" title="${esc(dotTitle)}"></span>
       </button>`;
     }
   }
   els.caseList.innerHTML = html;
+  els.caseList.scrollTop = prevScroll;
   updateProgress();
 }
 
@@ -219,11 +251,14 @@ function renderFormulaPanel() {
   if (!c) return;
   const color = sectionColor(c.section);
   const active = activeFormula(c);
+  const chosen = chosenFormula(c);
+  const chosenId = chosen ? chosen.id : null;
   const webFormulas = c.formulas.filter((f) => f.kind === 'web-main' || f.kind === 'web-alt');
   const ccFormulas = c.formulas.filter((f) => f.kind === 'cc');
 
   const renderCard = (f) => {
     const isActive = active && f.id === active.id;
+    const isChosen = chosenId === f.id;
     const tagsHtml = [];
     if (f.kind === 'web-main') tagsHtml.push(`<span class="tag web">${esc(t('formula.tagMain'))}</span>`);
     if (f.kind === 'web-alt') tagsHtml.push(`<span class="tag">${esc(t('formula.tagAlt'))}</span>`);
@@ -232,7 +267,11 @@ function renderFormulaPanel() {
       if (tag === 'AUF') tagsHtml.push('<span class="tag auf">AUF</span>');
       else if (tag === '≡WEB') tagsHtml.push('<span class="tag">≡WEB</span>');
     }
-    return `<div class="formula-card ${isActive ? 'active' : ''} ${f.kind === 'cc' ? 'cc' : f.kind === 'web-main' ? 'web-main' : ''}" data-formula-id="${f.id}">
+    if (isChosen) {
+      tagsHtml.push(`<span class="tag learning" title="${esc(t('formula.learningTitle'))}">${esc(t('formula.learningTag'))}</span>`);
+    }
+    const hint = isChosen ? t('formula.chosenHint') : isActive ? t('formula.selectedHint') : t('formula.selectHint');
+    return `<div class="formula-card ${isActive ? 'active' : ''} ${isChosen ? 'chosen' : ''} ${f.kind === 'cc' ? 'cc' : f.kind === 'web-main' ? 'web-main' : ''}" data-formula-id="${f.id}">
       <div class="formula-head">
         <span class="formula-label">${esc(localizeFormulaLabel(f))}</span>
         ${tagsHtml.join('')}
@@ -240,7 +279,7 @@ function renderFormulaPanel() {
       <div class="formula-alg">${esc(f.alg)}</div>
       <div class="formula-actions">
         <button class="mini-play" type="button" data-action="demo-formula" data-formula-id="${f.id}">${esc(t('formula.try'))}</button>
-        <span class="formula-hint">${esc(isActive ? t('formula.selectedHint') : t('formula.selectHint'))}</span>
+        <span class="formula-hint">${esc(hint)}</span>
       </div>
     </div>`;
   };
@@ -428,7 +467,8 @@ function renderDetail({ scramble = true } = {}) {
   const c = currentCase();
   if (!c) return;
   if (!c.formulas.some((f) => f.id === state.activeFormulaId)) {
-    state.activeFormulaId = c.formulas[0].id;
+    const chosen = chosenFormula(c);
+    state.activeFormulaId = chosen ? chosen.id : c.formulas[0].id;
   }
   if (els.explorer) els.explorer.style.setProperty('--section-color', sectionColor(c.section));
   renderCaseHeader();
@@ -451,7 +491,9 @@ function selectCase(caseId, opts = {}) {
   const previousView = state.view;
   state.section = c.section;
   state.selectedBySection[c.section] = c.id;
-  state.activeFormulaId = opts.formulaId || c.formulas[0].id;
+  const chosen = chosenFormula(c);
+  const requested = opts.formulaId && c.formulas.some((f) => f.id === opts.formulaId) ? opts.formulaId : null;
+  state.activeFormulaId = requested || (chosen ? chosen.id : c.formulas[0].id);
   state.view = 'cases';
   if (previousView === 'timer' && timer) timer.leave();
   cube3d.cancelPlayback();
@@ -472,6 +514,7 @@ function selectFormula(formulaId) {
   const c = currentCase();
   if (!c || !c.formulas.some((f) => f.id === formulaId)) return;
   state.activeFormulaId = formulaId;
+  if (rememberFormula(c, formulaId)) renderSidebar();
   renderFormulaPanel();
   const f = activeFormula(c);
   invalidateStepSession(f);
@@ -523,6 +566,7 @@ function demoFormula(formula) {
   if (!formula) return;
   const c = currentCase();
   state.activeFormulaId = formula.id;
+  if (c && rememberFormula(c, formula.id)) renderSidebar();
   renderFormulaPanel();
   playAlg(formula.alg, { scrambleFirst: true });
 }

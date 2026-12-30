@@ -1,4 +1,4 @@
-import { CubeState, stateFromAlg, invertAlg, tokenize } from './cube.js?v=6';
+import { CubeState, stateFromAlg, invertAlg, tokenize } from './cube.js?v=7';
 
 function isF2LSolved(st) {
   const norm = st.centerNormalized();

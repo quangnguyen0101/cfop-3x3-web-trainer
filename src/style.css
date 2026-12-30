@@ -1040,3 +1040,11 @@ body.timer-focus .timer-view.focus-mode .timer-stage {
 @media (prefers-reduced-motion: reduce) {
   .timer-view.focus-mode .timer-display { animation: none; }
 }
+
+/* ---------- Chosen formula per case ---------- */
+.chosen-mark {
+  font-size: 12px; line-height: 1; color: var(--warn); flex: 0 0 auto;
+}
+.tag.learning { background: #e8f8f1; color: #047857; }
+.formula-card.chosen:not(.active) { border-left-color: var(--ok); }
+html[data-theme="dark"] .tag.learning { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
