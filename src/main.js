@@ -1,10 +1,10 @@
-import { Cube3D } from './cube3d.js?v=9';
-import { verifyAll } from './verify.js?v=9';
-import { tokenize } from './cube.js?v=9';
-import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=9';
-import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=9';
-import { TimerView } from './timer.js?v=9';
-import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=9';
+import { Cube3D } from './cube3d.js?v=10';
+import { verifyAll } from './verify.js?v=10';
+import { tokenize } from './cube.js?v=10';
+import { isSoundEnabled, setSoundEnabled, unlockAudio, playTurnSound } from './sound.js?v=10';
+import { t, getLang, setLang, applyStatic, localizeGroup, localizeNotes, localizeFormulaLabel } from './i18n.js?v=10';
+import { TimerView } from './timer.js?v=10';
+import { getTheme, toggleTheme, syncThemeColor } from './theme.js?v=10';
 
 const SECTION_COLORS = { F2L: 'var(--f2l)', OLL: 'var(--oll)', PLL: 'var(--pll)' };
 const GROUP_COLORS = {
@@ -950,7 +950,7 @@ function init(loadedData) {
 
 async function boot() {
   try {
-    const res = await fetch(new URL('./data/cases.json?v=9', import.meta.url));
+    const res = await fetch(new URL('./data/cases.json?v=10', import.meta.url));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     init(await res.json());
   } catch (err) {

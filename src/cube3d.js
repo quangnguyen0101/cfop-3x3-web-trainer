@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { CubeState, COLOR_HEX, invertAlg, tokenize, invertToken, tokInfo } from './cube.js?v=9';
-import { playTurnSound, playRotationSound } from './sound.js?v=9';
+import { CubeState, COLOR_HEX, invertAlg, tokenize, invertToken, tokInfo } from './cube.js?v=10';
+import { playTurnSound, playRotationSound } from './sound.js?v=10';
 
 const SPACING = 1.015;
 const CUBIE_SIZE = 0.94;

@@ -1,12 +1,13 @@
 // cstimer-style 3x3 timer: random scramble, Space/touch controls,
 // optional 15s WCA inspection, localStorage history, stats and JSON import/export.
-import { t, getLang } from './i18n.js?v=9';
-import { CubeState } from './cube.js?v=9';
-import { isWakeLockSupported, setWakeLock } from './wakelock.js?v=9';
+import { t, getLang } from './i18n.js?v=10';
+import { CubeState } from './cube.js?v=10';
+import { isWakeLockSupported, setWakeLock } from './wakelock.js?v=10';
 
 const HISTORY_KEY = 'cfop-web-timer-history-v1';
 const SETTINGS_KEY = 'cfop-web-timer-settings-v1';
 const HOLD_MS = 300;
+const KEY_BOUNCE_MS = 150;
 const INSPECT_LIMIT_MS = 15000;
 const INSPECT_DNF_MS = 17000;
 const SCRAMBLE_LENGTH = 20;
@@ -199,6 +200,7 @@ export class TimerView {
     this.activePointerId = null;
     this.inspectStart = 0;
     this.runStart = 0;
+    this.keyIgnoreUntil = 0;
     this.pendingPenalty = 'none';
     this.idleResult = null;
     this.tickTimer = 0;
@@ -522,6 +524,8 @@ export class TimerView {
   primaryDown(source, pointerId) {
     const pid = pointerId ?? null;
     this.syncWakeLock();
+    // Ignore bounce keydowns right after releasing Space (HE / rapid-trigger keyboards).
+    if (source === 'key' && performance.now() < this.keyIgnoreUntil) return;
     if (this.phase === 'idle') {
       if (this.settings.inspection) {
         this.startInspection(source, pid);
@@ -537,6 +541,7 @@ export class TimerView {
       return;
     }
     if (this.phase === 'running') {
+      if (source === 'key') this.keyIgnoreUntil = performance.now() + KEY_BOUNCE_MS;
       this.stopRunning();
     }
     // hold / ready: ignore additional presses
@@ -576,6 +581,7 @@ export class TimerView {
     this.pendingPenalty = penalty;
     this.phase = 'running';
     this.runStart = performance.now();
+    if (source === 'key') this.keyIgnoreUntil = this.runStart + KEY_BOUNCE_MS;
     this.idleResult = null;
     this.updatePhaseUI();
     this.startTicker();

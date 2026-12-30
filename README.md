@@ -100,7 +100,7 @@ Tab **Kiểm chứng** chạy trực tiếp bằng simulator JavaScript:
 ### 6. Bấm giờ & thống kê
 - Tab **Bấm giờ** tạo scramble 3×3 ngẫu nhiên 20 move, có nút tạo scramble mới và sao chép.
 - Khung **Sáu mặt Rubik sau scramble** hiển thị sơ đồ khai triển 2D (`U / L F R B / D`) đúng theo trạng thái scramble hiện tại, kèm chú giải màu; tự cập nhật khi tạo scramble mới, sau mỗi lần giải và khi đổi ngôn ngữ.
-- Giữ `Space` (hoặc chạm/giữ vùng đồng hồ) khoảng 0,3 giây để chuyển sang trạng thái sẵn sàng (đỏ → xanh), thả để bắt đầu; bấm `Space` hoặc chạm lần nữa để dừng.
+- Giữ `Space` (hoặc chạm/giữ vùng đồng hồ) khoảng 0,3 giây để chuyển sang trạng thái sẵn sàng (đỏ → xanh), thả để bắt đầu; bấm `Space` hoặc chạm lần nữa để dừng. Có chống nảy phím Space (bàn phím HE/rapid trigger): bỏ qua `keydown` nhiễu trong ~0,15 giây ngay sau lúc bắt đầu hoặc dừng, tránh tự dừng ở 0,01 giây.
 - **Chế độ focus**: ngay khi đồng hồ bắt đầu chạy, app chuyển sang màn hình toàn màn hình chỉ còn đồng hồ cỡ lớn và dòng gợi ý dừng — ẩn header, scramble, thống kê, 6 mặt cube và lịch sử; dừng giờ sẽ tự trở lại giao diện bình thường. Khi bật kiểm tra 15 giây, scramble vẫn hiển thị trong lúc kiểm tra, chỉ vào focus lúc bắt đầu giải.
 - **Giữ màn hình sáng** (bật mặc định): dùng Screen Wake Lock API để điện thoại không tự khóa/tắt màn hình khi đang mở tab Bấm giờ; tự nhả khi rời tab, tự xin lại khi quay lại tab hoặc khi màn hình bật lại; có thể tắt trong tab Bấm giờ (lưu trong `cfop-web-timer-settings-v1`). Trình duyệt không hỗ trợ sẽ hiển thị tùy chọn bị khóa kèm chú thích.
 - Bật tùy chọn **Kiểm tra 15 giây (WCA)**: nhấn `Space`/chạm để bắt đầu đếm ngược 15 giây; quá 15 giây tự cộng `+2`, quá 17 giây tính `DNF`.
@@ -127,7 +127,7 @@ Repo là static site, không cần build. Cách nhanh nhất:
 
 Repo đã có `.nojekyll` để GitHub Pages phục vụ file tĩnh trực tiếp. `scripts/export_data.py` chỉ dùng để xuất lại `src/data/cases.json` từ pipeline nguồn, không cần chạy khi deploy.
 
-Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=9` ở `index.html` và các câu lệnh `import ... from './...js?v=9'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
+Lưu ý cache: khi sửa CSS/JS, tăng số phiên bản `?v=10` ở `index.html` và các câu lệnh `import ... from './...js?v=10'` để trình duyệt (đặc biệt Firefox) tải bản mới ngay, tránh tình trạng HTML mới đi kèm CSS cũ.
 
 ## Nguồn & ghi công
 
